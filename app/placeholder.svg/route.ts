@@ -20,11 +20,20 @@ const HEX_COLOR_RE = /^[0-9a-fA-F]{3,8}$/;
  * 生成占位 SVG（支持 height / width / text / bgColor / textColor 查询参数）
  * 与 v0.dev 占位图 URL 约定兼容：/placeholder.svg?height=60&width=200&text=企业标志
  */
+/**
+ * 解析尺寸参数：非法（NaN/负数/0）回退默认值，合法值钳制到 [1, 4096]
+ */
+function parseSize(raw: string | null, fallback: number): number {
+  const n = parseInt(raw ?? '', 10);
+  if (!Number.isFinite(n) || n < 1) return fallback;
+  return Math.min(n, 4096);
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
 
-  const width = Math.min(Math.max(parseInt(searchParams.get('width') || '200', 10) || 200, 1), 4096);
-  const height = Math.min(Math.max(parseInt(searchParams.get('height') || '100', 10) || 100, 1), 4096);
+  const width = parseSize(searchParams.get('width'), 200);
+  const height = parseSize(searchParams.get('height'), 100);
   const text = (searchParams.get('text') || '').slice(0, 32);
 
   const rawBg = searchParams.get('bgColor') || '';

@@ -56,9 +56,11 @@ next-env.d.ts
 Thumbs.db
 .DS_Store
 
-# Logs
-logs
+# Logs（排除根级与构建日志，但保留 docs/logs 会话日志规范目录）
+/logs
 *.log
+!docs/logs/
+!docs/logs/**
 
 # Temporary files
 tmp/

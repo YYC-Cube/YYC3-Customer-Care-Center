@@ -210,4 +210,10 @@ describe('DashboardModule', () => {
     expect(screen.getByText('+7%')).toBeInTheDocument(); // KPI跟踪
     expect(screen.getByText('+18%')).toBeInTheDocument(); // 数据分析
   });
+
+  it('审批中心模块渲染负增长标签（-3% danger 分支）', () => {
+    render(<DashboardModule />);
+    // approval 模块 growth=-3%，应渲染负增长文案
+    expect(screen.getByText('-3%')).toBeInTheDocument();
+  });
 });

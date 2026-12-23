@@ -62,3 +62,21 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: vi.fn(),
   })),
 });
+
+// jsdom 缺失的 DOM API polyfill（Radix Select/Popover 等交互组件依赖）
+if (typeof window !== 'undefined') {
+  // Pointer Capture（Radix Select 打开面板依赖）
+  if (!Element.prototype.hasPointerCapture) {
+    Element.prototype.hasPointerCapture = () => false;
+  }
+  if (!Element.prototype.setPointerCapture) {
+    Element.prototype.setPointerCapture = () => undefined;
+  }
+  if (!Element.prototype.releasePointerCapture) {
+    Element.prototype.releasePointerCapture = () => undefined;
+  }
+  // scrollIntoView（Radix 虚拟列表/选项滚动定位依赖）
+  if (!Element.prototype.scrollIntoView) {
+    Element.prototype.scrollIntoView = () => undefined;
+  }
+}

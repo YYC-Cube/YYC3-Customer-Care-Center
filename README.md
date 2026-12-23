@@ -30,7 +30,7 @@
 
 <!-- 项目元数据组 -->
 <img src="https://img.shields.io/badge/version-1.1.0-blue?style=flat-square" alt="Version 1.1.0" />
-<img src="https://img.shields.io/badge/coverage-68%25-yellow?style=flat-square" alt="Coverage" />
+<a href="https://codecov.io/gh/YYC-Cube/YYC3-Customer-Care-Center"><img src="https://codecov.io/gh/YYC-Cube/YYC3-Customer-Care-Center/coverage/badge.svg?style=flat-square" alt="Coverage (Codecov)" /></a>
 <a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center"><img src="https://img.shields.io/github/stars/YYC-Cube/YYC3-Customer-Care-Center.svg?style=flat-square&label=Stars" alt="GitHub Stars" /></a>
 <a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center"><img src="https://img.shields.io/github/forks/YYC-Cube/YYC3-Customer-Care-Center.svg?style=flat-square&label=Forks" alt="GitHub Forks" /></a>
 

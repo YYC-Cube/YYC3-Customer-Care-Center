@@ -13,6 +13,7 @@ import {
   getCIDRSize,
   checkIPAccess,
   createIPAccessControl,
+  getClientIP,
   CommonCIDRRanges,
 } from '@/lib/cidr';
 
@@ -184,6 +185,62 @@ describe('CIDR Utilities', () => {
 
     it('should contain loopback range', () => {
       expect(CommonCIDRRanges.loopback).toContain('127.0.0.0/8');
+    });
+  });
+
+  describe('getClientIP', () => {
+    it('优先使用 x-forwarded-for 首个 IP', () => {
+      expect(getClientIP({ 'x-forwarded-for': '1.2.3.4, 5.6.7.8' })).toBe('1.2.3.4');
+    });
+
+    it('x-forwarded-for 数组形式取第一个', () => {
+      expect(getClientIP({ 'x-forwarded-for': ['9.9.9.9, 8.8.8.8'] })).toBe('9.9.9.9');
+    });
+
+    it('回退到 x-real-ip', () => {
+      expect(getClientIP({ 'x-real-ip': '3.3.3.3' })).toBe('3.3.3.3');
+    });
+
+    it('x-real-ip 数组形式取第一个', () => {
+      expect(getClientIP({ 'x-real-ip': ['4.4.4.4'] })).toBe('4.4.4.4');
+    });
+
+    it('无代理头返回 0.0.0.0', () => {
+      expect(getClientIP({})).toBe('0.0.0.0');
+    });
+
+    it('forwarded 优先于 real-ip', () => {
+      expect(getClientIP({ 'x-forwarded-for': '1.1.1.1', 'x-real-ip': '2.2.2.2' })).toBe('1.1.1.1');
+    });
+  });
+
+  describe('createIPAccessControl 过滤行为', () => {
+    it('无效 CIDR 规则被过滤', () => {
+      const config = createIPAccessControl('allow', [
+        { cidr: 'invalid-cidr', action: 'deny' },
+        { cidr: '10.0.0.0/8', action: 'deny' },
+      ]);
+      expect(config.rules).toHaveLength(1);
+      expect(config.rules[0].cidr).toBe('10.0.0.0/8');
+    });
+
+    it('保留 defaultAction', () => {
+      const config = createIPAccessControl('deny', []);
+      expect(config.defaultAction).toBe('deny');
+    });
+  });
+
+  describe('防御分支（catch / 无效 IP）', () => {
+    it('isIPInCIDR 无效 CIDR 走 catch 返回 false', () => {
+      // 'not-a-cidr' 无法解析会抛错，被 catch 捕获
+      expect(isIPInCIDR('10.0.0.1', '999.999.999.999/99')).toBe(false);
+    });
+
+    it('checkIPAccess 无效 IP 走 defaultAction 分支', () => {
+      const allowConfig = createIPAccessControl('allow', []);
+      const denyConfig = createIPAccessControl('deny', []);
+      expect(checkIPAccess('not-an-ip', allowConfig)).toBe(true);
+      expect(checkIPAccess('999.999.999.999', denyConfig)).toBe(false);
     });
   });
 });
