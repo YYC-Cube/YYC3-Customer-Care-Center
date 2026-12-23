@@ -78,6 +78,16 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+      # Codecov 上传 lcov（tokenless 公共仓可用，CODECOV_TOKEN 可选加固）
+      - name: Upload to Codecov
+        if: always()
+        uses: codecov/codecov-action@v5
+        with:
+          files: coverage/lcov.info
+          flags: unittest
+          fail_ci_if_error: false
+        continue-on-error: true
+
   build:
     name: Build (standalone)
     runs-on: ubuntu-latest

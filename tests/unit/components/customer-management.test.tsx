@@ -184,4 +184,121 @@ describe('CustomerManagement', () => {
     render(<CustomerManagement />);
     expect(await screen.findByText('共找到 5 位客户')).toBeInTheDocument();
   });
+
+  describe('创建客户对话框流程（覆盖 handleCreateCustomer 分支）', () => {
+    it('填写表单提交新客户（成功路径）', async () => {
+      const postMock = vi.fn(() =>
+        Promise.resolve({
+          ok: true,
+          status: 200,
+          json: () => Promise.resolve({ code: 0, message: 'ok', data: { id: 'new_1', name: '测试新客', email: 'new@test.com', phone: '', company: '测试公司', location: '', status: 'active', value: 0, lastContact: '', tags: [], satisfaction: 0 } }),
+        } as Response),
+      );
+      vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) =>
+        init?.method === 'POST' ? postMock() : Promise.resolve({
+          ok: true,
+          status: 200,
+          json: () => Promise.resolve({ code: 0, message: 'ok', data: CUSTOMERS }),
+        } as Response),
+      ));
+
+      render(<CustomerManagement />);
+      await screen.findByText('张明华');
+
+      // 打开创建对话框
+      fireEvent.click(screen.getAllByText('添加客户')[0]);
+      expect(screen.getByText('添加新客户')).toBeInTheDocument();
+
+      // 填写必填字段
+      fireEvent.change(screen.getByPlaceholderText('输入客户姓名'), { target: { value: '测试新客' } });
+      fireEvent.change(screen.getByPlaceholderText('输入公司名称'), { target: { value: '测试公司' } });
+      fireEvent.change(screen.getByPlaceholderText('输入邮箱地址'), { target: { value: 'new@test.com' } });
+
+      // 提交按钮应变为可用
+      const submitBtn = screen.getByRole('button', { name: '添加客户' });
+      expect(submitBtn).not.toBeDisabled();
+      fireEvent.click(submitBtn);
+
+      // POST 被调用
+      await vi.waitFor(() => expect(postMock).toHaveBeenCalled());
+    });
+
+    it('必填字段缺失时提交按钮禁用（守卫分支）', async () => {
+      render(<CustomerManagement />);
+      await screen.findByText('张明华');
+
+      fireEvent.click(screen.getAllByText('添加客户')[0]);
+      const submitBtn = screen.getByRole('button', { name: '添加客户' });
+      expect(submitBtn).toBeDisabled();
+    });
+
+    it('POST 失败显示错误信息（catch 分支）', async () => {
+      vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) =>
+        init?.method === 'POST'
+          ? Promise.resolve({
+              ok: false,
+              status: 500,
+              json: () => Promise.resolve({ code: 500, message: '服务器错误' }),
+            } as Response)
+          : Promise.resolve({
+              ok: true,
+              status: 200,
+              json: () => Promise.resolve({ code: 0, message: 'ok', data: CUSTOMERS }),
+            } as Response),
+      ));
+
+      render(<CustomerManagement />);
+      await screen.findByText('张明华');
+
+      fireEvent.click(screen.getAllByText('添加客户')[0]);
+      fireEvent.change(screen.getByPlaceholderText('输入客户姓名'), { target: { value: '失败客' } });
+      fireEvent.change(screen.getByPlaceholderText('输入公司名称'), { target: { value: '公司' } });
+      fireEvent.change(screen.getByPlaceholderText('输入邮箱地址'), { target: { value: 'x@y.com' } });
+      fireEvent.click(screen.getByRole('button', { name: '添加客户' }));
+
+      await vi.waitFor(() => {
+        expect(screen.getByText(/数据加载失败：|服务器错误/)).toBeInTheDocument();
+      });
+    });
+
+    it('API 加载失败回退种子数据（loadError 分支）', async () => {
+      vi.stubGlobal('fetch', vi.fn(() =>
+        Promise.resolve({
+          ok: false,
+          status: 503,
+          json: () => Promise.resolve({ message: '服务不可用' }),
+        } as Response),
+      ));
+
+      render(<CustomerManagement />);
+      // 失败回退到种子数据后仍能渲染列表
+      expect(await screen.findByText('共找到 5 位客户')).toBeInTheDocument();
+    });
+
+    it('取消按钮关闭对话框', async () => {
+      render(<CustomerManagement />);
+      await screen.findByText('张明华');
+
+      fireEvent.click(screen.getAllByText('添加客户')[0]);
+      expect(screen.getByText('添加新客户')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: '取消' }));
+      await vi.waitFor(() => {
+        expect(screen.queryByText('添加新客户')).not.toBeInTheDocument();
+      });
+    });
+  });
+
+  describe('状态映射函数（未覆盖 switch 分支）', () => {
+    it('渲染全部状态类型客户的标签文本', async () => {
+      // CUSTOMERS 覆盖 vip/active/potential/inactive 四种状态
+      render(<CustomerManagement />);
+      await screen.findByText('张明华');
+
+      expect(screen.getAllByText('VIP客户').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('活跃客户').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('潜在客户').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('非活跃').length).toBeGreaterThan(0);
+    });
+  });
 });

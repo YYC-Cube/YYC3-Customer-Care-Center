@@ -229,4 +229,18 @@ describe('CIDR Utilities', () => {
       expect(config.defaultAction).toBe('deny');
     });
   });
+
+  describe('防御分支（catch / 无效 IP）', () => {
+    it('isIPInCIDR 无效 CIDR 走 catch 返回 false', () => {
+      // 'not-a-cidr' 无法解析会抛错，被 catch 捕获
+      expect(isIPInCIDR('10.0.0.1', '999.999.999.999/99')).toBe(false);
+    });
+
+    it('checkIPAccess 无效 IP 走 defaultAction 分支', () => {
+      const allowConfig = createIPAccessControl('allow', []);
+      const denyConfig = createIPAccessControl('deny', []);
+      expect(checkIPAccess('not-an-ip', allowConfig)).toBe(true);
+      expect(checkIPAccess('999.999.999.999', denyConfig)).toBe(false);
+    });
+  });
 });
