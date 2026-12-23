@@ -23,6 +23,13 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
+      // 行业标规阈值门禁：语句 80% / 分支 70% / 函数 80% / 行 80%（当前实际 91/87/92/92）
+      thresholds: {
+        statements: 80,
+        branches: 70,
+        functions: 80,
+        lines: 80,
+      },
       exclude: [
         'node_modules/',
         'tests/',

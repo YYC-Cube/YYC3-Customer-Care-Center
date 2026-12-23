@@ -32,6 +32,9 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
 
+  // 局域网 IP 访问 dev server 时放行 HMR 跨源请求（2026-12-24 终端实测警告）
+  allowedDevOrigins: ['192.168.3.21', 'localhost', '127.0.0.1'],
+
   env: {
     BUILD_TIME: new Date().toISOString(),
   },
