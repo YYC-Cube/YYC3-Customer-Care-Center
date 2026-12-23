@@ -14,7 +14,7 @@
 
 import type React from 'react';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -65,6 +65,21 @@ export function Header({ activeModule = 'dashboard', className, height = 64, sti
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // 日期在客户端挂载后渲染，避免 SSR/CSR 本地化格式不一致导致 Hydration 失败
+  const [mounted, setMounted] = useState(false);
+  const [todayLabel, setTodayLabel] = useState('');
+
+  useEffect(() => {
+    setMounted(true);
+    setTodayLabel(
+      new Date().toLocaleDateString('zh-CN', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        weekday: 'long',
+      }),
+    );
+  }, []);
   const [notifications] = useState([
     { id: 1, title: '新客户注册', message: '张三刚刚注册了账户', time: '2分钟前', unread: true },
     { id: 2, title: '任务提醒', message: '项目A的截止日期临近', time: '1小时前', unread: true },
@@ -152,7 +167,7 @@ export function Header({ activeModule = 'dashboard', className, height = 64, sti
   };
 
   const openSettings = () => {
-    router.push('/system/settings');
+    router.push('/settings/layout');
   };
 
   const openProfile = () => {
@@ -160,7 +175,7 @@ export function Header({ activeModule = 'dashboard', className, height = 64, sti
   };
 
   const openSecurityCenter = () => {
-    router.push('/security');
+    router.push('/security/mfa');
   };
 
   const openHelp = () => {
@@ -196,13 +211,8 @@ export function Header({ activeModule = 'dashboard', className, height = 64, sti
           </Button>
         )}
         <div>
-          <p className="text-lg font-medium text-neutral-900 dark:text-white">
-            {new Date().toLocaleDateString('zh-CN', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              weekday: 'long',
-            })}
+          <p className="text-lg font-medium text-neutral-900 dark:text-white" suppressHydrationWarning>
+            {todayLabel || '\u00A0'}
           </p>
         </div>
       </div>

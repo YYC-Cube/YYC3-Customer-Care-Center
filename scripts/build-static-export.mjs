@@ -16,7 +16,7 @@
  * 用法：node scripts/build-static-export.mjs
  */
 
-import { cpSync, rmSync, existsSync, symlinkSync, mkdirSync, readdirSync } from 'node:fs';
+import { cpSync, rmSync, existsSync, symlinkSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -50,6 +50,12 @@ for (const entry of readdirSync(ROOT, { withFileTypes: true })) {
 
 console.log('→ 剔除 API 路由与 Proxy');
 rmSync(join(MIRROR, 'app', 'api'), { recursive: true, force: true });
+// 动态占位图 route handler 静态导出不支持：替换为静态兜底 SVG
+rmSync(join(MIRROR, 'app', 'placeholder.svg'), { recursive: true, force: true });
+writeFileSync(
+  join(MIRROR, 'public', 'placeholder.svg'),
+  `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100" role="img" aria-label="placeholder"><rect width="100%" height="100%" fill="#f5f5f5"/><rect x="1" y="1" width="198" height="98" fill="none" stroke="#a3a3a3" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 3"/></svg>\n`,
+);
 for (const f of ['proxy.ts', 'middleware.ts']) {
   rmSync(join(MIRROR, f), { force: true });
 }

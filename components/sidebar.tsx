@@ -70,7 +70,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
     ? layoutConfig.sidebar.width.collapsed
     : layoutConfig.sidebar.width.expanded;
 
-  // 根据路径设置活跃模块
+  // 根据路径设置活跃模块（键与实际路由对齐，2026-12-24 导航 404 修复）
   useEffect(() => {
     const pathToModule: Record<string, string> = {
       '/': 'dashboard',
@@ -90,15 +90,14 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
       '/communication/documents': 'documents',
       '/communication/notifications': 'notifications',
       '/ai': 'ai-analysis',
-      '/ai/prediction': 'ai-prediction',
-      '/ai/automation': 'ai-automation',
-      '/security/permissions': 'permissions',
-      '/security/audit': 'audit',
+      '/ai/customer-data': 'ai-prediction',
+      '/ai/smart-forms': 'ai-automation',
+      '/audit': 'audit',
       '/security/mfa': 'mfa',
-      '/system/settings': 'settings',
+      '/settings/layout': 'settings',
       '/system/database': 'database',
-      '/system/integrations': 'integrations',
-      '/system/backup': 'backup',
+      '/enterprise-features': 'integrations',
+      '/system/initialization': 'backup',
     };
 
     const currentModule = pathToModule[pathname] || 'dashboard';
@@ -152,13 +151,13 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
           id: 'ai-prediction',
           label: '客户数据',
           icon: TrendingUp,
-          path: '/ai/prediction',
+          path: '/ai/customer-data',
         },
         {
           id: 'ai-automation',
           label: '智能表单',
           icon: Bot,
-          path: '/ai/automation',
+          path: '/ai/smart-forms',
         },
       ],
     },
@@ -170,28 +169,28 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
           id: 'multi-tenant',
           label: '门店管理',
           icon: Users,
-          path: '/multi-tenant',
+          path: '/customers',
           color: 'green',
         },
         {
           id: 'bi-analysis',
           label: '商业智能',
           icon: BarChart3,
-          path: '/bi-analysis',
+          path: '/analytics/predictive',
           color: 'purple',
         },
         {
           id: 'mobile-app',
           label: '移动应用',
           icon: Smartphone,
-          path: '/mobile-app',
+          path: '/overview',
           color: 'red',
         },
         {
           id: 'security-center',
           label: '安全中心',
           icon: Shield,
-          path: '/security',
+          path: '/security/mfa',
           color: 'orange',
         },
       ],
@@ -239,7 +238,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
           id: 'project-management',
           label: '项目管理',
           icon: Target,
-          path: '/projects',
+          path: '/tasks',
           color: 'purple',
         },
       ],
@@ -318,7 +317,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
           id: 'settings',
           label: '基础设置',
           icon: Settings,
-          path: '/system/settings',
+          path: '/settings/layout',
         },
         {
           id: 'database',
@@ -330,13 +329,13 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
           id: 'integrations',
           label: '集成管理',
           icon: Puzzle,
-          path: '/system/integrations',
+          path: '/enterprise-features',
         },
         {
           id: 'backup',
           label: '备份恢复',
           icon: HardDrive,
-          path: '/system/backup',
+          path: '/system/initialization',
         },
       ],
     },

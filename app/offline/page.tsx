@@ -20,7 +20,7 @@ export default function OfflinePage() {
           <img src="/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png" alt="YYC3" className="w-12 h-12 object-contain" />
         </div>
 
-        <h1 className="text-2xl font-bold text-neutral-800 mb-4">离线模式</h1>
+        <h1 className="text-3xl font-bold text-neutral-900 mb-4">离线模式</h1>
 
         <p className="text-neutral-600 mb-6">
           当前网络连接不可用，您正在使用离线版本。部分功能可能受限，请检查网络连接后重试。

@@ -114,8 +114,8 @@ export default function APIDocumentationPage() {
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       {/* 页面标题 */}
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-2">API 文档</h1>
-        <p className="text-xl text-gray-600 mb-4">言语云企业管理系统 API 接口文档</p>
+        <h1 className="text-3xl font-bold text-neutral-900 mb-2">API 文档</h1>
+        <p className="text-xl text-neutral-600 mb-4">言语云企业管理系统 API 接口文档</p>
         <div className="flex items-center justify-center space-x-4">
           <Badge className="bg-green-100 text-green-800">REST API</Badge>
           <Badge className="bg-blue-100 text-blue-800">JSON</Badge>
@@ -144,7 +144,7 @@ export default function APIDocumentationPage() {
             <CardContent>
               <div className="space-y-4">
                 {apiEndpoints.map((endpoint, index) => (
-                  <div key={index} className="border rounded-lg p-4 hover:bg-gray-50">
+                  <div key={index} className="border rounded-lg p-4 hover:bg-neutral-50">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center space-x-3">
                         <Badge
@@ -160,28 +160,28 @@ export default function APIDocumentationPage() {
                         >
                           {endpoint.method}
                         </Badge>
-                        <code className="text-sm font-mono bg-gray-100 px-2 py-1 rounded">{endpoint.path}</code>
+                        <code className="text-sm font-mono bg-neutral-100 px-2 py-1 rounded">{endpoint.path}</code>
                       </div>
                       <Button variant="ghost" size="sm" onClick={() => copyToClipboard(endpoint.path)}>
                         <Copy className="w-4 h-4" />
                       </Button>
                     </div>
-                    <p className="text-sm text-gray-600 mb-2">{endpoint.description}</p>
+                    <p className="text-sm text-neutral-600 mb-2">{endpoint.description}</p>
                     <div className="flex items-center space-x-4 text-xs">
                       {endpoint.params && (
                         <div>
-                          <span className="text-gray-500">参数: </span>
+                          <span className="text-neutral-500">参数: </span>
                           <span className="font-mono">{endpoint.params.join(', ')}</span>
                         </div>
                       )}
                       {endpoint.body && (
                         <div>
-                          <span className="text-gray-500">请求体: </span>
+                          <span className="text-neutral-500">请求体: </span>
                           <span className="font-mono">{endpoint.body}</span>
                         </div>
                       )}
                       <div>
-                        <span className="text-gray-500">响应: </span>
+                        <span className="text-neutral-500">响应: </span>
                         <span className="font-mono">{endpoint.response}</span>
                       </div>
                     </div>
@@ -207,7 +207,7 @@ export default function APIDocumentationPage() {
                 {Object.entries(dataModels).map(([modelName, fields]) => (
                   <div key={modelName} className="border rounded-lg p-4">
                     <h4 className="font-medium text-lg mb-3">{modelName}</h4>
-                    <div className="bg-gray-50 p-4 rounded">
+                    <div className="bg-neutral-50 p-4 rounded">
                       <pre className="text-sm">
                         <code>
                           {`interface ${modelName} {\n${Object.entries(fields)
@@ -237,7 +237,7 @@ export default function APIDocumentationPage() {
               <div className="space-y-6">
                 <div>
                   <h4 className="font-medium mb-3">获取客户列表</h4>
-                  <div className="bg-gray-50 p-4 rounded-lg">
+                  <div className="bg-neutral-50 p-4 rounded-lg">
                     <pre className="text-sm">
                       <code>{`// 使用 fetch API
 const response = await fetch('/api/customers?page=1&limit=10')
@@ -254,7 +254,7 @@ const { data: customers } = await axios.get('/api/customers', {
 
                 <div>
                   <h4 className="font-medium mb-3">创建新客户</h4>
-                  <div className="bg-gray-50 p-4 rounded-lg">
+                  <div className="bg-neutral-50 p-4 rounded-lg">
                     <pre className="text-sm">
                       <code>{`const newCustomer = {
   name: "张三",
@@ -279,7 +279,7 @@ const customer = await response.json()`}</code>
 
                 <div>
                   <h4 className="font-medium mb-3">更新任务状态</h4>
-                  <div className="bg-gray-50 p-4 rounded-lg">
+                  <div className="bg-neutral-50 p-4 rounded-lg">
                     <pre className="text-sm">
                       <code>{`const taskId = "task_123"
 const updateData = {
