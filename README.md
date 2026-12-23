@@ -1,199 +1,185 @@
-
 <div align="center">
-  <img src="./public/yyc3-family-ai.png" alt="YYC³ Customer Care Center" width="100%" style="max-width: 1200px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);" />
+  <img src="./public/yyc3-family.png" alt="YYC³ Customer Care Center" width="1800" style="max-width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);" />
 </div>
 
-<div align="center" style="margin: 2rem 0;">
-  <a href="https://github.com/YYC-Cube/yyc3-customer-care-center" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/github/stars/YYC-Cube/yyc3-customer-care-center.svg?style=social&label=Stars" alt="GitHub Stars" />
-  </a>
-  <a href="https://github.com/YYC-Cube/yyc3-customer-care-center" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/github/forks/YYC-Cube/yyc3-customer-care-center.svg?style=social&label=Forks" alt="GitHub Forks" />
-  </a>
-  <img src="https://img.shields.io/badge/Next.js-15.0.3-blue" alt="Next.js Version" />
-  <img src="https://img.shields.io/badge/React-19.0.0-blue" alt="React Version" />
-  <img src="https://img.shields.io/badge/TypeScript-5.0.0-blue" alt="TypeScript Version" />
-  <img src="https://img.shields.io/badge/TailwindCSS-3.4.17-blue" alt="TailwindCSS Version" />
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License" />
+<!-- 徽章体系：家族 / 状态 / 技术栈 / 社区 -->
+
+<div align="center" style="margin: 1rem 0;">
+
+<!-- 家族徽章组 -->
+<a href="https://github.com/YYC-Cube"><img src="https://img.shields.io/badge/YYC³-Family-8A2BE2?style=flat-square&labelColor=1a1a2e" alt="YYC³ Family" /></a>
+<img src="https://img.shields.io/badge/%E8%A8%80%E5%90%AF%E8%B1%A1%E9%99%90-%E8%AF%AD%E6%9E%A2%E6%9C%AA%E6%9D%A5-blue?style=flat-square" alt="言启象限 | 语枢未来" />
+
+<!-- CI 状态组 -->
+<a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-Customer-Care-Center/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
+<a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center/actions/workflows/deploy-pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-Customer-Care-Center/deploy-pages.yml?branch=main&style=flat-square&label=Pages%20Deploy" alt="Pages Deploy" /></a>
+<a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center/actions/workflows/gitleaks.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-Customer-Care-Center/gitleaks.yml?branch=main&style=flat-square&label=Gitleaks" alt="Gitleaks" /></a>
+
+<!-- 技术栈组 -->
+<img src="https://img.shields.io/badge/Next.js-16.5.3-black?style=flat-square&logo=nextdotjs" alt="Next.js 16.5.3" />
+<img src="https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19.3.1" />
+<img src="https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.9.3" />
+<img src="https://img.shields.io/badge/TailwindCSS-3.4.19-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="TailwindCSS 3.4.19" />
+<img src="https://img.shields.io/badge/Vitest-4.0.18-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest 4.0.18" />
+
+<!-- 社区健康组 -->
+<a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License MIT" /></a>
+<a href="./.github/CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributing-Welcome-brightgreen?style=flat-square" alt="Contributing" /></a>
+<a href="./.github/CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Code%20of%20Conduct-v2.1-FF69B4?style=flat-square" alt="Code of Conduct" /></a>
+<a href="./.github/SECURITY.md"><img src="https://img.shields.io/badge/Security-Policy-red?style=flat-square" alt="Security Policy" /></a>
+
+<!-- 项目元数据组 -->
+<img src="https://img.shields.io/badge/version-1.1.0-blue?style=flat-square" alt="Version 1.1.0" />
+<img src="https://img.shields.io/badge/coverage-68%25-yellow?style=flat-square" alt="Coverage" />
+<a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center"><img src="https://img.shields.io/github/stars/YYC-Cube/YYC3-Customer-Care-Center.svg?style=flat-square&label=Stars" alt="GitHub Stars" /></a>
+<a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center"><img src="https://img.shields.io/github/forks/YYC-Cube/YYC3-Customer-Care-Center.svg?style=flat-square&label=Forks" alt="GitHub Forks" /></a>
+
 </div>
 
 # YYC³ Customer Care Center
 
-> 现代化AI代理服务落地页，基于Next.js 14+构建，集成国际化系统、3D场景交互、动画效果和响应式设计
-
-> ***YanYuCloudCube***
-> 言启象限 | 语枢未来
-> ***Words Initiate Quadrants, Language Serves as Core for the Future***
-
-> 万象归元于云枢 | 深栈智启新纪元
-> ***All things converge in the cloud pivot; Deep stacks ignite a new era of intelligence***
+> **YYC³**（YanYuCloudCube™ · 注册商标）
+> _言启象限 | 语枢未来_
+> **_Words Initiate Quadrants, Language Serves as Core for Future_**
+> _万象归元于云枢 | 深栈智启新纪元_
+> **_All things converge in cloud pivot; Deep stacks ignite a new era of intelligence_**
 
 ---
 
-## 📋 项目概述
+现代化企业级客户关怀中心管理平台：客户管理、任务协作、审批流程、财务分析、智能沟通一站式覆盖，基于 Next.js 16 App Router + React 19 + TypeScript 全栈构建。
 
-YYC³ Customer Care Center（YYC3-CCC）项目是一个基于「五高五标五化」理念的现代化AI代理服务落地页，采用Next.js 14+构建，集成了国际化系统、3D场景交互、动画效果和响应式设计。
+## 目录
 
-项目旨在为企业提供智能、高效、安全的客户关怀中心解决方案，通过AI技术提升客户服务质量和效率。
+- [核心特性](#核心特性)
+- [技术栈](#技术栈)
+- [架构总览](#架构总览)
+- [快速开始](#快速开始)
+- [部署](#部署)
+- [项目结构](#项目结构)
+- [文档导航](#文档导航)
+- [贡献指南](#贡献指南)
+- [安全政策](#安全政策)
+- [联系方式](#联系方式)
 
-## 🚀 核心特性
+## 核心特性
 
-### 智能服务
-- **AI代理服务**：智能客服、智能表单、智能数据分析
-- **预测分析**：基于历史数据的智能预测和推荐
-- **自动化工作流**：智能审批、自动任务分配
+**智能服务** — 客户数据智能分析、智能表单、预测分析、自动化工作流与任务分配。
 
-### 现代化架构
-- **Next.js 14+ App Router**：现代化的路由系统
-- **React 19**：最新的React特性和性能优化
-- **TypeScript 5**：类型安全的代码base
-- **Tailwind CSS**：实用优先的CSS框架
+**现代架构** — Next.js 16 App Router、React 19 并发特性、TypeScript 严格类型、Tailwind CSS 设计令牌体系。
 
-### 沉浸式体验
-- **Spline 3D场景**：交互式3D界面
-- **Framer Motion动画**：流畅的动画效果
-- **粒子效果**：动态视觉效果
-- **响应式设计**：完美适配各种设备
+**沉浸体验** — Framer Motion 动画、响应式多端适配（桌面/平板/移动/PWA）、深浅色主题。
 
-### 国际化支持
-- **多语言切换**：内置国际化系统
-- **本地化适配**：支持不同地区的语言和文化
-- **RTL支持**：支持从右到左的语言
+**工程质量** — 单元 + 集成测试（Vitest）、CI 三阶段门禁（质量/测试/构建）、gitleaks 密钥防护、生产依赖 0 高危漏洞基线。
 
-### 高性能优化
-- **图片懒加载**：优化加载速度
-- **代码分割**：减少初始加载时间
-- **预渲染**：提升首屏性能
-- **缓存策略**：优化重复访问
-
-## 🛠️ 技术栈
+## 技术栈
 
 | 类别 | 技术 | 版本 |
 |------|------|------|
-| 前端框架 | Next.js | 15.0.3 |
-| UI库 | React | 19.0.0 |
-| 类型系统 | TypeScript | 5.0.0 |
-| 样式方案 | Tailwind CSS | 3.4.17 |
-| UI组件 | shadcn/ui + Radix UI | 最新版 |
-| 动画库 | Framer Motion | 最新版 |
-| 3D场景 | @splinetool/react-spline | 最新版 |
-| 粒子效果 | @tsparticles/react | 最新版 |
-| 图表库 | recharts | 最新版 |
-| 图标库 | lucide-react | 0.454.0 |
-| 部署方式 | Docker / Node standalone | - |
+| 前端框架 | Next.js（App Router + Turbopack） | 16.5.3 |
+| UI 运行时 | React | 19.3.1 |
+| 类型系统 | TypeScript | 5.9.3 |
+| 样式方案 | Tailwind CSS（设计令牌） | 3.4.19 |
+| UI 组件 | shadcn/ui + Radix UI | 最新版 |
+| 动画库 | Framer Motion | 12.43.0 |
+| 图表库 | Recharts | 2.15.4 |
+| 图标体系 | yyc3-icons（多端统一） + lucide-react | 0.577.0 |
+| 测试框架 | Vitest + Testing Library | 4.0.18 |
+| 可观测性 | Sentry | 11.26.0 |
+| 部署方式 | Docker / Node standalone / GitHub Pages 静态导出 | - |
 
-## 📦 快速开始
+## 架构总览
+
+```mermaid
+graph TB
+    subgraph Client["客户端层"]
+        Web["Web 浏览器"]
+        PWA["PWA 安装"]
+    end
+
+    subgraph AppRouter["Next.js App Router 层"]
+        UI["UI 路由<br/>(49 静态页面)"]
+        API["Route Handlers<br/>/api/health · /api/customers<br/>/api/tasks · /api/okrs 等"]
+        Proxy["Proxy 中间件<br/>安全响应头 / IP 访问控制"]
+    end
+
+    subgraph Core["核心模块层"]
+        Customers["客户管理"]
+        Tasks["任务协作"]
+        Approval["审批流程"]
+        Finance["财务分析"]
+        Communication["沟通协作"]
+        AI["智能分析"]
+    end
+
+    subgraph Infra["基础设施层"]
+        Components["shadcn/ui 组件库"]
+        I18n["国际化 i18n"]
+        DesignTokens["Tailwind 设计令牌"]
+        Icons["yyc3-icons 图标体系"]
+    end
+
+    Client --> AppRouter
+    PWA --> AppRouter
+    AppRouter --> Core
+    Core --> Infra
+```
+
+**数据流**：浏览器/PWA → Proxy 中间件（安全头注入 + CIDR 访问控制）→ Route Handler / 静态预渲染页面 → 核心业务模块 → Radix UI 组件 + 设计令牌渲染。
+
+**徽章分组说明**：顶部徽章按「家族品牌 → CI 状态 → 技术栈 → 社区健康 → 项目元数据」四段分组，全部链接指向实际 Workflow / 文件 / 页面，CI 徽章由 GitHub Actions 状态接口实时驱动。
+
+## 快速开始
 
 ### 环境要求
 
-- Node.js 18.0+
-- npm 9.0+ 或 yarn 1.22+
+- Node.js 18.18+（推荐 22 LTS）
+- npm 9+
 
 ### 安装
 
 ```bash
-# 克隆仓库
-git clone https://github.com/YYC-Cube/yyc3-customer-care-center.git
-
-# 进入项目目录
-cd yyc3-customer-care-center
-
-# 安装依赖
-npm install
-# 或
-yarn install
+git clone https://github.com/YYC-Cube/YYC3-Customer-Care-Center.git
+cd YYC3-Customer-Care-Center
+npm install --legacy-peer-deps
 ```
 
 ### 开发运行
 
 ```bash
-# 启动开发服务器（端口 3200）
-npm run dev
-# 或
-yarn dev
-
-# 构建生产版本
-npm run build
-# 或
-yarn build
-
-# 预览生产构建（端口 3200）
-npm start
-# 或
-yarn start
-
-# 代码格式化
-npm run format
-# 或
-yarn format
-
-# 代码格式检查
-npm run format:check
-# 或
-yarn format:check
-
-# 代码检查
-npm run lint
-# 或
-yarn lint
-
-# 类型检查
-npm run type-check
-# 或
-yarn type-check
-
-# 运行测试
-npm run test
-# 或
-yarn test
-
-# 运行单元测试
-npm run test:unit
-# 或
-yarn test:unit
-
-# 生成测试覆盖率报告
-npm run test:coverage
-# 或
-yarn test:coverage
-
-# 运行测试 UI
-npm run test:ui
-# 或
-yarn test:ui
-
-# 监视模式运行测试
-npm run test:watch
-# 或
-yarn test:watch
+npm run dev          # 开发服务器（端口 3204）
+npm run build        # 生产构建（standalone 输出）
+npm start            # 运行生产构建
+npm run build:static # 静态导出（GitHub Pages 用）
 ```
 
-### 🚀 部署
+### 质量命令
 
-项目提供两种部署方式：**Docker 容器化**（推荐，含数据库与缓存编排）与 **Node standalone**（单进程、无外部依赖）。
+```bash
+npm run type-check    # TypeScript 类型检查
+npm run lint          # ESLint 检查
+npm run format        # Prettier 格式化
+npm run format:check  # 格式检查
+npm run test          # Vitest 交互模式
+npm run test:unit     # 单元测试 + 覆盖率
+npm run test:coverage # 覆盖率报告
+npm run test:ui       # 测试 UI 面板
+npm run test:watch    # 监视模式
+```
+
+## 部署
+
+项目提供三种部署方式：**Docker 容器化**（含 Redis/PostgreSQL 编排）、**Node standalone**（单进程零依赖）与 **GitHub Pages 静态导出**（ccc.yyc3.vip）。
 
 ### Docker 部署（推荐）
 
-项目支持 Docker 容器化部署：
-
 ```bash
-# 使用 Docker Compose 启动所有服务
-docker-compose up -d
-
-# 查看服务状态
-docker-compose ps
-
-# 查看日志
-docker-compose logs -f
-
-# 停止服务
-docker-compose down
+docker-compose up -d     # 启动应用 + Redis + PostgreSQL
+docker-compose ps        # 查看服务状态
+docker-compose logs -f   # 查看日志
+docker-compose down      # 停止服务
 ```
 
-**Docker Compose 包含的服务**：
-- 应用服务（端口 3200）
-- Redis 缓存服务（端口 6379）
-- PostgreSQL 数据库服务（端口 5432）
+**Docker Compose 编排服务**：应用服务（端口 3204）、Redis 缓存（6379）、PostgreSQL 数据库（5432）。
 
 ### Node standalone 部署
 
@@ -203,151 +189,107 @@ npm run build
 node .next/standalone/server.js
 ```
 
+### 静态导出（GitHub Pages）
+
+推送 `main` 自动触发 `deploy-pages.yml` 工作流，发布至 https://ccc.yyc3.vip 。
+
 详见 [部署运维 - CICD 完整指南](./docs/YYC3-CCC-部署运维/108-YYC3-CCC-部署运维-CICD完整指南.md)
 
-## 📁 项目结构
+## 项目结构
 
 ```
-yyc3-customer-care-center/
-├── app/                 # Next.js App Router
-│   ├── ai/              # AI相关功能
-│   ├── analysis/        # 数据分析
-│   ├── analytics/       # 分析仪表板
-│   ├── approval/        # 审批流程
-│   ├── communication/   # 沟通功能
-│   ├── customers/       # 客户管理
-│   ├── finance/         # 财务管理
-│   ├── components/      # 组件
-│   ├── lib/             # 工具库
-│   ├── locales/         # 国际化文件
-│   ├── page.tsx         # 首页
-│   └── layout.tsx       # 布局
-├── components/          # 共享组件
-│   ├── ai/              # AI组件
-│   ├── analytics/       # 分析组件
-│   ├── ui/              # UI组件
-│   └── ...              # 其他组件
-├── public/              # 静态资源
-├── docs/                # 文档目录
-├── package.json         # 项目配置
-├── tsconfig.json        # TypeScript配置
-├── tailwind.config.js   # Tailwind配置
-└── README.md            # 项目说明
+YYC3-Customer-Care-Center/
+├── app/                    # Next.js App Router
+│   ├── ai/                 # AI 智能分析（客户数据 / 智能表单）
+│   ├── analysis/           # 数据分析（完整性分析）
+│   ├── analytics/          # 分析仪表板（销售 / 性能 / 预测）
+│   ├── approval/           # 审批流程
+│   ├── api/                # Route Handlers（9 个端点组）
+│   ├── communication/      # 沟通协作（聊天/会议/文档/通知）
+│   ├── customers/          # 客户管理
+│   ├── finance/            # 财务管理（预算/发票/支付/报表）
+│   ├── security/           # 安全（MFA）
+│   ├── system/             # 系统管理（数据库/初始化）
+│   ├── layout.tsx          # 根布局（yyc3-icons 图标注入）
+│   └── page.tsx            # 首页
+├── components/             # 共享组件（80+ 模块）
+│   ├── ui/                 # shadcn/ui 基础组件
+│   ├── ai/                 # AI 组件
+│   ├── analytics/          # 分析组件
+│   └── ...                 # 业务组件
+├── lib/                    # 核心工具库（i18n / API client / CIDR）
+├── types/                  # TypeScript 类型定义
+├── hooks/                  # 自定义 React Hooks
+├── workers/                # Web Worker（数据处理）
+├── tests/                  # 测试（unit + integration）
+├── public/                 # 静态资源
+│   └── yyc3-icons/         # 多端统一图标体系（android/ios/macos/tvos/watchos/windows）
+├── scripts/                # 构建与迁移脚本
+├── docs/                   # 文档体系（16 类目录，177 篇）
+└── .github/workflows/      # CI 工作流（ci / deploy-pages / gitleaks）
 ```
 
-## 📚 文档体系
+## 文档导航
 
-项目采用完整的文档体系，包含以下类别：
+| 文档类别 | 路径 | 说明 |
+|----------|------|------|
+| 团队标规 | `docs/YYC3-团队通用-标规文档/` | 标头标尾 / 开发标准 / 命名规范 / 文档闭环 |
+| 开发指南 | `docs/YYC3-团队通用-开发指南/` | 快速入门 / 架构总纲 / 编码规范 / 测试策略 |
+| 项目总览 | `docs/YYC3-CCC-项目总览/` | 系统简介 |
+| 需求规划 | `docs/YYC3-CCC-需求规划/` | 项目章程 / 需求说明书 / AI 功能设计 |
+| 架构设计 | `docs/YYC3-CCC-架构设计/` | 系统 / 数据 / 技术架构 |
+| 部署运维 | `docs/YYC3-CCC-部署运维/` | 部署方案 / CICD 配置 / 监控告警 |
+| API 文档 | `docs/YYC3-CCC-API文档/` | 接口设计 / 测试用例 |
+| 测试文档 | `docs/YYC3-CCC-测试文档/` | 测试规范 / 测试方案 |
+| 用户手册 | `docs/YYC3-CCC-用户手册/` | 快速开始 / 常见问题 |
+| 文档治理 | `docs/YYC3-CCC-文档治理/` | 文档映射 / 审查报告 / 同步机制 |
+| 验收系统 | `docs/YYC3-项目闭环-验收系统/` | 验收标准 / 闭环提示 |
+| 审核报告 | `docs/YYC3-CCC-审核报告/` | 标准化审核 / UI 一致性审核 |
 
-### 核心文档
-- **需求规划**：项目章程、需求说明书等
-- **项目规划**：项目管理计划、进度计划等
-- **架构设计**：系统架构、数据架构等
-- **详细设计**：模块设计、UI/UX规范等
-- **API文档**：接口设计、测试用例等
+## 贡献指南
 
-### 技术文档
-- **类型定义**：TypeScript类型声明
-- **测试文档**：测试规范、测试方案等
-- **部署运维**：部署方案、监控告警等
-- **用户手册**：快速开始、常见问题等
+详见 [CONTRIBUTING.md](./.github/CONTRIBUTING.md)。核心要求：
 
-### CI/CD 文档
-- **CI/CD 指南**：[YYC3-CCC-CICD-GUIDE.md](./docs/YYC3-CCC-CICD-GUIDE.md)
-  - GitHub Actions 工作流配置
-  - Docker 部署流程
-  - Sentry 监控集成
-  - IP 访问控制配置
+- 分支模型：`main`（生产）/ `feature/*` / `bugfix/*`
+- 提交规范：[Conventional Commits](https://www.conventionalcommits.org/)
+- PR 必须通过 CI 三阶段门禁（Quality / Test / Build）与 gitleaks 扫描
+- 代码遵循 ESLint + Prettier 配置，组件 PascalCase、工具 camelCase
 
-### 监控与安全文档
-- **Sentry 集成指南**：[Sentry 配置文档](./docs/YYC3-CCC-CICD-GUIDE.md#sentry-监控集成)
-  - 错误追踪配置
-  - 性能监控设置
-  - 用户会话重放
-  - 告警通知配置
-- **IP 访问控制**：[访问控制文档](./docs/YYC3-CCC-CICD-GUIDE.md#ip-访问控制)
-  - CIDR 匹配规则
-  - 访问策略配置
-  - 安全策略实施
+## 安全政策
 
-### 审核文档
-- **文档审查报告**：[YYC3-CCC-文档审查报告.md](./docs/YYC3-CCC-文档审查报告.md)
-  - 文档与实际配置对比
-  - 差异分析和修复建议
+详见 [SECURITY.md](./.github/SECURITY.md)：当前支持 1.1.x，漏洞通过 GitHub Security Advisories 私密报告，CI 强制生产依赖 0 高危漏洞 + gitleaks 全历史密钥扫描。
 
-## 🤝 贡献指南
-
-### 开发流程
-
-1. **分支管理**：
-   - `main`：生产分支
-   - `develop`：开发分支
-   - `feature/*`：功能分支
-   - `bugfix/*`：Bug修复分支
-
-2. **提交规范**：
-   - 使用Conventional Commits规范
-   - 提交信息格式：`<类型>[可选 范围]: <描述>`
-
-3. **代码审查**：
-   - 所有PR必须经过代码审查
-   - 确保代码符合TypeScript类型检查
-   - 确保通过ESLint检查
-
-### 开发规范
-
-- **代码风格**：遵循ESLint和Prettier配置
-- **命名规范**：
-  - 组件文件：PascalCase.tsx
-  - 工具文件：camelCase.ts
-  - 配置文件：kebab-case.config.js
-- **文档规范**：遵循项目文档模板
-
-## 🔒 安全规范
-
-- **认证系统**：基于JWT的无状态认证
-- **权限控制**：基于角色的访问控制(RBAC)
-- **数据加密**：敏感数据传输和存储加密
-- **输入验证**：所有用户输入的验证和清理
-- **安全审计**：定期的安全审计和漏洞扫描
-
-## 📊 性能指标
-
-### 前端性能
-- **首次内容绘制(FCP)**：< 1.5秒
-- **最大内容绘制(LCP)**：< 2.5秒
-- **首次输入延迟(FID)**：< 100毫秒
-- **累积布局偏移(CLS)**：< 0.1
-- **首次字节时间(TTFB)**：< 800毫秒
-
-### 后端性能
-- **API响应时间**：< 200毫秒 (95th percentile)
-- **数据库查询时间**：< 100毫秒 (平均)
-- **缓存命中率**：> 90%
-- **并发处理能力**：> 1000 请求/秒
-- **系统可用性**：> 99.9%
-
-## 📞 联系方式
+## 联系方式
 
 - **项目维护**：YYC³ Team
-- **邮箱**：admin@0379.email
-- **网站**：https://www.yanyucloud.com
-- **GitHub**：https://github.com/YYC-Cube/yyc3-customer-care-center
+- **邮箱**：<admin@0379.email>
+- **GitHub**：<https://github.com/YYC-Cube/YYC3-Customer-Care-Center>
+- **在线演示**：<https://ccc.yyc3.vip>
 
-## 📄 许可证
+## 许可证
 
-MIT License
+[MIT License](./LICENSE) — Copyright (c) 2026 YanYuCloudCube™（YYC³）
+
+## 仓库标签
+
+`customer-care-center` · `nextjs` · `react` · `typescript` · `tailwindcss` · `shadcn-ui` · `enterprise-management` · `crm` · `pwa` · `vitest` · `docker` · `yyc3` · `yanyucloudcube`
 
 ---
 
-<div align="center">
+## 变更历史
 
-> 「***YanYuCloudCube***」
-> 「***<admin@0379.email>***」
-> 「***Words Initiate Quadrants, Language Serves as Core for the Future***」
-> 「***All things converge in the cloud pivot; Deep stacks ignite a new era of intelligence***」
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.2.0 | 2026-12-24 | 顶图统一 yyc3-family.png 原尺寸、徽章体系重构（CI 状态实时徽章 + 分组）、Mermaid 架构图、死链修复、技术栈版本对齐、yyc3-icons 图标体系接入 | YYC³ Team |
+| v1.1.0 | 2026-01-23 | 初始 README | YYC³ Team |
 
-</div>
+---
 
-**最后更新时间**: 2026-01-23
-**文档版本**: v1.0.0
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:admin@0379.email">admin@0379.email</a></sub>
+</p>

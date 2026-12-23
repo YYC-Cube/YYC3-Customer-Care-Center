@@ -34,10 +34,10 @@
 
 ### 2. 克隆仓库
 
-\`\`\`bash
-git clone <https://github.com/YOUR_USERNAME/yanyu-ems.git>
-cd yanyu-ems
-\`\`\`
+```bash
+git clone https://github.com/YOUR_USERNAME/YYC3-Customer-Care-Center.git
+cd YYC3-Customer-Care-Center
+```
 
 ### 3. 创建分支
 
@@ -283,9 +283,9 @@ docs/
 
 ## 联系方式
 
-- 邮箱: <dev@yanyu-cloud.com>
-- 讨论区: <https://github.com/your-org/yanyu-ems/discussions>
-- Issue: <https://github.com/your-org/yanyu-ems/issues>
+- 邮箱: <admin@0379.email>
+- Issue: <https://github.com/YYC-Cube/YYC3-Customer-Care-Center/issues>
+- 安全漏洞: <https://github.com/YYC-Cube/YYC3-Customer-Care-Center/security/advisories/new>
 
 ---
 
