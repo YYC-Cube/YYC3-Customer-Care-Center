@@ -19,7 +19,7 @@ complexity: basic
 > **本文件的原版本为空（0 字节）**，此处补齐为完整可执行体系。
 > **定位**：后端是"前端已就绪、数据层刚起步"场景下的**契约兑现层**——不重写前端、不发明新架构，只把前端已有的期待变成真实的响应。
 > **兄弟体系**：数据库侧见 `YYC3-项目数据库构建提示词/`；验收侧见 `YYC3-项目验收-闭环提示词/`（六环）。
-> **统一基线**（三套体系共享，冲突以本处为准）：Next.js 16 App Router · React 19 · TS strict · shadcn/ui · Radix UI · Tailwind v4 · pnpm workspace · Turborepo · PostgreSQL ≥16 · pgvector · **Drizzle ORM**（存量 `schema.prisma` 不迁移）· **Zod 单一来源 `packages/validations`** · Vercel AI SDK · Better Auth（或既有中间件）· 开发端口 **3030** · 前端 UI 完成度 **≥80%**，真实数据接入率 **≤20%**。
+> **统一基线**（三套体系共享，冲突以本处为准）：Next.js 16 App Router · React 19 · TS strict · shadcn/ui · Radix UI · Tailwind v4 · pnpm workspace · Turborepo · PostgreSQL ≥16 · pgvector · **Drizzle ORM**（存量 `schema.prisma` 不迁移）· **Zod 单一来源 `packages/validations`** · AI SDK · Better Auth（或既有中间件）· 开发端口 **3030** · 前端 UI 完成度 **≥80%**，真实数据接入率 **≤20%**。
 
 ---
 
@@ -59,7 +59,7 @@ B-09 交付与交接 → 进入闭环验收 R2 契约环
 Next.js 16 App Router · React 19 · TS strict · pnpm workspace + Turborepo
 ORM: Drizzle（存量 Prisma 不迁移）· DB: PostgreSQL ≥16 + pgvector
 校验: Zod，唯一来源 packages/validations
-AI: Vercel AI SDK（streamText / generateObject / ToolLoopAgent）
+AI: AI SDK（streamText / generateObject / ToolLoopAgent）
 Auth: Better Auth 或既有中间件（禁止引入第二套）
 开发端口: 3030 起
 

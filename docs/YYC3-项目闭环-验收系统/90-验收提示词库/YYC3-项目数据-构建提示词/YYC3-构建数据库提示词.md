@@ -110,7 +110,7 @@ yyc3-ai-prompt-system/
 
 **`non-negotiables.md`** 列出不可协商的技术红线：使用 pnpm workspace；shadcn/ui 组件不二次封装为私有库；AI 端点强制 Zod 校验与速率限制；数据库主键使用 UUID 或 `cuid2`，禁止自增暴露；时间字段一律 `timestamptz`。
 
-**`team-context.md`** 记录 YYC3 的协作事实：前端由谁维护、数据库变更需要谁审批、部署目标环境（Vercel / 自托管 Neon）、AI 模型供应商偏好（如要求兼容多个 provider，避免锁定）。
+**`team-context.md`** 记录 YYC3 的协作事实：前端由谁维护、数据库变更需要谁审批、部署目标环境（自托管 Neon / Docker）、AI 模型供应商偏好（如要求兼容多个 provider，避免锁定）。
 
 ### 01-SESSION-MEMORY — 长会话记忆与闭环衔接层
 
@@ -161,7 +161,7 @@ L3 悬而未决锚点：明确列出未完成项与阻塞原因（如“conversa
 
 > 基于以下事实，输出 ORM 选型决策矩阵与最终推荐，不写代码：
 >
-> - 部署目标：Vercel Edge / Node runtime / 自托管
+> - 部署目标：Node runtime / 自托管 Docker
 > - 团队 SQL 熟练度：高 / 中 / 低
 > - 是否需要 Prisma Studio 式 GUI
 > - 是否大量使用 pgvector 与 JSONB
@@ -210,7 +210,7 @@ L3 悬而未决锚点：明确列出未完成项与阻塞原因（如“conversa
 
 ### 03-AI-INTEGRATION — AI 持久化与向量层
 
-前端已有 AI 相关 UI（对话、生成按钮等）时，这一层决定“AI 结果如何不丢失”。2026 年的默认模式是 **Vercel AI SDK + UIMessage 持久化 + pgvector 在同一 PostgreSQL 中**，避免引入独立向量数据库带来的运维复杂度和 ACID 断裂。
+前端已有 AI 相关 UI（对话、生成按钮等）时，这一层决定“AI 结果如何不丢失”。2026 年的默认模式是 **AI SDK + UIMessage 持久化 + pgvector 在同一 PostgreSQL 中**，避免引入独立向量数据库带来的运维复杂度和 ACID 断裂。
 
 **`rag-schema-prompt.md`** 生成与 RAG 相关的表结构提示词，核心表至少包括：
 
@@ -220,7 +220,7 @@ L3 悬而未决锚点：明确列出未完成项与阻塞原因（如“conversa
 
 提示词要求 AI **不单独创建“向量库”抽象**，而是把 embedding 作为 `chunks` 表的一列，用 pgvector 的 cosine distance 直接查询。多租户场景下，每一行带 `organization_id`，配合 RLS 或查询层强制过滤。
 
-**`structured-output-prompt.md`** 针对使用 `generateObject` / `streamObject` + Zod 的场景：要求 AI 在生成 schema 时同步产出对应的 Zod schema，并保证**数据库列与 Zod 字段一一映射**，避免“模型输出存不进库”的裂缝。Vercel AI SDK v6 的结构化输出以 Zod 为验证层，提示词应要求 AI 在同一个响应中同时给出 Drizzle table 定义和对应 Zod object。
+**`structured-output-prompt.md`** 针对使用 `generateObject` / `streamObject` + Zod 的场景：要求 AI 在生成 schema 时同步产出对应的 Zod schema，并保证**数据库列与 Zod 字段一一映射**，避免“模型输出存不进库”的裂缝。AI SDK v6 的结构化输出以 Zod 为验证层，提示词应要求 AI 在同一个响应中同时给出 Drizzle table 定义和对应 Zod object。
 
 **`multimodal-persistence-prompt.md`** 覆盖图片/文档/音频输入的落库策略：不把二进制塞进 PostgreSQL 行内，而是存储对象存储的 key + MIME + 尺寸元数据，并在 `messages` 或 `attachments` 表中维护引用关系。
 
