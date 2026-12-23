@@ -79,7 +79,7 @@ jobs:
           docker push "ghcr.io/${GITHUB_REPOSITORY,,}:latest"
 
       - name: Redeploy GitHub Pages（站点回滚）
-        run: npm ci --legacy-peer-deps && npm run build:static
+        run: npm ci --legacy-peer-deps --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=2000 --fetch-timeout=120000 && npm run build:static
         env:
           NEXT_TELEMETRY_DISABLED: '1'
 

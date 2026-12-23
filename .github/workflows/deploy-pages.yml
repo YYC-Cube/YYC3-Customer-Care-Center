@@ -43,9 +43,10 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci --legacy-peer-deps --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=2000 --fetch-timeout=120000
 
       # 静态导出不支持 route handler / proxy，脚本会构建剔除 API 的镜像后再导出
       - name: Build static export
