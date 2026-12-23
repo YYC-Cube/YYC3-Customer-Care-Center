@@ -22,8 +22,7 @@ const themeInitScript = `(function(){try{var t=localStorage.getItem('yyc3-theme'
 export const metadata: Metadata = {
   metadataBase: new URL('http://localhost:3201'),
   title: '言语云企业管理系统',
-  description: 'Created with 言语云',
-  generator: 'v0.dev',
+  description: 'YYC³ Customer Care Center 客户关怀中心',
   openGraph: {
     images: ['/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png'],
   },

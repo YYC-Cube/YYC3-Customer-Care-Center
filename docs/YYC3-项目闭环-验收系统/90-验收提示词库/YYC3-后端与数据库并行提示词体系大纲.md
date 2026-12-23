@@ -206,7 +206,7 @@ open_questions 三个字段。
 - Validation: Zod (shared client/server)
 - Database: PostgreSQL 18 (Neon or self-hosted)
 - Vector: pgvector with HNSW
-- AI: Vercel AI SDK (streamText / generateText / ToolLoopAgent)
+- AI: AI SDK (streamText / generateText / ToolLoopAgent)
 - Auth: Better Auth (or existing middleware)
 - Cache: Valkey (Redis-compatible)
 
@@ -217,7 +217,7 @@ open_questions 三个字段。
 - Using `experimental` Next.js flags in production branches
 ```
 
-Next.js 全栈基线在 2026 年已高度收敛：Next.js 16 + React 19 + Tailwind v4 + shadcn/ui + Drizzle + PostgreSQL + Zod + Vercel 是主流生产组合，shadcn/ui 建立在 Radix UI primitives 之上，提供可访问性保障与 RSC 兼容性。将这些写死在 `03-TECH-CONSTRAINTS.md` 中，可以防止代理在多轮会话中“创造性”地引入平行栈。
+Next.js 全栈基线在 2026 年已高度收敛：Next.js 16 + React 19 + Tailwind v4 + shadcn/ui + Drizzle + PostgreSQL + Zod + 自托管 Docker 是主流生产组合，shadcn/ui 建立在 Radix UI primitives 之上，提供可访问性保障与 RSC 兼容性。将这些写死在 `03-TECH-CONSTRAINTS.md` 中，可以防止代理在多轮会话中“创造性”地引入平行栈。
 
 ## 三、`10-code-analysis/`：底层代码分析（后端与数据库的共同入口）
 
@@ -381,7 +381,7 @@ Every Server Action proposal must include:
 
 ### `20.3-ai-sdk-integration.md`
 
-**提示词意图**：将 Vercel AI SDK 的接入限制在可控的模式选择内，避免代理在多轮会话中引入不兼容的调用形态。
+**提示词意图**：将 AI SDK 的接入限制在可控的模式选择内，避免代理在多轮会话中引入不兼容的调用形态。
 
 AI SDK 的模式选择应当由“功能需要什么”决定，而不是由代理的偏好决定：一次性生成用 `generateText`，结构化输出用 `Output.object()` + Zod schema，对话用 `streamText` + `useChat`，单次工具调用用 `generateText` with `tools`，多步工具推理用 `ToolLoopAgent`，长时运行用 WorkflowAgent。
 
@@ -734,7 +734,7 @@ Rules:
   script is stored in the runbook, not in the pipeline.
 ```
 
-Next.js 部署的推荐形态仍然是 Vercel 零配置，配合 Git 集成的 preview / production 双轨；CI 闸门应当把 lint、type-check、测试和迁移安全检查作为合并前的硬门禁，而不是部署后的通知。
+Next.js 部署的推荐形态是自托管 Docker / Node standalone，配合 Git 集成的 preview / production 双轨；CI 闸门应当把 lint、type-check、测试和迁移安全检查作为合并前的硬门禁，而不是部署后的通知。
 
 ### `50.3-production-monitoring.md`
 
@@ -743,7 +743,7 @@ Next.js 部署的推荐形态仍然是 Vercel 零配置，配合 Git 集成的 p
 
 Minimum signals:
 
-- Vercel Analytics / Web Vitals for frontend degradation correlated with
+- 自托管监控 / Web Vitals for frontend degradation correlated with
   backend changes.
 - Sentry (or equivalent) for server exceptions, with the same correlation
   ID as route logs.
@@ -764,7 +764,7 @@ Alert routing:
 
 Every deployment must have a written rollback before it goes live:
 
-1. Application rollback: revert to previous Vercel deployment. State
+1. Application rollback: revert to previous deployment. State
    whether the previous version is schema-compatible (yes for expand phase,
    no for contract phase).
 2. Database rollback: inverse SQL for the migration, with a note on data

@@ -1,6 +1,6 @@
 /**
  * @file route.ts
- * @description 动态占位图 Route Handler，替代 v0.dev 的 /placeholder.svg 查询参数占位图服务，消除 404
+ * @description 动态占位图 Route Handler，自建 /placeholder.svg 查询参数占位图服务，消除 404
  * @module app.placeholder.route
  * @author YYC³ Team
  * @version 1.0.0
@@ -18,7 +18,7 @@ const HEX_COLOR_RE = /^[0-9a-fA-F]{3,8}$/;
 
 /**
  * 生成占位 SVG（支持 height / width / text / bgColor / textColor 查询参数）
- * 与 v0.dev 占位图 URL 约定兼容：/placeholder.svg?height=60&width=200&text=企业标志
+ * URL 约定：/placeholder.svg?height=60&width=200&text=企业标志
  */
 /**
  * 解析尺寸参数：非法（NaN/负数/0）回退默认值，合法值钳制到 [1, 4096]
