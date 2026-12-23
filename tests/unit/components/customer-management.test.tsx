@@ -209,10 +209,12 @@ describe('CustomerManagement', () => {
       fireEvent.click(screen.getAllByText('添加客户')[0]);
       expect(screen.getByText('添加新客户')).toBeInTheDocument();
 
-      // 填写必填字段
+      // 填写必填字段 + 选填字段（覆盖 phone/location onChange）
       fireEvent.change(screen.getByPlaceholderText('输入客户姓名'), { target: { value: '测试新客' } });
       fireEvent.change(screen.getByPlaceholderText('输入公司名称'), { target: { value: '测试公司' } });
       fireEvent.change(screen.getByPlaceholderText('输入邮箱地址'), { target: { value: 'new@test.com' } });
+      fireEvent.change(screen.getByPlaceholderText('输入联系电话'), { target: { value: '138-0000-0000' } });
+      fireEvent.change(screen.getByPlaceholderText('输入详细地址'), { target: { value: '测试地址' } });
 
       // 提交按钮应变为可用
       const submitBtn = screen.getByRole('button', { name: '添加客户' });

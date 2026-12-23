@@ -1,0 +1,36 @@
+# CODEOWNERS — 代码评审责任矩阵（PR 自动指派评审人）
+# 评审规则：全部变更默认需要 YYC-Cube 评审（配合分支保护 required_reviews=1）
+
+# 全局默认：仓库所有者评审
+* @YYC-Cube
+
+# ── CI/CD 与基础设施（高风险，变更需评审确认安全）──
+/.github/workflows/ @YYC-Cube
+/Dockerfile @YYC-Cube
+/docker-compose.yml @YYC-Cube
+/next.config.mjs @YYC-Cube
+/vitest.config.ts @YYC-Cube
+/tsconfig.json @YYC-Cube
+/eslint.config.mjs @YYC-Cube
+/package.json @YYC-Cube
+/package-lock.json @YYC-Cube
+
+# ── 安全关键路径 ──
+/proxy.ts @YYC-Cube
+/lib/security/ @YYC-Cube
+/lib/cidr.ts @YYC-Cube
+/.github/SECURITY.md @YYC-Cube
+
+# ── 核心架构层 ──
+/app/ @YYC-Cube
+/components/ui/ @YYC-Cube
+/lib/ @YYC-Cube
+/types/ @YYC-Cube
+
+# ── 设计令牌 SSOT（影响全站视觉）──
+/lib/design-tokens.ts @YYC-Cube
+/tailwind.config.ts @YYC-Cube
+
+# ── 文档体系 ──
+/docs/ @YYC-Cube
+/README.md @YYC-Cube

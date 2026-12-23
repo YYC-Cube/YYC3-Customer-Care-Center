@@ -1,0 +1,112 @@
+# 监控告警：定时巡检生产端点，异常自动开 issue，恢复自动关闭
+# 安全约束：${{ }} 仅引用 GitHub 内置上下文与 secrets，正文经 env 间接传递
+name: Monitor
+
+on:
+  schedule:
+    # 每 15 分钟巡检一次生产与预发端点
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      endpoints:
+        description: '自定义巡检端点（逗号分隔，默认内置清单）'
+        required: false
+        default: ''
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: true
+
+env:
+  # 生产站点（GitHub Pages）
+  PROD_URL: https://ccc.yyc3.vip
+  # 镜像健康端点（GHCR 元数据可达性）
+  GHCR_PACKAGE: ghcr.io/yyc-cube/yyc3-customer-care-center
+
+jobs:
+  health-check:
+    name: Health Check & Alert
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe production endpoints
+        id: probe
+        env:
+          PROD_URL: ${{ env.PROD_URL }}
+          CUSTOM: ${{ inputs.endpoints }}
+        run: |
+          # 端点清单：默认生产清单，可被 workflow_dispatch 自定义覆盖
+          if [ -n "$CUSTOM" ]; then
+            IFS=',' read -ra URLS <<< "$CUSTOM"
+          else
+            URLS=("$PROD_URL" "$PROD_URL/api/health" "$PROD_URL/placeholder.svg?height=32&width=32" "$PROD_URL/manifest.json")
+          fi
+
+          declare -a FAILED=()
+          for url in "${URLS[@]}"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$url" || echo "000")
+            echo "- $code $url" >> /tmp/report.md
+            if [ "$code" != "200" ]; then
+              FAILED+=("$code $url")
+              echo "endpoint=$url" >> "$GITHUB_OUTPUT" || true
+            fi
+          done
+
+          {
+            echo "report<<EOF"
+            cat /tmp/report.md
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+          if [ ${#FAILED[@]} -eq 0 ]; then
+            echo "status=healthy" >> "$GITHUB_OUTPUT"
+            echo "✓ 全部端点 200"
+          else
+            echo "status=unhealthy" >> "$GITHUB_OUTPUT"
+            printf '故障明细:\n%s\n' "${FAILED[*]}"
+          fi
+
+      - name: Create or update alert issue
+        if: steps.probe.outputs.status == 'unhealthy'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          REPORT: ${{ steps.probe.outputs.report }}
+        run: |
+          # 告警 issue 固定标签，幂等复用（存在则追加时间线）
+          TITLE="🚨 生产端点异常告警"
+          BODY="## 端点巡检失败
+
+          $REPORT
+
+          ---
+          巡检时间: $(date -u '+%Y-%m-%d %H:%M UTC')
+          巡检工作流: ${GITHUB_SERVER_URL}/${REPO}/actions/runs/${GITHUB_RUN_ID}
+
+          ### 处置指引
+          1. 查看上方失败端点与状态码
+          2. 如为部署问题 → 运行 rollback.yml 回滚至上一版本
+          3. 修复后本 issue 将被监控工作流自动关闭"
+
+          ISSUE=$(gh issue list --repo "$REPO" --label monitoring-alert --state open --json number --jq 'first(.[]).number // empty')
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" --repo "$REPO" --body "$BODY"
+          else
+            gh issue create --repo "$REPO" --title "$TITLE" --body "$BODY" --label monitoring-alert
+          fi
+
+      - name: Auto-close resolved alert
+        if: steps.probe.outputs.status == 'healthy'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          # 恢复后自动关闭所有打开的告警 issue 并留痕
+          for ISSUE in $(gh issue list --repo "$REPO" --label monitoring-alert --state open --json number --jq '.[].number'); do
+            gh issue comment "$ISSUE" --repo "$REPO" --body "✅ 端点已恢复正常，告警自动关闭。恢复确认时间: $(date -u '+%Y-%m-%d %H:%M UTC')"
+            gh issue close "$ISSUE" --repo "$REPO"
+          done

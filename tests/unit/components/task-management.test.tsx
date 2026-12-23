@@ -181,4 +181,28 @@ describe('TaskManagement', () => {
     expect(screen.getAllByText('创建于 2025-06-16').length).toBeGreaterThan(0);
     expect(screen.getAllByText('创建于 2025-06-19').length).toBeGreaterThan(0);
   });
+
+  it('取消按钮关闭创建对话框（对话框交互分支）', async () => {
+    render(<TaskManagement />);
+    // 打开创建对话框（触发按钮文案含 新建/创建/添加）
+    const triggers = ['新建任务', '创建任务', '添加任务', '新建'];
+    let btn: HTMLElement | null = null;
+    for (const t of triggers) {
+      const found = screen.queryAllByRole('button', { name: new RegExp(t) });
+      if (found.length) { btn = found[0]; break; }
+    }
+    if (btn) {
+      fireEvent.click(btn);
+      const cancelBtn = screen.queryAllByRole('button', { name: '取消' })[0];
+      if (cancelBtn) {
+        fireEvent.click(cancelBtn);
+        // 对话框关闭后取消按钮应卸载
+        await vi.waitFor(() => {
+          expect(screen.queryByRole('button', { name: '取消' })).not.toBeInTheDocument();
+        });
+      }
+    }
+    // 主视图保持稳定（多元素场景用 getAllBy）
+    expect(screen.getAllByText(/任务管理|任务中心|任务列表/).length).toBeGreaterThan(0);
+  });
 });

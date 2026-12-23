@@ -1,0 +1,137 @@
+# 故障回滚：按历史版本回滚生产（Pages 重部署 + 镜像重打标）
+# 安全约束：${{ }} 仅引用 GitHub 内置上下文与 inputs（版本号经正则白名单校验）
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_version:
+        description: '回滚目标版本（如 1.1.0，对应 git tag v1.1.0）'
+        required: true
+        default: ''
+      confirm:
+        description: '输入 ROLLBACK 确认执行'
+        required: true
+        default: ''
+
+permissions:
+  contents: write
+  packages: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rollback
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: Rollback Production
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: Production
+    steps:
+      - name: Validate inputs
+        env:
+          VERSION: ${{ inputs.target_version }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          # 版本号白名单校验（防注入：仅允许数字与点）
+          if ! echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::版本号格式非法（应为 X.Y.Z）: $VERSION"; exit 1
+          fi
+          if [ "$CONFIRM" != "ROLLBACK" ]; then
+            echo "::error::未输入 ROLLBACK 确认，中止回滚"; exit 1
+          fi
+          echo "target=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ inputs.target_version }}
+
+      - name: Verify tag exists and is healthy
+        env:
+          VERSION: ${{ inputs.target_version }}
+        run: |
+          if ! git rev-parse "v$VERSION" > /dev/null 2>&1; then
+            echo "::error::git tag v$VERSION 不存在"; exit 1
+          fi
+          echo "回滚目标: v$VERSION ($(git rev-parse --short "v$VERSION"))"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Re-tag image to latest（镜像回滚）
+        env:
+          VERSION: ${{ inputs.target_version }}
+        run: |
+          # 将目标版本镜像重新打 latest 标签（依赖该版本曾跑过 release.yml）
+          docker pull "ghcr.io/${GITHUB_REPOSITORY,,}:${VERSION}" || {
+            echo "::error::镜像 ghcr.io/${GITHUB_REPOSITORY,,}:${VERSION} 不存在（该版本未经 release 流水线发布）"
+            echo "::error::若为更早版本，请参照运维手册手动构建：docker build -t IMAGE:V . && docker push"
+            exit 1
+          }
+          docker tag "ghcr.io/${GITHUB_REPOSITORY,,}:${VERSION}" "ghcr.io/${GITHUB_REPOSITORY,,}:latest"
+          docker push "ghcr.io/${GITHUB_REPOSITORY,,}:latest"
+
+      - name: Redeploy GitHub Pages（站点回滚）
+        run: npm ci --legacy-peer-deps && npm run build:static
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .static-export/out
+
+      - name: Deploy to GitHub Pages
+        id: pages-deploy
+        uses: actions/deploy-pages@v5
+
+      - name: Post-rollback health verification
+        env:
+          URL: ${{ steps.pages-deploy.outputs.page_url }}
+        run: |
+          sleep 15
+          for i in $(seq 1 6); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "${URL%/}" || echo "000")
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          if [ "$code" != "200" ]; then
+            echo "::error::回滚后站点仍不可达（$code），请人工介入"
+            exit 1
+          fi
+          echo "✓ 回滚完成，站点恢复 200"
+
+      - name: Rollback report
+        env:
+          VERSION: ${{ inputs.target_version }}
+          PAGE_URL: ${{ steps.pages-deploy.outputs.page_url }}
+        run: |
+          {
+            echo "## ⏪ 生产回滚完成"
+            echo ""
+            echo "| 项 | 值 |"
+            echo "|---|---|"
+            echo "| 回滚版本 | v$VERSION |"
+            echo "| Pages 站点 | $PAGE_URL |"
+            echo "| 镜像 latest | ghcr.io/${GITHUB_REPOSITORY,,}:latest（已指向 v$VERSION）|"
+            echo ""
+            echo "### Docker 部署环境同步命令"
+            echo '```bash'
+            echo "docker pull ghcr.io/${GITHUB_REPOSITORY,,}:latest"
+            echo 'docker compose up -d app'
+            echo '```'
+            echo ""
+            echo "### 回滚后动作"
+            echo "1. 观察监控工作流（Monitor）下轮巡检是否恢复 200"
+            echo "2. 修复故障后正常走 release.yml 发布新版本"
+          } >> "$GITHUB_STEP_SUMMARY"
