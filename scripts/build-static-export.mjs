@@ -56,6 +56,8 @@ writeFileSync(
   join(MIRROR, 'public', 'placeholder.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100" role="img" aria-label="placeholder"><rect width="100%" height="100%" fill="#f5f5f5"/><rect x="1" y="1" width="198" height="98" fill="none" stroke="#a3a3a3" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 3"/></svg>\n`,
 );
+// 引用该动态路由的测试在镜像中无构建意义，一并剔除（tsc 会因模块缺失报错）
+rmSync(join(MIRROR, 'tests', 'unit', 'app-placeholder-route.test.ts'), { force: true });
 for (const f of ['proxy.ts', 'middleware.ts']) {
   rmSync(join(MIRROR, f), { force: true });
 }
