@@ -2,10 +2,10 @@
   "ci": {
     "collect": {
       "url": [
-        "http://localhost:3000",
-        "http://localhost:3000/customers",
-        "http://localhost:3000/tasks",
-        "http://localhost:3000/analytics"
+        "http://127.0.0.1:3200",
+        "http://127.0.0.1:3200/customers",
+        "http://127.0.0.1:3200/tasks",
+        "http://127.0.0.1:3200/analytics"
       ],
       "numberOfRuns": 3,
       "settings": {
