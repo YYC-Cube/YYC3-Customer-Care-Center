@@ -29,7 +29,8 @@
 <a href="./.github/SECURITY.md"><img src="https://img.shields.io/badge/Security-Policy-red?style=flat-square" alt="Security Policy" /></a>
 
 <!-- 项目元数据组 -->
-<img src="https://img.shields.io/badge/version-1.1.0-blue?style=flat-square" alt="Version 1.1.0" />
+<img src="https://img.shields.io/badge/version-1.1.1-blue?style=flat-square" alt="Version 1.1.1" />
+<a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-Customer-Care-Center/release.yml?style=flat-square&label=Release" alt="Release Pipeline" /></a>
 <a href="https://codecov.io/gh/YYC-Cube/YYC3-Customer-Care-Center"><img src="https://codecov.io/gh/YYC-Cube/YYC3-Customer-Care-Center/coverage/badge.svg?style=flat-square" alt="Coverage (Codecov)" /></a>
 <a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center"><img src="https://img.shields.io/github/stars/YYC-Cube/YYC3-Customer-Care-Center.svg?style=flat-square&label=Stars" alt="GitHub Stars" /></a>
 <a href="https://github.com/YYC-Cube/YYC3-Customer-Care-Center"><img src="https://img.shields.io/github/forks/YYC-Cube/YYC3-Customer-Care-Center.svg?style=flat-square&label=Forks" alt="GitHub Forks" /></a>
@@ -193,7 +194,41 @@ node .next/standalone/server.js
 
 推送 `main` 自动触发 `deploy-pages.yml` 工作流，发布至 https://ccc.yyc3.vip 。
 
-详见 [部署运维 - CICD 完整指南](./docs/YYC3-CCC-部署运维/108-YYC3-CCC-部署运维-CICD完整指南.md)
+详见 [部署运维 - 生产闭环流水线](./docs/YYC3-CCC-部署运维/109-YYC3-CCC-部署运维-生产闭环流水线.md) 与 [CICD 完整指南](./docs/YYC3-CCC-部署运维/108-YYC3-CCC-部署运维-CICD完整指南.md)
+
+## 生产闭环流水线
+
+从代码提交到生产运维的全链路自动化（11 节点闭环）：
+
+```mermaid
+flowchart LR
+    A[代码提交] --> B[代码评审<br/>CODEOWNERS]
+    B --> C[自动构建]
+    B --> D[单元/集成测试<br/>覆盖率门禁 80%]
+    B --> E[安全扫描<br/>audit+gitleaks+CodeQL]
+    C --> F{合并 main<br/>分支保护}
+    D --> F
+    E --> F
+    F --> G[tag vX.Y.Z]
+    G --> H[发布流水线<br/>release.yml]
+    H --> I[预发验证<br/>容器+冒烟+Lighthouse]
+    I --> J[生产发布<br/>GH Release + GHCR]
+    J --> K[监控告警<br/>15min 巡检]
+    K -->|异常| L[自动告警 issue]
+    L --> M[故障回滚<br/>rollback.yml]
+    M --> K
+    K -->|正常| N[迭代优化]
+    N --> A
+```
+
+| 节点 | 工作流 | 说明 |
+|------|--------|------|
+| 评审门禁 | 分支保护 + CODEOWNERS | main 必需 5 项状态检查 |
+| 发布 | [release.yml](./.github/workflows/release.yml) | tag 触发 → 镜像 → 预发 → 生产 |
+| 监控 | [monitor.yml](./.github/workflows/monitor.yml) | 定时巡检 + 告警 issue 自动创建/关闭 |
+| 回滚 | [rollback.yml](./.github/workflows/rollback.yml) | 版本白名单 + 确认词双保护 |
+
+完整操作手册见 [生产闭环流水线指南](./docs/YYC3-CCC-部署运维/109-YYC3-CCC-部署运维-生产闭环流水线.md)。
 
 ## 项目结构
 
@@ -280,6 +315,7 @@ YYC3-Customer-Care-Center/
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v1.3.0 | 2026-12-24 | 生产闭环流水线（release/monitor/rollback 三工作流 + 11 节点闭环 Mermaid 图）、分支保护 + CODEOWNERS、Codecov 实时徽章、覆盖率 96.69%、v1.1.1 发布 | YYC³ Team |
 | v1.2.0 | 2026-12-24 | 顶图统一 yyc3-family.png 原尺寸、徽章体系重构（CI 状态实时徽章 + 分组）、Mermaid 架构图、死链修复、技术栈版本对齐、yyc3-icons 图标体系接入 | YYC³ Team |
 | v1.1.0 | 2026-01-23 | 初始 README | YYC³ Team |
 
