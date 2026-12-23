@@ -474,7 +474,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
                 className="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
                 onClick={handleLogoClick}
               >
-                <img src="/yyc3-pwa-icon.png" alt="YYC Logo" className="w-full h-full object-contain" />
+                <img src="/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png" alt="YYC Logo" className="w-full h-full object-contain" />
               </div>
               <div className="text-center">
                 <p className="text-xs font-semibold text-transparent bg-clip-text bg-gradient-to-r from-primary-500 via-accent-500 to-primary-700 leading-tight">
@@ -490,7 +490,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
                 className="w-6 h-6 rounded-md flex items-center justify-center overflow-hidden cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
                 onClick={handleLogoClick}
               >
-                <img src="/yyc3-pwa-icon.png" alt="YYC Logo" className="w-full h-full object-contain" />
+                <img src="/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png" alt="YYC Logo" className="w-full h-full object-contain" />
               </div>
             </div>
           )}

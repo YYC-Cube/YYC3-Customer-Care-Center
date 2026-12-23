@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   description: 'Created with 言语云',
   generator: 'v0.dev',
   openGraph: {
-    images: ['/yyc3-pwa-icon.png'],
+    images: ['/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/yyc3-pwa-icon.png'],
+    images: ['/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png'],
     creator: '言语云',
   },
   icons: {

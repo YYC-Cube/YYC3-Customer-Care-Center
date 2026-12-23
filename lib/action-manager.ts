@@ -122,7 +122,7 @@ class ActionManager {
               if ('Notification' in window && Notification.permission === 'granted') {
                 new Notification('会议提醒', {
                   body: `会议"${data.title}"即将开始`,
-                  icon: '/yyc3-pwa-icon.png',
+                  icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
                 });
               }
             },
@@ -171,7 +171,7 @@ class ActionManager {
       if ('Notification' in window && Notification.permission === 'granted') {
         new Notification('系统通知', {
           body: data.message,
-          icon: '/yyc3-pwa-icon.png',
+          icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
         });
       }
     }

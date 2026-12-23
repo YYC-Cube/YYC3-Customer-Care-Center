@@ -112,7 +112,7 @@ export function QuickActionHandler({ onActionComplete }: QuickActionHandlerProps
           if (permission === 'granted') {
             new Notification('通知测试', {
               body: '通知功能测试成功！',
-              icon: '/yyc3-pwa-icon.png',
+              icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
             });
             actionManager.trigger('notifications', { message: '通知功能测试成功！' });
           } else {
@@ -179,7 +179,7 @@ export function QuickActionHandler({ onActionComplete }: QuickActionHandlerProps
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification('日程创建成功', {
         body: `会议"${scheduleData.title}"已创建`,
-        icon: '/yyc3-pwa-icon.png',
+        icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
       });
     }
   };
@@ -216,7 +216,7 @@ export function QuickActionHandler({ onActionComplete }: QuickActionHandlerProps
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification('资料更新成功', {
         body: '个人资料已成功更新',
-        icon: userAvatar || '/yyc3-pwa-icon.png',
+        icon: userAvatar || '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
       });
     }
   };
@@ -246,7 +246,7 @@ export function QuickActionHandler({ onActionComplete }: QuickActionHandlerProps
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification('设置保存成功', {
         body: '系统设置已成功保存',
-        icon: '/yyc3-pwa-icon.png',
+        icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
       });
     }
   };

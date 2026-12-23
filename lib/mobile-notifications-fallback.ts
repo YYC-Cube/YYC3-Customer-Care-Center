@@ -81,8 +81,8 @@ export class MobileNotificationFallback {
       try {
         const browserNotification = new Notification(options.title, {
           body: options.body,
-          icon: options.icon || '/yyc3-pwa-icon.png',
-          badge: options.badge || '/yyc3-pwa-icon.png',
+          icon: options.icon || '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
+          badge: options.badge || '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
           tag: options.tag,
           data: options.data,
           requireInteraction: false,

@@ -70,7 +70,7 @@ export class ButtonHandler {
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification('操作提示', {
         body: message,
-        icon: '/yyc3-pwa-icon.png',
+        icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
       });
     } else {
       alert(message);
@@ -82,7 +82,7 @@ export class ButtonHandler {
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification('操作成功', {
         body: message,
-        icon: '/yyc3-pwa-icon.png',
+        icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
       });
     } else {
       console.log('成功:', message);

@@ -54,7 +54,7 @@ export function PWAInstallPrompt() {
       if ('serviceWorker' in navigator && 'Notification' in window) {
         new Notification('ZUOYOU 企业管理系统', {
           body: '应用已成功安装到您的设备！',
-          icon: '/yyc3-pwa-icon.png',
+          icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
         });
       }
     };
@@ -119,7 +119,7 @@ export function PWAInstallPrompt() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-gradient-to-r from-primary-400 to-primary-500 rounded-lg flex items-center justify-center">
-                <img src="/yyc3-pwa-icon.png" alt="ZUOYOU" className="w-5 h-5 object-contain" />
+                <img src="/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png" alt="ZUOYOU" className="w-5 h-5 object-contain" />
               </div>
               <div>
                 <CardTitle className="text-sm font-semibold text-neutral-800">安装应用</CardTitle>

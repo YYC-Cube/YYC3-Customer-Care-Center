@@ -17,7 +17,7 @@ export default function OfflinePage() {
     <div className="min-h-screen bg-gradient-to-br from-primary-50 to-primary-50 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-white rounded-2xl shadow-lg p-8 text-center">
         <div className="w-20 h-20 bg-gradient-to-r from-primary-400 to-primary-500 rounded-full flex items-center justify-center mx-auto mb-6">
-          <img src="/yyc3-pwa-icon.png" alt="YYC3" className="w-12 h-12 object-contain" />
+          <img src="/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png" alt="YYC3" className="w-12 h-12 object-contain" />
         </div>
 
         <h1 className="text-2xl font-bold text-neutral-800 mb-4">离线模式</h1>

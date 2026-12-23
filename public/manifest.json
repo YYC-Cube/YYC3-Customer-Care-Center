@@ -3,27 +3,30 @@
   "short_name": "言语云",
   "icons": [
     {
-      "src": "/yyc3-pwa-icon.png",
+      "src": "/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/yyc3-pwa-icon.png",
+      "src": "/yyc3-icons/pwa-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/yyc3-pwa-icon.png",
+      "src": "/yyc3-icons/pwa-180.png",
       "sizes": "180x180",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/yyc3-pwa-icon.png",
+      "src": "/yyc3-icons/windows/windows/icon-32.png",
       "sizes": "32x32",
       "type": "image/png"
     },
     {
-      "src": "/yyc3-pwa-icon.png",
+      "src": "/yyc3-icons/windows/windows/icon-16.png",
       "sizes": "16x16",
       "type": "image/png"
     }

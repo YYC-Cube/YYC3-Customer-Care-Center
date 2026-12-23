@@ -34,7 +34,7 @@ interface LogoData {
 export function LogoManager({ onLogoChange }: LogoManagerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [logoData, setLogoData] = useState<LogoData>({
-    url: '/yyc3-pwa-icon.png',
+    url: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
     title: '言语云企业管理系统',
     subtitle: 'YanYu Cloud Enterprise Management',
     type: 'default',
@@ -103,7 +103,7 @@ export function LogoManager({ onLogoChange }: LogoManagerProps) {
 
   const handleReset = () => {
     const defaultData: LogoData = {
-      url: '/yyc3-pwa-icon.png',
+      url: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
       title: '言语云企业管理系统',
       subtitle: 'YanYu Cloud Enterprise Management',
       type: 'default',
@@ -119,13 +119,13 @@ export function LogoManager({ onLogoChange }: LogoManagerProps) {
 
   const templates: LogoData[] = [
     {
-      url: '/yyc3-pwa-icon.png',
+      url: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
       title: '言语云企业管理系统',
       subtitle: 'YanYu Cloud Enterprise Management',
       type: 'default',
     },
     {
-      url: '/yyc3-pwa-icon.png',
+      url: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
       title: '左右科技有限公司',
       subtitle: 'ZuoYou Technology Co., Ltd.',
       type: 'default',
@@ -165,7 +165,7 @@ export function LogoManager({ onLogoChange }: LogoManagerProps) {
                   className="h-12 w-auto object-contain"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    target.src = '/yyc3-pwa-icon.png';
+                    target.src = '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png';
                   }}
                 />
                 <div>
