@@ -537,9 +537,9 @@ export function SystemTestConsole() {
     case 'running':
       return 'text-primary-600 bg-primary-50 border-primary-200';
     case 'skipped':
-      return 'text-neutral-600 bg-neutral-50 border-neutral-200';
+      return 'text-muted-foreground bg-neutral-50 border-neutral-200';
     default:
-      return 'text-neutral-600 bg-neutral-50 border-neutral-200';
+      return 'text-muted-foreground bg-neutral-50 border-neutral-200';
     }
   };
 
@@ -615,21 +615,21 @@ export function SystemTestConsole() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
                   <div className="text-center">
                     <p className="text-2xl font-bold text-success-600">{testResults.passedTests}</p>
-                    <p className="text-sm text-neutral-600">通过</p>
+                    <p className="text-sm text-muted-foreground">通过</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-danger-600">{testResults.failedTests}</p>
-                    <p className="text-sm text-neutral-600">失败</p>
+                    <p className="text-sm text-muted-foreground">失败</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-primary-600">{testResults.successRate.toFixed(1)}%</p>
-                    <p className="text-sm text-neutral-600">成功率</p>
+                    <p className="text-sm text-muted-foreground">成功率</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-accent-600">
                       {(testResults.totalDuration / 1000).toFixed(1)}s
                     </p>
-                    <p className="text-sm text-neutral-600">总耗时</p>
+                    <p className="text-sm text-muted-foreground">总耗时</p>
                   </div>
                 </div>
               )}
@@ -660,7 +660,7 @@ export function SystemTestConsole() {
                               <SuiteIcon className="w-5 h-5 text-primary-600" />
                               <div>
                                 <h3 className="font-semibold">{suite.name}</h3>
-                                <p className="text-sm text-neutral-600">{suite.description}</p>
+                                <p className="text-sm text-muted-foreground">{suite.description}</p>
                               </div>
                             </div>
                             <div className="flex items-center space-x-2">
@@ -730,15 +730,15 @@ export function SystemTestConsole() {
                       <CardContent>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                           <div>
-                            <p className="text-sm text-neutral-600">总测试数</p>
+                            <p className="text-sm text-muted-foreground">总测试数</p>
                             <p className="text-2xl font-bold">{testResults.totalTests}</p>
                           </div>
                           <div>
-                            <p className="text-sm text-neutral-600">成功率</p>
+                            <p className="text-sm text-muted-foreground">成功率</p>
                             <p className="text-2xl font-bold text-success-600">{testResults.successRate.toFixed(1)}%</p>
                           </div>
                           <div>
-                            <p className="text-sm text-neutral-600">平均耗时</p>
+                            <p className="text-sm text-muted-foreground">平均耗时</p>
                             <p className="text-2xl font-bold">{testResults.averageTestDuration.toFixed(0)}ms</p>
                           </div>
                         </div>
@@ -774,7 +774,7 @@ export function SystemTestConsole() {
               ) : (
                 <div className="text-center py-8">
                   <Monitor className="w-12 h-12 mx-auto text-neutral-400 mb-4" />
-                  <p className="text-neutral-600">运行测试后查看详细报告</p>
+                  <p className="text-muted-foreground">运行测试后查看详细报告</p>
                 </div>
               )}
             </TabsContent>

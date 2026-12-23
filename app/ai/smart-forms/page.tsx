@@ -202,7 +202,7 @@ export default function AISmartFormsPage() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-accent-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -210,7 +210,7 @@ export default function AISmartFormsPage() {
             <FormInput className="w-8 h-8 mr-3 text-accent-600" />
             AI智能表单
           </h1>
-          <p className="text-neutral-600 mt-2">智能表单设计与数据收集分析系统</p>
+          <p className="text-muted-foreground mt-2">智能表单设计与数据收集分析系统</p>
         </div>
         <div className="flex space-x-3">
           <Button
@@ -274,53 +274,53 @@ export default function AISmartFormsPage() {
 
       {/* 统计概览 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">智能表单</CardTitle>
             <FormInput className="h-4 w-4 text-accent-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-accent-700">24</div>
-            <p className="text-xs text-neutral-600">本月新增 +6</p>
+            <p className="text-xs text-muted-foreground">本月新增 +6</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">数据收集</CardTitle>
             <BarChart3 className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-700">1,247</div>
-            <p className="text-xs text-neutral-600">本月提交数</p>
+            <p className="text-xs text-muted-foreground">本月提交数</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">完成率</CardTitle>
             <CheckCircle className="h-4 w-4 text-primary-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-primary-700">87.3%</div>
-            <p className="text-xs text-neutral-600">平均完成率</p>
+            <p className="text-xs text-muted-foreground">平均完成率</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">AI准确率</CardTitle>
             <Brain className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">96.8%</div>
-            <p className="text-xs text-neutral-600">智能识别准确率</p>
+            <p className="text-xs text-muted-foreground">智能识别准确率</p>
           </CardContent>
         </Card>
       </div>
 
       {/* AI功能配置 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-primary-700">
             <Brain className="w-5 h-5 mr-2" />
@@ -338,7 +338,7 @@ export default function AISmartFormsPage() {
                 <div className="flex justify-between items-start mb-3">
                   <div>
                     <h4 className="font-semibold text-neutral-900">{feature.name}</h4>
-                    <p className="text-sm text-neutral-600 mt-1">{feature.description}</p>
+                    <p className="text-sm text-muted-foreground mt-1">{feature.description}</p>
                   </div>
                   <Switch checked={feature.enabled} />
                 </div>
@@ -357,7 +357,7 @@ export default function AISmartFormsPage() {
       </Card>
 
       {/* 表单模板列表 */}
-      <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-accent-700">
             <Zap className="w-5 h-5 mr-2" />
@@ -375,7 +375,7 @@ export default function AISmartFormsPage() {
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <h4 className="font-bold text-neutral-900 text-lg">{template.name}</h4>
-                    <p className="text-sm text-neutral-600 mt-1">{template.description}</p>
+                    <p className="text-sm text-muted-foreground mt-1">{template.description}</p>
                     <Badge variant="outline" className="mt-2">
                       {template.category}
                     </Badge>
@@ -386,15 +386,15 @@ export default function AISmartFormsPage() {
                 <div className="grid grid-cols-3 gap-4 mb-4">
                   <div className="text-center">
                     <div className="text-lg font-bold text-neutral-900">{template.fields}</div>
-                    <div className="text-xs text-neutral-600">字段数量</div>
+                    <div className="text-xs text-muted-foreground">字段数量</div>
                   </div>
                   <div className="text-center">
                     <div className="text-lg font-bold text-neutral-900">{template.usage}</div>
-                    <div className="text-xs text-neutral-600">使用次数</div>
+                    <div className="text-xs text-muted-foreground">使用次数</div>
                   </div>
                   <div className="text-center">
                     <div className="text-lg font-bold text-neutral-900">{template.completion}%</div>
-                    <div className="text-xs text-neutral-600">完成率</div>
+                    <div className="text-xs text-muted-foreground">完成率</div>
                   </div>
                 </div>
 
@@ -453,7 +453,7 @@ export default function AISmartFormsPage() {
       </Card>
 
       {/* 表单字段类型 */}
-      <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-success-700">
             <Settings className="w-5 h-5 mr-2" />

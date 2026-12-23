@@ -12,7 +12,7 @@
 
 export default function AnalyticsLoading() {
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-neutral-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面标题骨架 */}
       <div className="flex justify-between items-center">
         <div className="space-y-2">
@@ -29,7 +29,7 @@ export default function AnalyticsLoading() {
       {/* 统计卡片骨架 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="bg-white/80 backdrop-blur-sm border-0 shadow-lg rounded-lg p-6">
+          <div key={i} className="bg-card/80 backdrop-blur-sm border-0 shadow-lg rounded-lg p-6">
             <div className="space-y-3">
               <div className="h-5 w-24 bg-neutral-200 rounded animate-pulse"></div>
               <div className="h-8 w-16 bg-neutral-200 rounded animate-pulse"></div>
@@ -41,7 +41,7 @@ export default function AnalyticsLoading() {
 
       {/* 图表区域骨架 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white/80 backdrop-blur-sm border-0 shadow-lg rounded-lg">
+        <div className="bg-card/80 backdrop-blur-sm border-0 shadow-lg rounded-lg">
           <div className="p-6 border-b">
             <div className="space-y-2">
               <div className="h-6 w-32 bg-neutral-200 rounded animate-pulse"></div>
@@ -53,7 +53,7 @@ export default function AnalyticsLoading() {
           </div>
         </div>
 
-        <div className="bg-white/80 backdrop-blur-sm border-0 shadow-lg rounded-lg">
+        <div className="bg-card/80 backdrop-blur-sm border-0 shadow-lg rounded-lg">
           <div className="p-6 border-b">
             <div className="space-y-2">
               <div className="h-6 w-32 bg-neutral-200 rounded animate-pulse"></div>
@@ -67,7 +67,7 @@ export default function AnalyticsLoading() {
       </div>
 
       {/* 详细分析骨架 */}
-      <div className="bg-white/80 backdrop-blur-sm border-0 shadow-lg rounded-lg">
+      <div className="bg-card/80 backdrop-blur-sm border-0 shadow-lg rounded-lg">
         <div className="p-6 border-b">
           <div className="space-y-2">
             <div className="h-6 w-32 bg-neutral-200 rounded animate-pulse"></div>

@@ -238,19 +238,25 @@ export function createIPAccessControl(
  * @param headers - Request headers object
  * @returns Client IP address string
  */
-export function getClientIP(headers: Record<string, string | string[] | undefined>): string {
+export function getClientIP(
+  headers: Record<string, string | string[] | undefined>,
+  options: { trustProxy?: boolean } = {},
+): string {
+  // 默认不信任客户端提供的代理头，防止伪造 X-Forwarded-For 绕过 ACL
+  if (!options.trustProxy) return '0.0.0.0';
+
   const forwarded = headers['x-forwarded-for'];
   const realIP = headers['x-real-ip'];
-  
+
   if (forwarded) {
     const ips = Array.isArray(forwarded) ? forwarded[0] : forwarded;
     return ips.split(',')[0].trim();
   }
-  
+
   if (realIP) {
     return Array.isArray(realIP) ? realIP[0] : realIP;
   }
-  
+
   return '0.0.0.0';
 }
 

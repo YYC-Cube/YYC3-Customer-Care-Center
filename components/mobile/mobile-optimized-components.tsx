@@ -304,7 +304,7 @@ export function MobileCard({
           <div className="flex items-center justify-between">
             <div className="flex-1 min-w-0">
               {title && <CardTitle className="text-lg font-semibold text-neutral-900 truncate">{title}</CardTitle>}
-              {subtitle && <p className="text-sm text-neutral-600 mt-1 truncate">{subtitle}</p>}
+              {subtitle && <p className="text-sm text-muted-foreground mt-1 truncate">{subtitle}</p>}
             </div>
             {actions && <div className="flex items-center space-x-2 ml-4">{actions}</div>}
           </div>
@@ -444,7 +444,7 @@ export function MobileNumberInput({
           onClick={handleDecrement}
           className="p-3 bg-neutral-50 hover:bg-neutral-100 active:bg-neutral-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
         >
-          <Minus className="w-5 h-5 text-neutral-600" />
+          <Minus className="w-5 h-5 text-muted-foreground" />
         </button>
 
         <Input
@@ -464,7 +464,7 @@ export function MobileNumberInput({
           onClick={handleIncrement}
           className="p-3 bg-neutral-50 hover:bg-neutral-100 active:bg-neutral-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
         >
-          <Plus className="w-5 h-5 text-neutral-600" />
+          <Plus className="w-5 h-5 text-muted-foreground" />
         </button>
       </div>
     </div>

@@ -12,13 +12,8 @@
 
 'use client';
 
-import { ResponsiveLayout } from '@/components/layout/responsive-layout';
 import { CommunicationModule } from '@/components/communication-module';
 
 export default function CommunicationPage() {
-  return (
-    <ResponsiveLayout showSidebar showHeader>
-      <CommunicationModule />
-    </ResponsiveLayout>
-  );
+  return <CommunicationModule />;
 }

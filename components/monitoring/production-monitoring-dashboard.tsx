@@ -286,7 +286,7 @@ export function ProductionMonitoringDashboard() {
     case 'offline':
       return 'text-danger-600 bg-danger-100';
     default:
-      return 'text-neutral-600 bg-neutral-100';
+      return 'text-muted-foreground bg-neutral-100';
     }
   };
 
@@ -326,7 +326,7 @@ export function ProductionMonitoringDashboard() {
     case 'info':
       return <Activity className="w-4 h-4 text-primary-600" />;
     default:
-      return <Activity className="w-4 h-4 text-neutral-600" />;
+      return <Activity className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -376,35 +376,35 @@ export function ProductionMonitoringDashboard() {
           <CardContent className="p-6 text-center">
             <Shield className="w-8 h-8 mx-auto mb-2 text-success-600" />
             <p className="text-2xl font-bold text-success-600">{getSystemHealth()}%</p>
-            <p className="text-sm text-neutral-600">系统健康度</p>
+            <p className="text-sm text-muted-foreground">系统健康度</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Server className="w-8 h-8 mx-auto mb-2 text-primary-600" />
             <p className="text-2xl font-bold">{services.filter((s) => s.status === 'online').length}</p>
-            <p className="text-sm text-neutral-600">在线服务</p>
+            <p className="text-sm text-muted-foreground">在线服务</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Users className="w-8 h-8 mx-auto mb-2 text-accent-600" />
             <p className="text-2xl font-bold">1,245</p>
-            <p className="text-sm text-neutral-600">在线用户</p>
+            <p className="text-sm text-muted-foreground">在线用户</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Globe className="w-8 h-8 mx-auto mb-2 text-warning-600" />
             <p className="text-2xl font-bold">2,856</p>
-            <p className="text-sm text-neutral-600">每分钟请求</p>
+            <p className="text-sm text-muted-foreground">每分钟请求</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <AlertTriangle className="w-8 h-8 mx-auto mb-2 text-danger-600" />
             <p className="text-2xl font-bold">{alerts.filter((a) => !a.resolved).length}</p>
-            <p className="text-sm text-neutral-600">活跃告警</p>
+            <p className="text-sm text-muted-foreground">活跃告警</p>
           </CardContent>
         </Card>
       </div>
@@ -443,13 +443,13 @@ export function ProductionMonitoringDashboard() {
                       {getTrendIcon(metric.trend)}
                     </div>
                     <div className="space-y-2">
-                      <div className="flex justify-between text-sm text-neutral-600">
+                      <div className="flex justify-between text-sm text-muted-foreground">
                         <span>警告阈值</span>
                         <span>
                           {metric.threshold.warning} {metric.unit}
                         </span>
                       </div>
-                      <div className="flex justify-between text-sm text-neutral-600">
+                      <div className="flex justify-between text-sm text-muted-foreground">
                         <span>严重阈值</span>
                         <span>
                           {metric.threshold.critical} {metric.unit}
@@ -530,7 +530,7 @@ export function ProductionMonitoringDashboard() {
                       </div>
                       <div>
                         <CardTitle className="text-lg">{service.name}</CardTitle>
-                        <p className="text-sm text-neutral-600">{service.endpoint}</p>
+                        <p className="text-sm text-muted-foreground">{service.endpoint}</p>
                       </div>
                     </div>
                     <Badge className={getStatusColor(service.status)}>
@@ -544,16 +544,16 @@ export function ProductionMonitoringDashboard() {
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <p className="text-sm text-neutral-600">可用性</p>
+                      <p className="text-sm text-muted-foreground">可用性</p>
                       <p className="text-2xl font-bold text-success-600">{service.uptime}%</p>
                     </div>
                     <div>
-                      <p className="text-sm text-neutral-600">响应时间</p>
+                      <p className="text-sm text-muted-foreground">响应时间</p>
                       <p className="text-2xl font-bold">{service.responseTime}ms</p>
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm text-neutral-600 mb-2">依赖服务</p>
+                    <p className="text-sm text-muted-foreground mb-2">依赖服务</p>
                     <div className="flex flex-wrap gap-1">
                       {service.dependencies.length > 0 ? (
                         service.dependencies.map((dep, index) => (
@@ -646,7 +646,7 @@ export function ProductionMonitoringDashboard() {
                     <div key={error.type} className="space-y-2">
                       <div className="flex justify-between">
                         <span className="text-sm font-medium">{error.type}</span>
-                        <span className="text-sm text-neutral-600">{error.count}</span>
+                        <span className="text-sm text-muted-foreground">{error.count}</span>
                       </div>
                       <Progress value={error.percentage} className="h-2" />
                     </div>
@@ -661,28 +661,28 @@ export function ProductionMonitoringDashboard() {
               <CardContent className="p-6 text-center">
                 <Cpu className="w-8 h-8 mx-auto mb-2 text-primary-600" />
                 <p className="text-2xl font-bold">45.2%</p>
-                <p className="text-sm text-neutral-600">CPU使用率</p>
+                <p className="text-sm text-muted-foreground">CPU使用率</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-6 text-center">
                 <MemoryStick className="w-8 h-8 mx-auto mb-2 text-success-600" />
                 <p className="text-2xl font-bold">68.5%</p>
-                <p className="text-sm text-neutral-600">内存使用率</p>
+                <p className="text-sm text-muted-foreground">内存使用率</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-6 text-center">
                 <HardDrive className="w-8 h-8 mx-auto mb-2 text-accent-600" />
                 <p className="text-2xl font-bold">42.1%</p>
-                <p className="text-sm text-neutral-600">磁盘使用率</p>
+                <p className="text-sm text-muted-foreground">磁盘使用率</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-6 text-center">
                 <Network className="w-8 h-8 mx-auto mb-2 text-warning-600" />
                 <p className="text-2xl font-bold">125.8</p>
-                <p className="text-sm text-neutral-600">网络IO(MB/s)</p>
+                <p className="text-sm text-muted-foreground">网络IO(MB/s)</p>
               </CardContent>
             </Card>
           </div>
@@ -734,7 +734,7 @@ export function ProductionMonitoringDashboard() {
                         {alert.resolved && <Badge className="bg-neutral-100 text-neutral-800">已解决</Badge>}
                       </div>
                     </div>
-                    <p className="mt-1 text-sm text-neutral-600">{alert.description}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{alert.description}</p>
                     <div className="flex items-center justify-between mt-3">
                       <div className="flex items-center space-x-4 text-sm text-neutral-500">
                         <span className="flex items-center">
@@ -769,21 +769,21 @@ export function ProductionMonitoringDashboard() {
                     <CardContent className="p-4 text-center">
                       <Activity className="w-8 h-8 mx-auto mb-2 text-primary-600" />
                       <p className="text-2xl font-bold">15,234</p>
-                      <p className="text-sm text-neutral-600">今日日志条数</p>
+                      <p className="text-sm text-muted-foreground">今日日志条数</p>
                     </CardContent>
                   </Card>
                   <Card>
                     <CardContent className="p-4 text-center">
                       <AlertTriangle className="w-8 h-8 mx-auto mb-2 text-danger-600" />
                       <p className="text-2xl font-bold">23</p>
-                      <p className="text-sm text-neutral-600">错误日志</p>
+                      <p className="text-sm text-muted-foreground">错误日志</p>
                     </CardContent>
                   </Card>
                   <Card>
                     <CardContent className="p-4 text-center">
                       <Zap className="w-8 h-8 mx-auto mb-2 text-warning-600" />
                       <p className="text-2xl font-bold">156</p>
-                      <p className="text-sm text-neutral-600">警告日志</p>
+                      <p className="text-sm text-muted-foreground">警告日志</p>
                     </CardContent>
                   </Card>
                 </div>

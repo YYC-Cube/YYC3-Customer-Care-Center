@@ -207,7 +207,7 @@ export function FinanceModule() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-success-50 via-success-50 to-success-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -215,7 +215,7 @@ export function FinanceModule() {
             <DollarSign className="w-8 h-8 mr-3 text-success-600" />
             财务管理
           </h1>
-          <p className="text-neutral-600 mt-2">全面的财务数据分析和资金管理系统</p>
+          <p className="text-muted-foreground mt-2">全面的财务数据分析和资金管理系统</p>
         </div>
         <div className="flex space-x-3">
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
@@ -320,7 +320,7 @@ export function FinanceModule() {
         {kpiMetrics.map((metric, index) => (
           <Card
             key={index}
-            className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+            className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
           >
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">{metric.title}</CardTitle>
@@ -337,7 +337,7 @@ export function FinanceModule() {
               <div className="mt-2">
                 <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-300"
                     style={{ width: `${metric.progress}%` }}
                   ></div>
                 </div>
@@ -351,7 +351,7 @@ export function FinanceModule() {
       {/* 主要图表 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 收入趋势 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <TrendingUp className="w-5 h-5 mr-2" />
@@ -398,7 +398,7 @@ export function FinanceModule() {
         </Card>
 
         {/* 支出分布 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <PieChart className="w-5 h-5 mr-2" />
@@ -432,7 +432,7 @@ export function FinanceModule() {
       {/* 现金流和交易记录 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 现金流分析 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <BarChart3 className="w-5 h-5 mr-2" />
@@ -456,7 +456,7 @@ export function FinanceModule() {
         </Card>
 
         {/* 最近交易 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <Receipt className="w-5 h-5 mr-2" />
@@ -476,7 +476,7 @@ export function FinanceModule() {
                       {getTransactionIcon(transaction.type)}
                       <div>
                         <h4 className="font-medium text-neutral-900">{transaction.description}</h4>
-                        <p className="text-sm text-neutral-600">{transaction.category}</p>
+                        <p className="text-sm text-muted-foreground">{transaction.category}</p>
                       </div>
                     </div>
                     <div className="text-right">
@@ -507,7 +507,7 @@ export function FinanceModule() {
       </div>
 
       {/* 财务摘要 */}
-      <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-success-700">
             <Calculator className="w-5 h-5 mr-2" />

@@ -64,12 +64,12 @@ export default function EnterpriseFeaturesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="bg-neutral-50">
       <div className="container mx-auto px-4 py-8">
         {/* 页面标题 */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-neutral-900 mb-4">企业级功能中心</h1>
-          <p className="text-xl text-neutral-600">集成API管理、AI预测、性能优化和用户培训的完整解决方案</p>
+          <p className="text-xl text-muted-foreground">集成API管理、AI预测、性能优化和用户培训的完整解决方案</p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -118,7 +118,7 @@ export default function EnterpriseFeaturesPage() {
                       <div className="space-y-2">
                         {Object.entries(feature.stats).map(([key, value]) => (
                           <div key={key} className="flex justify-between text-sm">
-                            <span className="text-neutral-600 capitalize">{key}:</span>
+                            <span className="text-muted-foreground capitalize">{key}:</span>
                             <span className="font-medium">{value}</span>
                           </div>
                         ))}

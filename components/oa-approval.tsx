@@ -431,7 +431,7 @@ export function OAApproval() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-neutral-900">审批中心</h1>
-          <p className="text-neutral-600 mt-1">智能工作流程管理和审批处理</p>
+          <p className="text-muted-foreground mt-1">智能工作流程管理和审批处理</p>
         </div>
         <div className="flex items-center space-x-3">
           <Button variant="outline" size="sm" onClick={() => setIsWorkflowDialogOpen(true)}>
@@ -472,7 +472,7 @@ export function OAApproval() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-600">待审批</p>
+                <p className="text-sm text-muted-foreground">待审批</p>
                 <p className="text-2xl font-bold text-warning-600">{stats.pending}</p>
                 <p className="text-xs text-neutral-500 mt-1">需要处理</p>
               </div>
@@ -485,7 +485,7 @@ export function OAApproval() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-600">已通过</p>
+                <p className="text-sm text-muted-foreground">已通过</p>
                 <p className="text-2xl font-bold text-success-600">{stats.approved}</p>
                 <p className="text-xs text-neutral-500 mt-1">本月完成</p>
               </div>
@@ -498,7 +498,7 @@ export function OAApproval() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-600">已拒绝</p>
+                <p className="text-sm text-muted-foreground">已拒绝</p>
                 <p className="text-2xl font-bold text-danger-600">{stats.rejected}</p>
                 <p className="text-xs text-neutral-500 mt-1">需要修改</p>
               </div>
@@ -511,8 +511,8 @@ export function OAApproval() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-600">草稿</p>
-                <p className="text-2xl font-bold text-neutral-600">{stats.draft}</p>
+                <p className="text-sm text-muted-foreground">草稿</p>
+                <p className="text-2xl font-bold text-muted-foreground">{stats.draft}</p>
                 <p className="text-xs text-neutral-500 mt-1">待提交</p>
               </div>
               <Edit className="w-8 h-8 text-neutral-400" />
@@ -666,7 +666,7 @@ function ApprovalCard({
                 )}
               </div>
 
-              <div className="flex items-center space-x-6 text-sm text-neutral-600 mb-3">
+              <div className="flex items-center space-x-6 text-sm text-muted-foreground mb-3">
                 <div className="flex items-center space-x-1">
                   <User className="w-4 h-4" />
                   <span>{approval.applicant.name}</span>
@@ -687,8 +687,8 @@ function ApprovalCard({
               {/* 工作流进度 */}
               <div className="mb-3">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-neutral-600">审批进度</span>
-                  <span className="text-sm text-neutral-600">
+                  <span className="text-sm text-muted-foreground">审批进度</span>
+                  <span className="text-sm text-muted-foreground">
                     {approval.currentStep}/{approval.totalSteps} ({progress}%)
                   </span>
                 </div>
@@ -703,7 +703,7 @@ function ApprovalCard({
                 )}
               </div>
 
-              <p className="text-sm text-neutral-600 line-clamp-2">{approval.description}</p>
+              <p className="text-sm text-muted-foreground line-clamp-2">{approval.description}</p>
 
               {/* 附件 */}
               {approval.attachments && approval.attachments.length > 0 && (
@@ -904,10 +904,10 @@ function ApprovalDetailDialog({
                       <div className="flex items-center justify-between mb-2">
                         <div>
                           <p className="font-medium text-neutral-900">{step.name}</p>
-                          <p className="text-sm text-neutral-600">{step.user}</p>
+                          <p className="text-sm text-muted-foreground">{step.user}</p>
                         </div>
                         <div className="text-right">
-                          {step.time && <p className="text-sm text-neutral-600">{step.time}</p>}
+                          {step.time && <p className="text-sm text-muted-foreground">{step.time}</p>}
                           <Badge
                             className={`${
                               step.status === 'approved'
@@ -951,7 +951,7 @@ function ApprovalDetailDialog({
                 <History className="w-5 h-5 text-primary-500" />
                 <div>
                   <p className="font-medium">申请创建</p>
-                  <p className="text-sm text-neutral-600">
+                  <p className="text-sm text-muted-foreground">
                     {approval.createTime} · {approval.applicant.name}
                   </p>
                 </div>
@@ -970,7 +970,7 @@ function ApprovalDetailDialog({
                       <p className="font-medium">
                         {step.status === 'approved' ? '审批通过' : '审批拒绝'} - {step.name}
                       </p>
-                      <p className="text-sm text-neutral-600">
+                      <p className="text-sm text-muted-foreground">
                         {step.time} · {step.user}
                       </p>
                       {step.reason && <p className="text-sm text-neutral-700 mt-1">{step.reason}</p>}
@@ -1232,7 +1232,7 @@ function WorkflowSettingsDialog({ onClose }: { onClose: () => void }) {
               </CardHeader>
               <CardContent>
                 <div className="flex items-center space-x-2">
-                  <span className="text-sm text-neutral-600">审批流程：</span>
+                  <span className="text-sm text-muted-foreground">审批流程：</span>
                   {type.workflow.map((step, index) => (
                     <div key={index} className="flex items-center">
                       <Badge variant="outline">{step}</Badge>

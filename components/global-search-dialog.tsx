@@ -13,6 +13,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,7 @@ interface GlobalSearchDialogProps {
 }
 
 export function GlobalSearchDialog({ open, onOpenChange, onSearch, isLoading }: GlobalSearchDialogProps) {
+  const router = useRouter();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>(['客户管理', '待审批任务', '本月报表', '团队会议']);
@@ -47,7 +49,7 @@ export function GlobalSearchDialog({ open, onOpenChange, onSearch, isLoading }: 
       title: '张三 - 重要客户',
       description: '北京科技有限公司 CEO，年度合作金额 500万',
       type: 'customer',
-      url: '/customers/1',
+      url: '/customers',
       timestamp: new Date(),
     },
     {
@@ -55,7 +57,7 @@ export function GlobalSearchDialog({ open, onOpenChange, onSearch, isLoading }: 
       title: 'Q4季度销售报告',
       description: '2024年第四季度销售数据分析报告',
       type: 'document',
-      url: '/documents/2',
+      url: '/communication/documents',
       timestamp: new Date(),
     },
     {
@@ -63,7 +65,7 @@ export function GlobalSearchDialog({ open, onOpenChange, onSearch, isLoading }: 
       title: '产品发布会议',
       description: '新产品发布策划会议，参与人员：产品团队',
       type: 'event',
-      url: '/calendar/3',
+      url: '/communication/meetings',
       timestamp: new Date(),
     },
   ];
@@ -180,7 +182,7 @@ export function GlobalSearchDialog({ open, onOpenChange, onSearch, isLoading }: 
                     key={result.id}
                     className="p-3 rounded-lg border hover:bg-neutral-50 cursor-pointer transition-colors"
                     onClick={() => {
-                      console.log('导航到:', result.url);
+                      router.push(result.url);
                       onOpenChange(false);
                     }}
                   >
@@ -191,7 +193,7 @@ export function GlobalSearchDialog({ open, onOpenChange, onSearch, isLoading }: 
                           <h4 className="font-medium text-neutral-900 truncate">{result.title}</h4>
                           <Badge className={`text-xs ${typeBadge.color}`}>{typeBadge.label}</Badge>
                         </div>
-                        <p className="text-sm text-neutral-600 line-clamp-2">{result.description}</p>
+                        <p className="text-sm text-muted-foreground line-clamp-2">{result.description}</p>
                         {result.timestamp && (
                           <p className="text-xs text-neutral-400 mt-1">{result.timestamp.toLocaleString('zh-CN')}</p>
                         )}

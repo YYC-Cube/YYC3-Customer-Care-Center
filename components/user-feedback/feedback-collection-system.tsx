@@ -360,42 +360,42 @@ export function FeedbackCollectionSystem() {
           <CardContent className="p-6 text-center">
             <MessageSquare className="w-8 h-8 mx-auto mb-2 text-primary-600" />
             <p className="text-2xl font-bold">{stats.total}</p>
-            <p className="text-sm text-neutral-600">总反馈数</p>
+            <p className="text-sm text-muted-foreground">总反馈数</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Clock className="w-8 h-8 mx-auto mb-2 text-warning-600" />
             <p className="text-2xl font-bold">{stats.pending}</p>
-            <p className="text-sm text-neutral-600">待处理</p>
+            <p className="text-sm text-muted-foreground">待处理</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <CheckCircle className="w-8 h-8 mx-auto mb-2 text-success-600" />
             <p className="text-2xl font-bold">{stats.resolved}</p>
-            <p className="text-sm text-neutral-600">已解决</p>
+            <p className="text-sm text-muted-foreground">已解决</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Star className="w-8 h-8 mx-auto mb-2 text-warning-600" />
             <p className="text-2xl font-bold">{stats.averageRating.toFixed(1)}</p>
-            <p className="text-sm text-neutral-600">平均评分</p>
+            <p className="text-sm text-muted-foreground">平均评分</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <TrendingUp className="w-8 h-8 mx-auto mb-2 text-accent-600" />
             <p className="text-2xl font-bold">{stats.responseTime}h</p>
-            <p className="text-sm text-neutral-600">响应时间</p>
+            <p className="text-sm text-muted-foreground">响应时间</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Target className="w-8 h-8 mx-auto mb-2 text-accent-600" />
             <p className="text-2xl font-bold">{stats.satisfactionRate}%</p>
-            <p className="text-sm text-neutral-600">满意度</p>
+            <p className="text-sm text-muted-foreground">满意度</p>
           </CardContent>
         </Card>
       </div>
@@ -474,7 +474,7 @@ export function FeedbackCollectionSystem() {
                             <Badge variant="outline">{getTypeLabel(feedback.type)}</Badge>
                           </div>
                         </div>
-                        <p className="text-neutral-600 mb-3">{feedback.description}</p>
+                        <p className="text-muted-foreground mb-3">{feedback.description}</p>
                         <div className="flex items-center space-x-4 text-sm text-neutral-500">
                           <span className="flex items-center">
                             <Users className="w-4 h-4 mr-1" />
@@ -620,7 +620,7 @@ export function FeedbackCollectionSystem() {
                       <Star className="w-6 h-6 fill-current" />
                     </button>
                   ))}
-                  <span className="ml-2 text-sm text-neutral-600">{newFeedback.rating}/5</span>
+                  <span className="ml-2 text-sm text-muted-foreground">{newFeedback.rating}/5</span>
                 </div>
               </div>
 
@@ -726,8 +726,8 @@ export function FeedbackCollectionSystem() {
                     <div className="flex justify-between items-center">
                       <span className="text-sm font-medium">{item.rating}</span>
                       <div className="flex items-center space-x-2">
-                        <span className="text-sm text-neutral-600">{item.count}</span>
-                        <span className="text-sm text-neutral-600">({item.percentage}%)</span>
+                        <span className="text-sm text-muted-foreground">{item.count}</span>
+                        <span className="text-sm text-muted-foreground">({item.percentage}%)</span>
                       </div>
                     </div>
                     <Progress value={item.percentage} className="h-2" />
@@ -751,7 +751,7 @@ export function FeedbackCollectionSystem() {
                     <CardContent className="p-4 text-center">
                       <Clock className="w-8 h-8 mx-auto mb-2 text-warning-600" />
                       <p className="text-2xl font-bold">{feedbacks.filter((f) => f.status === 'pending').length}</p>
-                      <p className="text-sm text-neutral-600">待处理反馈</p>
+                      <p className="text-sm text-muted-foreground">待处理反馈</p>
                       <Button size="sm" className="mt-2">
                         立即处理
                       </Button>
@@ -763,7 +763,7 @@ export function FeedbackCollectionSystem() {
                       <p className="text-2xl font-bold">
                         {feedbacks.filter((f) => f.priority === 'urgent' || f.priority === 'high').length}
                       </p>
-                      <p className="text-sm text-neutral-600">高优先级</p>
+                      <p className="text-sm text-muted-foreground">高优先级</p>
                       <Button size="sm" className="mt-2" variant="destructive">
                         紧急处理
                       </Button>
@@ -776,7 +776,7 @@ export function FeedbackCollectionSystem() {
                         {Math.round((feedbacks.filter((f) => f.status === 'resolved').length / feedbacks.length) * 100)}
                         %
                       </p>
-                      <p className="text-sm text-neutral-600">解决率</p>
+                      <p className="text-sm text-muted-foreground">解决率</p>
                       <Button size="sm" className="mt-2 bg-transparent" variant="outline">
                         查看详情
                       </Button>

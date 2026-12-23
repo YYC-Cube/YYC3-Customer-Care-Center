@@ -275,8 +275,10 @@ export const initializeDefaultHandlers = () => {
     'user-profile': () => window.dispatchEvent(new CustomEvent('openProfile')),
     'user-logout': () => {
       if (confirm('确定要退出登录吗？')) {
-        localStorage.clear();
-        window.location.href = '/login';
+        for (const key of Object.keys(localStorage)) {
+          if (!['layout-config', 'yyc3-theme'].includes(key)) localStorage.removeItem(key);
+        }
+        window.location.href = '/';
       }
     },
   });

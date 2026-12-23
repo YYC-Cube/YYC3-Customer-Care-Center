@@ -230,7 +230,7 @@ export function AIAnalysisModule() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-accent-50 via-accent-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -238,7 +238,7 @@ export function AIAnalysisModule() {
             <Brain className="w-8 h-8 mr-3 text-accent-600" />
             AI智能助手
           </h1>
-          <p className="text-neutral-600 mt-2">人工智能驱动的业务分析和决策支持系统</p>
+          <p className="text-muted-foreground mt-2">人工智能驱动的业务分析和决策支持系统</p>
         </div>
         <div className="flex space-x-3">
           <LucideSelect value={selectedModel} onValueChange={setSelectedModel}>
@@ -271,7 +271,7 @@ export function AIAnalysisModule() {
         {aiInsights.map((insight, index) => (
           <Card
             key={index}
-            className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+            className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
           >
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">{insight.title}</CardTitle>
@@ -288,7 +288,7 @@ export function AIAnalysisModule() {
                 </div>
                 <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-accent-400 to-accent-500 rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-accent-400 to-accent-500 rounded-full transition-all duration-300"
                     style={{ width: `${insight.confidence}%` }}
                   ></div>
                 </div>
@@ -301,7 +301,7 @@ export function AIAnalysisModule() {
       {/* 主要分析区域 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 预测分析 */}
-        <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-accent-700">
               <TrendingUp className="w-5 h-5 mr-2" />
@@ -354,7 +354,7 @@ export function AIAnalysisModule() {
         </Card>
 
         {/* AI对话助手 */}
-        <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-accent-700">
               <MessageSquare className="w-5 h-5 mr-2" />
@@ -378,7 +378,7 @@ export function AIAnalysisModule() {
                     <div className="bg-accent-100 rounded-lg p-3">
                       <p className="text-sm">分析一下我们的客户流失情况</p>
                     </div>
-                    <Users className="w-6 h-6 text-neutral-600 mt-1" />
+                    <Users className="w-6 h-6 text-muted-foreground mt-1" />
                   </div>
                   <div className="flex items-start space-x-2">
                     <Brain className="w-6 h-6 text-accent-600 mt-1" />
@@ -407,7 +407,7 @@ export function AIAnalysisModule() {
       {/* 智能推荐和模型状态 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 智能推荐 */}
-        <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-accent-700">
               <Lightbulb className="w-5 h-5 mr-2" />
@@ -431,7 +431,7 @@ export function AIAnalysisModule() {
                       {rec.priority === 'high' ? '高优先级' : rec.priority === 'medium' ? '中优先级' : '低优先级'}
                     </Badge>
                   </div>
-                  <p className="text-sm text-neutral-600 mb-3">{rec.description}</p>
+                  <p className="text-sm text-muted-foreground mb-3">{rec.description}</p>
                   <div className="grid grid-cols-2 gap-4 text-xs">
                     <div>
                       <span className="text-neutral-500">预期影响: </span>
@@ -466,7 +466,7 @@ export function AIAnalysisModule() {
         </Card>
 
         {/* AI模型状态 */}
-        <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-accent-700">
               <Cpu className="w-5 h-5 mr-2" />
@@ -489,11 +489,11 @@ export function AIAnalysisModule() {
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-sm mb-3">
                     <div>
-                      <span className="text-neutral-600">准确率: </span>
+                      <span className="text-muted-foreground">准确率: </span>
                       <span className="font-medium">{model.accuracy}%</span>
                     </div>
                     <div>
-                      <span className="text-neutral-600">预测次数: </span>
+                      <span className="text-muted-foreground">预测次数: </span>
                       <span className="font-medium">{model.predictions}</span>
                     </div>
                   </div>
@@ -519,7 +519,7 @@ export function AIAnalysisModule() {
                   <div className="mt-2">
                     <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-accent-400 to-accent-500 rounded-full transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-accent-400 to-accent-500 rounded-full transition-all duration-300"
                         style={{ width: `${model.accuracy}%` }}
                       ></div>
                     </div>
@@ -532,7 +532,7 @@ export function AIAnalysisModule() {
       </div>
 
       {/* AI分析工具 */}
-      <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-accent-700">
             <BarChartIcon className="w-5 h-5 mr-2" />

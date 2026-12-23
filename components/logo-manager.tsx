@@ -140,7 +140,7 @@ export function LogoManager({ onLogoChange }: LogoManagerProps) {
 
   return (
     <>
-      <Button variant="ghost" size="sm" onClick={() => setIsOpen(true)} className="text-neutral-600 hover:text-neutral-800">
+      <Button variant="ghost" size="sm" onClick={() => setIsOpen(true)} className="text-muted-foreground hover:text-neutral-800">
         <Settings className="w-4 h-4 mr-2" />
         标志设置
       </Button>
@@ -169,7 +169,7 @@ export function LogoManager({ onLogoChange }: LogoManagerProps) {
                   }}
                 />
                 <div>
-                  <h1 className="text-lg font-bold text-neutral-800">{previewData.title}</h1>
+                  <h1 className="text-lg font-bold text-neutral-900">{previewData.title}</h1>
                   <p className="text-xs text-neutral-500">{previewData.subtitle}</p>
                 </div>
               </div>

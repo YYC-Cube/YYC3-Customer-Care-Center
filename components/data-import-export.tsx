@@ -162,7 +162,7 @@ export function DataImportExport({ type, onImport, onExport }: ImportExportProps
                 <Upload className="w-12 h-12 text-primary-400 mx-auto mb-4" />
                 <div className="space-y-2">
                   <p className="text-lg font-medium text-neutral-800">选择要导入的文件</p>
-                  <p className="text-sm text-neutral-600">支持 .xlsx, .csv 格式，最大 10MB</p>
+                  <p className="text-sm text-muted-foreground">支持 .xlsx, .csv 格式，最大 10MB</p>
                   <Input
                     type="file"
                     accept=".xlsx,.csv"
@@ -178,7 +178,7 @@ export function DataImportExport({ type, onImport, onExport }: ImportExportProps
                     <FileSpreadsheet className="w-8 h-8 text-primary-500" />
                     <div>
                       <p className="font-medium text-neutral-800">{selectedFile.name}</p>
-                      <p className="text-sm text-neutral-600">{(selectedFile.size / 1024 / 1024).toFixed(2)} MB</p>
+                      <p className="text-sm text-muted-foreground">{(selectedFile.size / 1024 / 1024).toFixed(2)} MB</p>
                     </div>
                   </div>
                   <EnhancedButton onClick={handleImport} disabled={isImporting} icon={isImporting ? Clock : Upload}>
@@ -192,7 +192,7 @@ export function DataImportExport({ type, onImport, onExport }: ImportExportProps
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium text-neutral-700">导入进度</span>
-                    <span className="text-sm text-neutral-600">{importProgress}%</span>
+                    <span className="text-sm text-muted-foreground">{importProgress}%</span>
                   </div>
                   <Progress value={importProgress} className="h-2" />
                 </div>
@@ -205,22 +205,22 @@ export function DataImportExport({ type, onImport, onExport }: ImportExportProps
                     <div className="text-center p-4 bg-neutral-50 rounded-lg">
                       <Database className="w-8 h-8 text-neutral-500 mx-auto mb-2" />
                       <p className="text-2xl font-bold text-neutral-800">{importResults.total}</p>
-                      <p className="text-sm text-neutral-600">总记录数</p>
+                      <p className="text-sm text-muted-foreground">总记录数</p>
                     </div>
                     <div className="text-center p-4 bg-success-50 rounded-lg">
                       <CheckCircle className="w-8 h-8 text-success-500 mx-auto mb-2" />
                       <p className="text-2xl font-bold text-success-600">{importResults.success}</p>
-                      <p className="text-sm text-neutral-600">成功导入</p>
+                      <p className="text-sm text-muted-foreground">成功导入</p>
                     </div>
                     <div className="text-center p-4 bg-danger-50 rounded-lg">
                       <AlertCircle className="w-8 h-8 text-danger-500 mx-auto mb-2" />
                       <p className="text-2xl font-bold text-danger-600">{importResults.failed}</p>
-                      <p className="text-sm text-neutral-600">导入失败</p>
+                      <p className="text-sm text-muted-foreground">导入失败</p>
                     </div>
                     <div className="text-center p-4 bg-warning-50 rounded-lg">
                       <AlertCircle className="w-8 h-8 text-warning-500 mx-auto mb-2" />
                       <p className="text-2xl font-bold text-warning-600">{importResults.warnings}</p>
-                      <p className="text-sm text-neutral-600">警告信息</p>
+                      <p className="text-sm text-muted-foreground">警告信息</p>
                     </div>
                   </div>
 
@@ -271,7 +271,7 @@ export function DataImportExport({ type, onImport, onExport }: ImportExportProps
                           />
                           <div>
                             <p className="font-medium text-neutral-800">{format.label}</p>
-                            <p className="text-sm text-neutral-600">
+                            <p className="text-sm text-muted-foreground">
                               {format.value === 'excel' ? '包含格式和公式' : '纯文本格式'}
                             </p>
                           </div>
@@ -343,7 +343,7 @@ export function DataImportExport({ type, onImport, onExport }: ImportExportProps
 
               {/* 导出按钮 */}
               <div className="flex items-center justify-between pt-4 border-t border-neutral-200">
-                <div className="flex items-center space-x-2 text-sm text-neutral-600">
+                <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                   <Settings className="w-4 h-4" />
                   <span>预计导出约 1,247 条记录</span>
                 </div>
@@ -362,7 +362,7 @@ export function DataImportExport({ type, onImport, onExport }: ImportExportProps
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium text-neutral-700">导出进度</span>
-                    <span className="text-sm text-neutral-600">{exportProgress}%</span>
+                    <span className="text-sm text-muted-foreground">{exportProgress}%</span>
                   </div>
                   <Progress value={exportProgress} className="h-2" />
                 </div>

@@ -1,23 +1,24 @@
 /**
  * @file sidebar.tsx
- * @description sidebar component/module for YYC3 Customer Care Center
+ * @description 全局侧栏导航：分类菜单 / 子菜单与活跃态由 navigation-config 单一源驱动
  * @module components.sidebar
  * @author YYC³ Team
- * @version 1.0.0
+ * @version 3.0.0
  * @created 2026-01-23
- * @updated 2026-01-23
+ * @updated 2026-12-24
  * @copyright Copyright (c) 2026 YYC³
  * @license MIT
  */
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useLayoutContext } from '@/components/layout/responsive-layout';
+import { navigationCategories, type NavigationColor } from '@/lib/navigation-config';
 import {
   LayoutDashboard,
   BarChart3,
@@ -40,6 +41,7 @@ import {
   Bot,
   Settings,
   Shield,
+  ShieldCheck,
   Database,
   Puzzle,
   HardDrive,
@@ -48,322 +50,87 @@ import {
   Pin,
   PinOff,
   Smartphone,
+  type LucideIcon,
 } from 'lucide-react';
 
+/** 图标注册表：导航配置只存语义键，组件层负责映射到图标 */
+const navigationIcons: Record<string, LucideIcon> = {
+  LayoutDashboard,
+  BarChart3,
+  FileText,
+  Target,
+  Users,
+  CheckSquare,
+  FileCheck,
+  Zap,
+  DollarSign,
+  CreditCard,
+  Receipt,
+  Banknote,
+  MessageSquare,
+  Video,
+  FileImage,
+  Bell,
+  Brain,
+  TrendingUp,
+  Bot,
+  Settings,
+  Shield,
+  ShieldCheck,
+  Database,
+  Puzzle,
+  HardDrive,
+  Smartphone,
+};
+
 interface SidebarProps {
+  /** 可选覆盖：默认由当前 URL 从 navigation-config 推导 */
   activeModule?: string
-  setActiveModule?: (module: string) => void
   className?: string
 }
 
-export function Sidebar({ activeModule = 'dashboard', setActiveModule, className }: SidebarProps) {
+export function Sidebar({ activeModule, className }: SidebarProps) {
   const router = useRouter();
-  const pathname = usePathname();
-  const [isHovered, setIsHovered] = useState(false);
-  const [isPinned, setIsPinned] = useState(false);
   const collapseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { sidebarCollapsed, setSidebarCollapsed, sidebarOpen, setSidebarOpen, isMobile, layoutConfig } = useLayoutContext();
+  const {
+    activeModule: contextActiveModule,
+    isVisuallyCollapsed,
+    effectiveSidebarWidth,
+    isHovered,
+    setIsHovered,
+    isPinned,
+    setIsPinned,
+    isMobile,
+    sidebarCollapsed,
+    setSidebarCollapsed,
+    layoutConfig,
+    sidebarOpen,
+    setSidebarOpen,
+  } = useLayoutContext();
 
-  // 侧栏宽度取唯一配置源；移动端固定为展开宽度，作为抽屉滑入
-  const isVisuallyCollapsed = !isMobile && sidebarCollapsed && !isHovered;
-  const sidebarWidthPx = isVisuallyCollapsed
-    ? layoutConfig.sidebar.width.collapsed
-    : layoutConfig.sidebar.width.expanded;
+  const active = activeModule ?? contextActiveModule;
 
-  // 根据路径设置活跃模块（键与实际路由对齐，2026-12-24 导航 404 修复）
-  useEffect(() => {
-    const pathToModule: Record<string, string> = {
-      '/': 'dashboard',
-      '/analytics': 'analytics',
-      '/reports': 'reports',
-      '/kpi': 'kpi',
-      '/customers': 'customers',
-      '/tasks': 'tasks',
-      '/approval': 'approval',
-      '/okr': 'okr',
-      '/finance': 'finance',
-      '/finance/budget': 'budget',
-      '/finance/invoices': 'invoices',
-      '/finance/payments': 'payments',
-      '/communication/chat': 'chat',
-      '/communication/meetings': 'meetings',
-      '/communication/documents': 'documents',
-      '/communication/notifications': 'notifications',
-      '/ai': 'ai-analysis',
-      '/ai/customer-data': 'ai-prediction',
-      '/ai/smart-forms': 'ai-automation',
-      '/audit': 'audit',
-      '/security/mfa': 'mfa',
-      '/settings/layout': 'settings',
-      '/system/database': 'database',
-      '/enterprise-features': 'integrations',
-      '/system/initialization': 'backup',
-    };
-
-    const currentModule = pathToModule[pathname] || 'dashboard';
-    if (setActiveModule && currentModule !== activeModule) {
-      setActiveModule(currentModule);
-    }
-  }, [pathname, activeModule, setActiveModule]);
-
-  const menuItems = [
-    {
-      category: '应用总览',
-      color: 'blue',
-      items: [
-        {
-          id: 'dashboard',
-          label: '服务中心',
-          icon: LayoutDashboard,
-          path: '/',
-        },
-        {
-          id: 'analytics',
-          label: '数据分析',
-          icon: BarChart3,
-          path: '/analytics',
-        },
-        {
-          id: 'reports',
-          label: '报表中心',
-          icon: FileText,
-          path: '/reports',
-        },
-        {
-          id: 'kpi',
-          label: '指标监控',
-          icon: Target,
-          path: '/kpi',
-        },
-      ],
-    },
-    {
-      category: 'AI智能助手',
-      color: 'purple',
-      items: [
-        {
-          id: 'ai-analysis',
-          label: '智能分析',
-          icon: Brain,
-          path: '/ai',
-        },
-        {
-          id: 'ai-prediction',
-          label: '客户数据',
-          icon: TrendingUp,
-          path: '/ai/customer-data',
-        },
-        {
-          id: 'ai-automation',
-          label: '智能表单',
-          icon: Bot,
-          path: '/ai/smart-forms',
-        },
-      ],
-    },
-    {
-      category: '高级功能',
-      color: 'mixed',
-      items: [
-        {
-          id: 'multi-tenant',
-          label: '门店管理',
-          icon: Users,
-          path: '/customers',
-          color: 'green',
-        },
-        {
-          id: 'bi-analysis',
-          label: '商业智能',
-          icon: BarChart3,
-          path: '/analytics/predictive',
-          color: 'purple',
-        },
-        {
-          id: 'mobile-app',
-          label: '移动应用',
-          icon: Smartphone,
-          path: '/overview',
-          color: 'red',
-        },
-        {
-          id: 'security-center',
-          label: '安全中心',
-          icon: Shield,
-          path: '/security/mfa',
-          color: 'orange',
-        },
-      ],
-    },
-    {
-      category: '核心功能',
-      color: 'mixed',
-      items: [
-        {
-          id: 'customers',
-          label: '客户管理',
-          icon: Users,
-          path: '/customers',
-          color: 'orange',
-        },
-        {
-          id: 'tasks',
-          label: '任务管理',
-          icon: CheckSquare,
-          path: '/tasks',
-          color: 'green',
-        },
-        {
-          id: 'communication',
-          label: '沟通协作',
-          icon: MessageSquare,
-          path: '/communication',
-          color: 'green',
-        },
-        {
-          id: 'data-analytics',
-          label: '数据分析',
-          icon: BarChart3,
-          path: '/analytics',
-          color: 'purple',
-        },
-        {
-          id: 'finance',
-          label: '财务管理',
-          icon: DollarSign,
-          path: '/finance',
-          color: 'orange',
-        },
-        {
-          id: 'project-management',
-          label: '项目管理',
-          icon: Target,
-          path: '/tasks',
-          color: 'purple',
-        },
-      ],
-    },
-    {
-      category: '财务管理',
-      color: 'orange',
-      items: [
-        {
-          id: 'budget',
-          label: '预算管理',
-          icon: CreditCard,
-          path: '/finance/budget',
-        },
-        {
-          id: 'invoices',
-          label: '发票管理',
-          icon: Receipt,
-          path: '/finance/invoices',
-        },
-        {
-          id: 'payments',
-          label: '支付管理',
-          icon: Banknote,
-          path: '/finance/payments',
-        },
-      ],
-    },
-    {
-      category: '沟通协作',
-      color: 'green',
-      items: [
-        {
-          id: 'chat',
-          label: '即时聊天',
-          icon: MessageSquare,
-          path: '/communication/chat',
-        },
-        {
-          id: 'meetings',
-          label: '视频会议',
-          icon: Video,
-          path: '/communication/meetings',
-        },
-        {
-          id: 'documents',
-          label: '文档协作',
-          icon: FileImage,
-          path: '/communication/documents',
-        },
-        {
-          id: 'notifications',
-          label: '通知中心',
-          icon: Bell,
-          path: '/communication/notifications',
-        },
-      ],
-    },
-    {
-      category: '系统设置',
-      color: 'slate',
-      items: [
-        {
-          id: 'approval',
-          label: '审批管理',
-          icon: FileCheck,
-          path: '/approval',
-        },
-        {
-          id: 'okr',
-          label: '目标管理',
-          icon: Zap,
-          path: '/okr',
-        },
-        {
-          id: 'settings',
-          label: '基础设置',
-          icon: Settings,
-          path: '/settings/layout',
-        },
-        {
-          id: 'database',
-          label: '数据库管理',
-          icon: Database,
-          path: '/system/database',
-        },
-        {
-          id: 'integrations',
-          label: '集成管理',
-          icon: Puzzle,
-          path: '/enterprise-features',
-        },
-        {
-          id: 'backup',
-          label: '备份恢复',
-          icon: HardDrive,
-          path: '/system/initialization',
-        },
-      ],
-    },
-  ];
-
-  const handleNavigation = (path: string, moduleId: string) => {
+  const handleNavigation = (path: string) => {
     router.push(path);
-    setActiveModule?.(moduleId);
     if (isMobile) setSidebarOpen(false);
   };
 
   const handleLogoClick = () => {
     router.push('/');
-    setActiveModule?.('dashboard');
+    if (isMobile) setSidebarOpen(false);
   };
 
   const toggleCollapse = () => {
     setSidebarCollapsed(!sidebarCollapsed);
-    if (!sidebarCollapsed) {
-      setIsPinned(false);
-    }
+    setIsPinned(false);
+    setIsHovered(false);
   };
 
   const togglePin = () => {
-    setIsPinned(!isPinned);
-    if (!isPinned) {
-      setSidebarCollapsed(false);
-    }
+    const nextPinned = !isPinned;
+    setIsPinned(nextPinned);
+    setSidebarCollapsed(!nextPinned);
+    setIsHovered(false);
   };
 
   const handleMouseEnter = () => {
@@ -372,19 +139,17 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
       clearTimeout(collapseTimerRef.current);
       collapseTimerRef.current = null;
     }
-    if (!isPinned) {
+    if (layoutConfig.sidebar.hoverExpand && sidebarCollapsed && !isPinned) {
       setIsHovered(true);
-      setSidebarCollapsed(false);
     }
   };
 
   const handleMouseLeave = () => {
-    if (isMobile || isPinned) return;
-    setIsHovered(false);
+    if (isMobile || isPinned || !isHovered) return;
     if (collapseTimerRef.current) clearTimeout(collapseTimerRef.current);
     collapseTimerRef.current = setTimeout(() => {
       collapseTimerRef.current = null;
-      setSidebarCollapsed(true);
+      setIsHovered(false);
     }, 300);
   };
 
@@ -392,7 +157,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
     if (collapseTimerRef.current) clearTimeout(collapseTimerRef.current);
   }, []);
 
-  const getColorClasses = (color: string) => {
+  const getColorClasses = (color: NavigationColor | string) => {
     const colorMap = {
       blue: {
         border: 'border-l-primary-500',
@@ -446,7 +211,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
         hover: 'hover:bg-neutral-50 dark:hover:bg-neutral-900/20 hover:border-l-neutral-500',
         collapsedBg: 'bg-neutral-100 dark:bg-neutral-900/30',
         collapsedBorder: 'border-l-4 border-l-neutral-500',
-        iconColor: 'text-neutral-600 dark:text-neutral-400',
+        iconColor: 'text-muted-foreground dark:text-neutral-400',
       },
     };
     return colorMap[color as keyof typeof colorMap] || colorMap.slate;
@@ -455,19 +220,20 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
   return (
     <TooltipProvider>
       <aside
+        aria-label="主导航"
         className={cn(
           'bg-card border-r border-border h-screen transition-all duration-300 ease-in-out flex flex-col shadow-lg fixed top-0 left-0 z-50',
           isMobile && '-translate-x-full',
           isMobile && sidebarOpen && 'translate-x-0',
           className,
         )}
-        style={{ width: `${sidebarWidthPx}px` }}
+        style={{ width: `${effectiveSidebarWidth}px` }}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         {/* 顶部控制区域 */}
-        <div className="p-4 border-b border-neutral-200 dark:border-neutral-700 flex items-center justify-between">
-          {!isVisuallyCollapsed && (
+        <div className="p-4 border-b border-neutral-200 dark:border-border flex items-center justify-between">
+          {!isVisuallyCollapsed ? (
             <div className="flex flex-col items-center space-y-1">
               <div
                 className="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
@@ -481,9 +247,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
                 </p>
               </div>
             </div>
-          )}
-
-          {isVisuallyCollapsed && (
+          ) : (
             <div className="flex justify-center w-full">
               <div
                 className="w-6 h-6 rounded-md flex items-center justify-center overflow-hidden cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
@@ -498,7 +262,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
             <div className="flex items-center space-x-1">
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="ghost" size="sm" onClick={togglePin} className="p-1">
+                  <Button variant="ghost" size="sm" onClick={togglePin} className="p-1" aria-label={isPinned ? '取消固定' : '固定侧边栏'}>
                     {isPinned ? <PinOff className="w-4 h-4" /> : <Pin className="w-4 h-4" />}
                   </Button>
                 </TooltipTrigger>
@@ -509,12 +273,12 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
 
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="ghost" size="sm" onClick={toggleCollapse} className="p-1">
-                    {isVisuallyCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+                  <Button variant="ghost" size="sm" onClick={toggleCollapse} className="p-1" aria-label="收缩侧边栏">
+                    <ChevronLeft className="w-4 h-4" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="right">
-                  <p>{isVisuallyCollapsed ? '展开侧边栏' : '收缩侧边栏'}</p>
+                  <p>收缩侧边栏</p>
                 </TooltipContent>
               </Tooltip>
               {isMobile && (
@@ -526,10 +290,10 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
           )}
         </div>
 
-        {/* 导航菜单 */}
+        {/* 分类菜单 / 子菜单 */}
         <nav className="flex-1 overflow-y-auto py-4 space-y-4">
-          {menuItems.map((category) => (
-            <div key={category.category} className={cn('px-3', sidebarCollapsed && !isHovered && 'px-2')}>
+          {navigationCategories.map((category) => (
+            <div key={category.category} className={cn('px-3', isVisuallyCollapsed && 'px-2')}>
               {!isVisuallyCollapsed && (
                 <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-3">
                   {category.category}
@@ -538,39 +302,36 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
 
               <div className="space-y-2">
                 {category.items.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = activeModule === item.id;
-                  const itemColor = ('color' in item ? item.color : undefined) || category.color;
-                  const colors = getColorClasses(itemColor);
+                  const Icon = navigationIcons[item.iconKey] || LayoutDashboard;
+                  const isActive = active === item.id;
+                  const colors = getColorClasses(item.color !== 'mixed' ? item.color : category.color);
 
                   return (
                     <Tooltip key={item.id}>
                       <TooltipTrigger asChild>
                         <Button
                           variant="ghost"
+                          aria-current={isActive ? 'page' : undefined}
                           className={cn(
                             'w-full transition-all duration-300 group relative',
-                            // 展开状态样式
                             !isVisuallyCollapsed && [
                               'justify-start h-10 px-3 border-l-4 border-transparent',
                               isActive
                                 ? `${colors.border} ${colors.bg} ${colors.text} shadow-sm`
-                                : `hover:border-l-4 ${colors.hover} text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:shadow-xl hover:scale-105`,
+                                : `hover:border-l-4 ${colors.hover} text-muted-foreground dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:shadow-xl hover:scale-105`,
                             ],
-                            // 收缩状态样式
                             isVisuallyCollapsed && [
-
                               'justify-center h-10 w-10 mx-auto rounded-lg shadow-sm',
-                              `${colors.collapsedBg} ${colors.collapsedBorder} hover:shadow-md hover:scale-105`,
+                              isActive ? `${colors.bg} ${colors.collapsedBorder}` : `${colors.collapsedBg} ${colors.collapsedBorder}`,
+                              'hover:shadow-md hover:scale-105',
                             ],
                           )}
-                          onClick={() => handleNavigation(item.path, item.id)}
+                          onClick={() => handleNavigation(item.path)}
                         >
                           <Icon
                             className={cn(
-                              'flex-shrink-0 transition-colors duration-300',
-                              !isVisuallyCollapsed && 'w-5 h-5',
-                              isVisuallyCollapsed && `w-5 h-5 ${colors.iconColor}`,
+                              'flex-shrink-0 transition-colors duration-300 w-5 h-5',
+                              isVisuallyCollapsed && colors.iconColor,
                             )}
                           />
                           {!isVisuallyCollapsed && (
@@ -580,7 +341,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
                           )}
                         </Button>
                       </TooltipTrigger>
-                      {sidebarCollapsed && !isHovered && (
+                      {isVisuallyCollapsed && !isMobile && (
                         <TooltipContent side="right">
                           <p>{item.label}</p>
                         </TooltipContent>
@@ -594,7 +355,7 @@ export function Sidebar({ activeModule = 'dashboard', setActiveModule, className
         </nav>
 
         {/* 底部状态 */}
-        <div className="p-4 border-t border-neutral-200 dark:border-neutral-700">
+        <div className="p-4 border-t border-neutral-200 dark:border-border">
           {!isVisuallyCollapsed && (
             <div className="flex items-center space-x-3 text-sm text-neutral-500 dark:text-neutral-400">
               <div className="w-2 h-2 bg-success-500 rounded-full animate-pulse"></div>

@@ -27,13 +27,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
@@ -55,13 +56,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
@@ -71,7 +73,7 @@ jobs:
 
       - name: Upload coverage artifact
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: coverage
           path: coverage
@@ -81,7 +83,7 @@ jobs:
       # Codecov 上传 lcov（tokenless 公共仓可用，CODECOV_TOKEN 可选加固）
       - name: Upload to Codecov
         if: always()
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5
         with:
           files: coverage/lcov.info
           flags: unittest
@@ -96,13 +98,22 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Cache Next.js build
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-next-${{ hashFiles('package-lock.json', 'next.config.mjs') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-next-${{ hashFiles('package-lock.json', 'next.config.mjs') }}-
 
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
@@ -110,20 +121,31 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Smoke test API
+      - name: Smoke test standalone (routes + headers)
         run: |
           node .next/standalone/server.js &
           SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3000/api/health > /dev/null; then break; fi
             sleep 1
           done
           curl -fsS http://127.0.0.1:3000/api/health | tee /tmp/health.json
-          curl -fsS -o /dev/null -w "customers:%{http_code}\n" http://127.0.0.1:3000/api/customers
-          kill $SERVER_PID
+          for path in / /customers /tasks /analytics /ai /ai/customer-data /communication/chat /security/mfa /system/database /finance/payments /audit /settings/layout /overview; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:3000${path}")
+            echo "${path}:${code}"
+            [ "${code}" = "200" ] || { echo "::error::路由 ${path} 返回 ${code}"; exit 1; }
+            curl -fsS "http://127.0.0.1:3000${path}" | grep -q 'aria-label="主导航"' || { echo "::error::路由 ${path} 缺失导航栏"; exit 1; }
+          done
+          curl -fsS -D /tmp/hdr -o /dev/null http://127.0.0.1:3000/api/health
+          grep -qi '^x-content-type-options: nosniff' /tmp/hdr
+          grep -qi '^x-frame-options: DENY' /tmp/hdr
+
+      - name: Static export build check
+        run: npm run build:static
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: next-build
           path: .next
@@ -138,20 +160,20 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+          cache-dependency-path: package-lock.json
 
       - name: Production dependency audit
-        run: |
-          npm audit --registry=https://registry.npmjs.org --omit=dev --audit-level=high || {
-            echo "::warning::存在生产依赖漏洞，请查看上方明细";
-            exit 1;
-          }
+        run: npm audit --registry=https://registry.npmjs.org --omit=dev --audit-level=high
+
+      - name: Full dependency audit (incl. dev)
+        run: npm audit --registry=https://registry.npmjs.org --audit-level=high
 
       - name: Guard against committed env files
         run: |

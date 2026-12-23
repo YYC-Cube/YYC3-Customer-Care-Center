@@ -450,7 +450,7 @@ function RealTimeChart({
 
         {/* 当前值显示 */}
         <div className="mt-2 flex items-center justify-between text-sm">
-          <span className="text-neutral-600">当前值:</span>
+          <span className="text-muted-foreground">当前值:</span>
           <span className="font-mono font-bold" style={{ color }}>
             {Number(data[data.length - 1]?.value ?? 0).toFixed(2)}
           </span>
@@ -609,7 +609,7 @@ export function RealTimeDataProcessor() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-neutral-900">实时数据处理中心</h1>
-          <p className="text-neutral-600 mt-1">高性能实时数据流处理和分析</p>
+          <p className="text-muted-foreground mt-1">高性能实时数据流处理和分析</p>
         </div>
 
         <div className="flex items-center space-x-3">
@@ -645,7 +645,7 @@ export function RealTimeDataProcessor() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-600">处理总数</p>
+                <p className="text-sm text-muted-foreground">处理总数</p>
                 <p className="text-2xl font-bold text-primary-600">{metrics.totalProcessed}</p>
                 <p className="text-xs text-neutral-500 mt-1">累计处理</p>
               </div>
@@ -658,7 +658,7 @@ export function RealTimeDataProcessor() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-600">处理速率</p>
+                <p className="text-sm text-muted-foreground">处理速率</p>
                 <p className="text-2xl font-bold text-success-600">{metrics.processingRate.toFixed(1)}/s</p>
                 <p className="text-xs text-neutral-500 mt-1">每秒处理</p>
               </div>
@@ -671,7 +671,7 @@ export function RealTimeDataProcessor() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-600">平均延迟</p>
+                <p className="text-sm text-muted-foreground">平均延迟</p>
                 <p className="text-2xl font-bold text-warning-600">{metrics.latency}ms</p>
                 <p className="text-xs text-neutral-500 mt-1">处理延迟</p>
               </div>
@@ -684,7 +684,7 @@ export function RealTimeDataProcessor() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-600">错误数量</p>
+                <p className="text-sm text-muted-foreground">错误数量</p>
                 <p className="text-2xl font-bold text-danger-600">{metrics.errorRate}</p>
                 <p className="text-xs text-neutral-500 mt-1">处理错误</p>
               </div>
@@ -759,7 +759,7 @@ export function RealTimeDataProcessor() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <div className="text-sm text-neutral-600">数据点: {streamData.get(streamId)?.length || 0}</div>
+                      <div className="text-sm text-muted-foreground">数据点: {streamData.get(streamId)?.length || 0}</div>
                       <Button
                         size="sm"
                         variant={isActive ? 'destructive' : 'default'}
@@ -798,12 +798,12 @@ export function RealTimeDataProcessor() {
         <CardContent>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-neutral-600">队列长度:</span>
+              <span className="text-sm text-muted-foreground">队列长度:</span>
               <Badge variant="outline">{processor.processingQueue.length}</Badge>
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-sm text-neutral-600">处理状态:</span>
+              <span className="text-sm text-muted-foreground">处理状态:</span>
               <Badge className={processor.isProcessing ? 'bg-success-100 text-success-800' : 'bg-neutral-100 text-neutral-800'}>
                 {processor.isProcessing ? (
                   <>
@@ -821,8 +821,8 @@ export function RealTimeDataProcessor() {
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-neutral-600">处理进度:</span>
-                <span className="text-sm text-neutral-600">{metrics.totalProcessed > 0 ? '100%' : '0%'}</span>
+                <span className="text-sm text-muted-foreground">处理进度:</span>
+                <span className="text-sm text-muted-foreground">{metrics.totalProcessed > 0 ? '100%' : '0%'}</span>
               </div>
               <Progress value={processor.isProcessing ? 75 : 100} className="h-2" />
             </div>

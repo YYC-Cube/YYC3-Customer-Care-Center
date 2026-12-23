@@ -91,6 +91,14 @@ export function ThemeProvider({
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
+export function useOptionalTheme(): ThemeContextValue {
+  return React.useContext(ThemeContext) ?? {
+    theme: 'system',
+    resolvedTheme: 'light',
+    setTheme: () => undefined,
+  };
+}
+
 export function useTheme(): ThemeContextValue {
   const context = React.useContext(ThemeContext);
   if (!context) throw new Error('useTheme must be used within a ThemeProvider');

@@ -28,12 +28,12 @@ export default function TestPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 p-6">
+    <div className="bg-neutral-50 p-6">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* 页面标题 */}
         <div className="text-center">
           <h1 className="text-3xl font-bold text-neutral-900 mb-2">系统测试中心</h1>
-          <p className="text-neutral-600">全面的系统功能测试、性能监控和质量保证</p>
+          <p className="text-muted-foreground">全面的系统功能测试、性能监控和质量保证</p>
         </div>
 
         {/* 快速操作面板 */}

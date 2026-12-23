@@ -446,7 +446,7 @@ export function MobilePerformanceMonitor() {
           {metrics && (
             <div className="mt-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-neutral-600">综合评分</span>
+                <span className="text-sm text-muted-foreground">综合评分</span>
                 <span className={`font-bold ${getScoreColor(getPerformanceScore(metrics))}`}>
                   {getPerformanceScore(metrics).toFixed(0)}
                 </span>
@@ -466,11 +466,11 @@ export function MobilePerformanceMonitor() {
           <CardContent className="space-y-3">
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <span className="text-neutral-600">设备型号</span>
+                <span className="text-muted-foreground">设备型号</span>
                 <p className="font-medium">{metrics.device.model}</p>
               </div>
               <div>
-                <span className="text-neutral-600">操作系统</span>
+                <span className="text-muted-foreground">操作系统</span>
                 <p className="font-medium">
                   {metrics.device.os} {metrics.device.version}
                 </p>
@@ -492,7 +492,7 @@ export function MobilePerformanceMonitor() {
                   {((metrics.performance.memoryUsage / metrics.performance.memoryLimit) * 100).toFixed(0)}%
                 </span>
               </div>
-              <p className="text-xs text-neutral-600 mb-2">内存使用</p>
+              <p className="text-xs text-muted-foreground mb-2">内存使用</p>
               <Progress
                 value={(metrics.performance.memoryUsage / metrics.performance.memoryLimit) * 100}
                 className="h-1"
@@ -518,7 +518,7 @@ export function MobilePerformanceMonitor() {
                 />
                 <span className="text-sm font-medium">{metrics.performance.batteryLevel.toFixed(0)}%</span>
               </div>
-              <p className="text-xs text-neutral-600 mb-2">电池电量</p>
+              <p className="text-xs text-muted-foreground mb-2">电池电量</p>
               <Progress value={metrics.performance.batteryLevel} className="h-1" />
               <p className="text-xs text-neutral-500 mt-1">{metrics.performance.batteryCharging ? '充电中' : '未充电'}</p>
             </CardContent>
@@ -531,7 +531,7 @@ export function MobilePerformanceMonitor() {
                 <Wifi className="h-5 w-5 text-success-500" />
                 <span className="text-sm font-medium">{metrics.performance.networkType.toUpperCase()}</span>
               </div>
-              <p className="text-xs text-neutral-600 mb-2">网络连接</p>
+              <p className="text-xs text-muted-foreground mb-2">网络连接</p>
               <p className="text-xs text-neutral-500">{metrics.performance.connectionSpeed.toFixed(1)} Mbps</p>
               <p className="text-xs text-neutral-500">延迟: {metrics.network.latency}ms</p>
             </CardContent>
@@ -544,7 +544,7 @@ export function MobilePerformanceMonitor() {
                 <Activity className="h-5 w-5 text-accent-500" />
                 <span className="text-sm font-medium">{metrics.app.frameRate.toFixed(0)} FPS</span>
               </div>
-              <p className="text-xs text-neutral-600 mb-2">帧率</p>
+              <p className="text-xs text-muted-foreground mb-2">帧率</p>
               <Progress value={(metrics.app.frameRate / 60) * 100} className="h-1" />
               <p className="text-xs text-neutral-500 mt-1">渲染时间: {metrics.app.renderTime.toFixed(0)}ms</p>
             </CardContent>
@@ -561,19 +561,19 @@ export function MobilePerformanceMonitor() {
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 gap-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-neutral-600">首次内容绘制 (FCP)</span>
+                <span className="text-muted-foreground">首次内容绘制 (FCP)</span>
                 <span className="font-medium">{metrics.ux.firstContentfulPaint.toFixed(0)}ms</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-600">最大内容绘制 (LCP)</span>
+                <span className="text-muted-foreground">最大内容绘制 (LCP)</span>
                 <span className="font-medium">{metrics.ux.largestContentfulPaint.toFixed(0)}ms</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-600">首次输入延迟 (FID)</span>
+                <span className="text-muted-foreground">首次输入延迟 (FID)</span>
                 <span className="font-medium">{metrics.ux.firstInputDelay.toFixed(0)}ms</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-600">累积布局偏移 (CLS)</span>
+                <span className="text-muted-foreground">累积布局偏移 (CLS)</span>
                 <span className="font-medium">{metrics.ux.cumulativeLayoutShift.toFixed(3)}</span>
               </div>
             </div>
@@ -599,7 +599,7 @@ export function MobilePerformanceMonitor() {
                     {getAlertIcon(alert.type)}
                     <div className="flex-1 min-w-0">
                       <h4 className="text-sm font-medium">{alert.title}</h4>
-                      <p className="text-xs text-neutral-600 mt-1">{alert.description}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{alert.description}</p>
                       <p className="text-xs text-neutral-500 mt-1">{alert.timestamp.toLocaleTimeString('zh-CN')}</p>
                     </div>
                   </div>
@@ -619,19 +619,19 @@ export function MobilePerformanceMonitor() {
           <CardContent className="space-y-3">
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <span className="text-neutral-600">数据传输</span>
+                <span className="text-muted-foreground">数据传输</span>
                 <p className="font-medium">{metrics.network.dataUsage.toFixed(2)} MB</p>
               </div>
               <div>
-                <span className="text-neutral-600">请求次数</span>
+                <span className="text-muted-foreground">请求次数</span>
                 <p className="font-medium">{metrics.network.requestCount}</p>
               </div>
               <div>
-                <span className="text-neutral-600">缓存命中率</span>
+                <span className="text-muted-foreground">缓存命中率</span>
                 <p className="font-medium">{metrics.app.cacheHitRate.toFixed(1)}%</p>
               </div>
               <div>
-                <span className="text-neutral-600">错误率</span>
+                <span className="text-muted-foreground">错误率</span>
                 <p className="font-medium">{metrics.network.errorRate.toFixed(1)}%</p>
               </div>
             </div>

@@ -166,7 +166,7 @@ export function InvoiceManagement() {
     case 'overdue':
       return <AlertCircle className="w-4 h-4 text-danger-600" />;
     default:
-      return <FileText className="w-4 h-4 text-neutral-600" />;
+      return <FileText className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -188,14 +188,14 @@ export function InvoiceManagement() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-success-50 via-success-50 to-success-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <FileText className="w-8 h-8 mr-3 text-success-600" />
             发票管理
           </h1>
-          <p className="text-neutral-600 mt-2">管理企业发票的创建、发送和跟踪</p>
+          <p className="text-muted-foreground mt-2">管理企业发票的创建、发送和跟踪</p>
         </div>
         <div className="flex space-x-2">
           <Button
@@ -225,51 +225,51 @@ export function InvoiceManagement() {
 
       {/* 统计卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">发票总数</CardTitle>
             <FileText className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-700">{totalStats.total}</div>
-            <p className="text-xs text-neutral-600">本月新增 +12</p>
+            <p className="text-xs text-muted-foreground">本月新增 +12</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">已付款</CardTitle>
             <CheckCircle className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-600">{totalStats.paid}</div>
-            <p className="text-xs text-neutral-600">付款率 {Math.round((totalStats.paid / totalStats.total) * 100)}%</p>
+            <p className="text-xs text-muted-foreground">付款率 {Math.round((totalStats.paid / totalStats.total) * 100)}%</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">待付款</CardTitle>
             <Clock className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-600">{totalStats.pending}</div>
-            <p className="text-xs text-neutral-600">平均账期 30天</p>
+            <p className="text-xs text-muted-foreground">平均账期 30天</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">逾期发票</CardTitle>
             <AlertCircle className="h-4 w-4 text-danger-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-danger-600">{totalStats.overdue}</div>
-            <p className="text-xs text-neutral-600">需要跟进催收</p>
+            <p className="text-xs text-muted-foreground">需要跟进催收</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">应收金额</CardTitle>
             <DollarSign className="h-4 w-4 text-success-600" />
@@ -278,13 +278,13 @@ export function InvoiceManagement() {
             <div className="text-2xl font-bold text-success-700">
               ¥{(totalStats.totalAmount - totalStats.paidAmount).toLocaleString()}
             </div>
-            <p className="text-xs text-neutral-600">已收 ¥{totalStats.paidAmount.toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground">已收 ¥{totalStats.paidAmount.toLocaleString()}</p>
           </CardContent>
         </Card>
       </div>
 
       {/* 搜索和筛选 */}
-      <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardContent className="p-4">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
@@ -319,7 +319,7 @@ export function InvoiceManagement() {
       </Card>
 
       {/* 发票列表 */}
-      <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="text-success-700">发票列表</CardTitle>
           <CardDescription>管理所有发票记录</CardDescription>

@@ -12,7 +12,6 @@
 
 'use client';
 
-import { ResponsiveLayout } from '@/components/layout/responsive-layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -106,7 +105,7 @@ export default function KPIPage() {
     case 'off-track':
       return <AlertTriangle className="w-4 h-4 text-danger-600" />;
     default:
-      return <Target className="w-4 h-4 text-neutral-600" />;
+      return <Target className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -136,219 +135,217 @@ export default function KPIPage() {
   };
 
   return (
-    <ResponsiveLayout showSidebar={true} showHeader={true}>
-      <div className="px-6 pb-6 space-y-6 bg-gradient-to-br from-warning-50 via-warning-50 to-warning-50 min-h-screen">
-        {/* 页面头部 */}
-        <div className="flex justify-between items-center pt-6">
-          <div>
-            <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
-              <Target className="w-8 h-8 mr-3 text-warning-600" />
-              KPI监控
-            </h1>
-            <p className="text-neutral-600 mt-2">关键绩效指标实时监控和分析</p>
-          </div>
-          <div className="flex space-x-3">
-            <Select>
-              <SelectTrigger className="w-32 border-l-4 border-l-warning-500">
-                <Calendar className="w-4 h-4 mr-2" />
-                <SelectValue placeholder="本月" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="today">今日</SelectItem>
-                <SelectItem value="week">本周</SelectItem>
-                <SelectItem value="month">本月</SelectItem>
-                <SelectItem value="quarter">本季度</SelectItem>
-              </SelectContent>
-            </Select>
-            <Button
-              variant="outline"
-              className="border-l-4 border-l-warning-500 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-transparent group"
-            >
-              <Settings className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-all duration-300" />
-              设置目标
-            </Button>
-            <Button className="bg-gradient-to-r from-warning-500 to-warning-600 hover:from-warning-600 hover:to-warning-700 text-white transition-all duration-300 hover:shadow-xl hover:scale-105 group">
-              <Plus className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-all duration-300" />
-              添加KPI
-            </Button>
-          </div>
+    <div className="p-6 space-y-6 bg-background">
+      {/* 页面头部 */}
+      <div className="flex justify-between items-center pt-6">
+        <div>
+          <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
+            <Target className="w-8 h-8 mr-3 text-warning-600" />
+            KPI监控
+          </h1>
+          <p className="text-muted-foreground mt-2">关键绩效指标实时监控和分析</p>
         </div>
-
-        {/* KPI概览 */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">总KPI数</CardTitle>
-              <Target className="h-4 w-4 text-warning-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-warning-700">{kpis.length}</div>
-              <p className="text-xs text-neutral-600">监控指标总数</p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">正常指标</CardTitle>
-              <CheckCircle className="h-4 w-4 text-success-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-success-700">
-                {kpis.filter((kpi) => kpi.status === 'on-track').length}
-              </div>
-              <p className="text-xs text-neutral-600">达标指标数量</p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">风险指标</CardTitle>
-              <AlertTriangle className="h-4 w-4 text-warning-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-warning-700">
-                {kpis.filter((kpi) => kpi.status === 'at-risk').length}
-              </div>
-              <p className="text-xs text-neutral-600">需要关注</p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">异常指标</CardTitle>
-              <AlertTriangle className="h-4 w-4 text-danger-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-danger-700">
-                {kpis.filter((kpi) => kpi.status === 'off-track').length}
-              </div>
-              <p className="text-xs text-neutral-600">需要处理</p>
-            </CardContent>
-          </Card>
+        <div className="flex space-x-3">
+          <Select>
+            <SelectTrigger className="w-32 border-l-4 border-l-warning-500">
+              <Calendar className="w-4 h-4 mr-2" />
+              <SelectValue placeholder="本月" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="today">今日</SelectItem>
+              <SelectItem value="week">本周</SelectItem>
+              <SelectItem value="month">本月</SelectItem>
+              <SelectItem value="quarter">本季度</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button
+            variant="outline"
+            className="border-l-4 border-l-warning-500 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-transparent group"
+          >
+            <Settings className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-all duration-300" />
+            设置目标
+          </Button>
+          <Button className="bg-gradient-to-r from-warning-500 to-warning-600 hover:from-warning-600 hover:to-warning-700 text-white transition-all duration-300 hover:shadow-xl hover:scale-105 group">
+            <Plus className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-all duration-300" />
+            添加KPI
+          </Button>
         </div>
+      </div>
 
-        {/* KPI详细列表 */}
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
-          <CardHeader>
-            <CardTitle className="flex items-center text-warning-700">
-              <Target className="w-5 h-5 mr-2" />
-              KPI监控面板
-            </CardTitle>
-            <CardDescription>关键绩效指标实时状态</CardDescription>
+      {/* KPI概览 */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">总KPI数</CardTitle>
+            <Target className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
-            <div className="space-y-6">
-              {kpis.map((kpi) => (
-                <div
-                  key={kpi.id}
-                  className="border-l-4 border-l-warning-500 bg-warning-50 rounded-xl p-6 transition-all duration-300 hover:shadow-lg hover:scale-105"
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <div className="flex-1">
-                      <div className="flex items-center space-x-3 mb-2">
-                        <h3 className="font-bold text-neutral-900 text-lg">{kpi.name}</h3>
-                        <Badge className={getCategoryColor(kpi.category)}>{kpi.category}</Badge>
-                        <Badge className={getStatusColor(kpi.status)}>{getStatusText(kpi.status)}</Badge>
-                      </div>
-                      <p className="text-neutral-600 text-sm">{kpi.description}</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-neutral-900">
-                        {kpi.unit}
-                        {kpi.unit === '¥' ? kpi.current.toLocaleString() : kpi.current}
-                      </div>
-                      <div className="text-sm text-neutral-500">
-                        目标: {kpi.unit}
-                        {kpi.unit === '¥' ? kpi.target.toLocaleString() : kpi.target}
-                      </div>
-                      <div
-                        className={`flex items-center text-xs mt-1 ${
-                          kpi.trend === 'up' ? 'text-success-600' : 'text-danger-600'
-                        }`}
-                      >
-                        {kpi.trend === 'up' ? (
-                          <TrendingUp className="w-3 h-3 mr-1" />
-                        ) : (
-                          <TrendingDown className="w-3 h-3 mr-1" />
-                        )}
-                        <span>{Math.abs(kpi.change)}%</span>
-                      </div>
-                    </div>
-                  </div>
+            <div className="text-2xl font-bold text-warning-700">{kpis.length}</div>
+            <p className="text-xs text-muted-foreground">监控指标总数</p>
+          </CardContent>
+        </Card>
 
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>完成进度</span>
-                      <span>{calculateProgress(kpi.current, kpi.target).toFixed(1)}%</span>
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">正常指标</CardTitle>
+            <CheckCircle className="h-4 w-4 text-success-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-success-700">
+              {kpis.filter((kpi) => kpi.status === 'on-track').length}
+            </div>
+            <p className="text-xs text-muted-foreground">达标指标数量</p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">风险指标</CardTitle>
+            <AlertTriangle className="h-4 w-4 text-warning-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-warning-700">
+              {kpis.filter((kpi) => kpi.status === 'at-risk').length}
+            </div>
+            <p className="text-xs text-muted-foreground">需要关注</p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">异常指标</CardTitle>
+            <AlertTriangle className="h-4 w-4 text-danger-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-danger-700">
+              {kpis.filter((kpi) => kpi.status === 'off-track').length}
+            </div>
+            <p className="text-xs text-muted-foreground">需要处理</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* KPI详细列表 */}
+      <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <CardHeader>
+          <CardTitle className="flex items-center text-warning-700">
+            <Target className="w-5 h-5 mr-2" />
+            KPI监控面板
+          </CardTitle>
+          <CardDescription>关键绩效指标实时状态</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-6">
+            {kpis.map((kpi) => (
+              <div
+                key={kpi.id}
+                className="border-l-4 border-l-warning-500 bg-warning-50 rounded-xl p-6 transition-all duration-300 hover:shadow-lg hover:scale-105"
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-3 mb-2">
+                      <h3 className="font-bold text-neutral-900 text-lg">{kpi.name}</h3>
+                      <Badge className={getCategoryColor(kpi.category)}>{kpi.category}</Badge>
+                      <Badge className={getStatusColor(kpi.status)}>{getStatusText(kpi.status)}</Badge>
                     </div>
-                    <div className="w-full h-3 bg-neutral-200 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full bg-gradient-to-r ${getProgressColor(
-                          calculateProgress(kpi.current, kpi.target),
-                          kpi.status,
-                        )} rounded-full transition-all duration-500`}
-                        style={{ width: `${calculateProgress(kpi.current, kpi.target)}%` }}
-                      ></div>
+                    <p className="text-muted-foreground text-sm">{kpi.description}</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-neutral-900">
+                      {kpi.unit}
+                      {kpi.unit === '¥' ? kpi.current.toLocaleString() : kpi.current}
+                    </div>
+                    <div className="text-sm text-neutral-500">
+                      目标: {kpi.unit}
+                      {kpi.unit === '¥' ? kpi.target.toLocaleString() : kpi.target}
+                    </div>
+                    <div
+                      className={`flex items-center text-xs mt-1 ${
+                        kpi.trend === 'up' ? 'text-success-600' : 'text-danger-600'
+                      }`}
+                    >
+                      {kpi.trend === 'up' ? (
+                        <TrendingUp className="w-3 h-3 mr-1" />
+                      ) : (
+                        <TrendingDown className="w-3 h-3 mr-1" />
+                      )}
+                      <span>{Math.abs(kpi.change)}%</span>
                     </div>
                   </div>
                 </div>
-              ))}
+
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span>完成进度</span>
+                    <span>{calculateProgress(kpi.current, kpi.target).toFixed(1)}%</span>
+                  </div>
+                  <div className="w-full h-3 bg-neutral-200 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full bg-gradient-to-r ${getProgressColor(
+                        calculateProgress(kpi.current, kpi.target),
+                        kpi.status,
+                      )} rounded-full transition-all duration-300`}
+                      style={{ width: `${calculateProgress(kpi.current, kpi.target)}%` }}
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* KPI分析图表 */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <CardHeader>
+            <CardTitle className="flex items-center text-warning-700">
+              <BarChart3 className="w-5 h-5 mr-2" />
+              KPI趋势分析
+            </CardTitle>
+            <CardDescription>关键指标变化趋势</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="h-64 bg-warning-50 rounded-lg flex items-center justify-center">
+              <p className="text-warning-600 font-medium">KPI趋势图表区域</p>
             </div>
           </CardContent>
         </Card>
 
-        {/* KPI分析图表 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
-            <CardHeader>
-              <CardTitle className="flex items-center text-warning-700">
-                <BarChart3 className="w-5 h-5 mr-2" />
-                KPI趋势分析
-              </CardTitle>
-              <CardDescription>关键指标变化趋势</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="h-64 bg-warning-50 rounded-lg flex items-center justify-center">
-                <p className="text-warning-600 font-medium">KPI趋势图表区域</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
-            <CardHeader>
-              <CardTitle className="flex items-center text-warning-700">
-                <Activity className="w-5 h-5 mr-2" />
-                目标达成率
-              </CardTitle>
-              <CardDescription>各类别KPI达成情况</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {['销售', '客户', '运营', '财务'].map((category) => {
-                  const categoryKPIs = kpis.filter((kpi) => kpi.category === category);
-                  const avgProgress =
-                    categoryKPIs.reduce((sum, kpi) => sum + calculateProgress(kpi.current, kpi.target), 0) /
-                    categoryKPIs.length;
-                  return (
-                    <div key={category} className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="font-medium">{category}</span>
-                        <span>{avgProgress.toFixed(1)}%</span>
-                      </div>
-                      <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-gradient-to-r from-warning-400 to-warning-500 rounded-full transition-all duration-500"
-                          style={{ width: `${avgProgress}%` }}
-                        ></div>
-                      </div>
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <CardHeader>
+            <CardTitle className="flex items-center text-warning-700">
+              <Activity className="w-5 h-5 mr-2" />
+              目标达成率
+            </CardTitle>
+            <CardDescription>各类别KPI达成情况</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {['销售', '客户', '运营', '财务'].map((category) => {
+                const categoryKPIs = kpis.filter((kpi) => kpi.category === category);
+                const avgProgress =
+                  categoryKPIs.reduce((sum, kpi) => sum + calculateProgress(kpi.current, kpi.target), 0) /
+                  categoryKPIs.length;
+                return (
+                  <div key={category} className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="font-medium">{category}</span>
+                      <span>{avgProgress.toFixed(1)}%</span>
                     </div>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+                    <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-warning-400 to-warning-500 rounded-full transition-all duration-300"
+                        style={{ width: `${avgProgress}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
       </div>
-    </ResponsiveLayout>
+    </div>
   );
 }

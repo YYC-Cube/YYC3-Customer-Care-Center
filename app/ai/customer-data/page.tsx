@@ -147,7 +147,7 @@ export default function AICustomerDataPage() {
     case 'completed':
       return <Star className="w-5 h-5 text-accent-600" />;
     default:
-      return <Clock className="w-5 h-5 text-neutral-600" />;
+      return <Clock className="w-5 h-5 text-muted-foreground" />;
     }
   };
 
@@ -165,7 +165,7 @@ export default function AICustomerDataPage() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-accent-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -173,7 +173,7 @@ export default function AICustomerDataPage() {
             <Brain className="w-8 h-8 mr-3 text-accent-600" />
             AI客户数据分析
           </h1>
-          <p className="text-neutral-600 mt-2">智能客户洞察与预测分析系统</p>
+          <p className="text-muted-foreground mt-2">智能客户洞察与预测分析系统</p>
         </div>
         <div className="flex space-x-3">
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
@@ -196,53 +196,53 @@ export default function AICustomerDataPage() {
 
       {/* AI洞察概览 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">AI洞察数量</CardTitle>
             <Brain className="h-4 w-4 text-accent-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-accent-700">127</div>
-            <p className="text-xs text-neutral-600">本月新增 +23</p>
+            <p className="text-xs text-muted-foreground">本月新增 +23</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">预测准确率</CardTitle>
             <Target className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-700">94.2%</div>
-            <p className="text-xs text-neutral-600">较上月 +2.1%</p>
+            <p className="text-xs text-muted-foreground">较上月 +2.1%</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">客户价值</CardTitle>
             <TrendingUp className="h-4 w-4 text-primary-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-primary-700">¥350万</div>
-            <p className="text-xs text-neutral-600">预测增长 +15%</p>
+            <p className="text-xs text-muted-foreground">预测增长 +15%</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">风险客户</CardTitle>
             <AlertTriangle className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">15</div>
-            <p className="text-xs text-neutral-600">需要立即关注</p>
+            <p className="text-xs text-muted-foreground">需要立即关注</p>
           </CardContent>
         </Card>
       </div>
 
       {/* AI洞察列表 */}
-      <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-accent-700">
             <Zap className="w-5 h-5 mr-2" />
@@ -262,7 +262,7 @@ export default function AICustomerDataPage() {
                     {getStatusIcon(insight.status)}
                     <div>
                       <h4 className="font-semibold text-neutral-900">{insight.title}</h4>
-                      <p className="text-sm text-neutral-600 mt-1">{insight.description}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{insight.description}</p>
                     </div>
                   </div>
                   <div className="flex items-center space-x-2">
@@ -274,13 +274,13 @@ export default function AICustomerDataPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
                   <div className="text-center">
                     <div className="text-lg font-bold text-neutral-900">{insight.customers}</div>
-                    <div className="text-xs text-neutral-600">涉及客户</div>
+                    <div className="text-xs text-muted-foreground">涉及客户</div>
                   </div>
                   <div className="text-center">
                     <div className="text-lg font-bold text-neutral-900">
                       {insight.value > 0 ? `¥${(insight.value / 10000).toFixed(0)}万` : '-'}
                     </div>
-                    <div className="text-xs text-neutral-600">预估价值</div>
+                    <div className="text-xs text-muted-foreground">预估价值</div>
                   </div>
                   <div className="text-center">
                     <Progress
@@ -299,7 +299,7 @@ export default function AICustomerDataPage() {
               })`,
                       }}
                     />
-                    <div className="text-xs text-neutral-600 mt-1">置信度</div>
+                    <div className="text-xs text-muted-foreground mt-1">置信度</div>
                   </div>
                 </div>
 
@@ -327,7 +327,7 @@ export default function AICustomerDataPage() {
       {/* 数据可视化 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 客户价值趋势 */}
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader>
             <CardTitle className="flex items-center text-primary-700">
               <TrendingUp className="w-5 h-5 mr-2" />
@@ -374,7 +374,7 @@ export default function AICustomerDataPage() {
         </Card>
 
         {/* 客户分段分布 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <RechartsPieChart className="w-5 h-5 mr-2" />
@@ -406,7 +406,7 @@ export default function AICustomerDataPage() {
       </div>
 
       {/* 客户行为分析 */}
-      <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-warning-700">
             <Activity className="w-5 h-5 mr-2" />

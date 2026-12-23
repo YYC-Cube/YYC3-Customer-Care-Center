@@ -11,6 +11,9 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'next.config.mjs'
+      - 'tsconfig.json'
+      - 'proxy.ts'
+      - 'public/_headers'
       - 'scripts/build-static-export.mjs'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
@@ -33,10 +36,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: npm
@@ -48,14 +51,21 @@ jobs:
       - name: Build static export
         run: npm run build:static
 
+      - name: Verify static export artifacts
+        run: |
+          for f in index.html customers.html tasks.html analytics.html ai.html communication/chat.html security/mfa.html placeholder.svg manifest.json _headers; do
+            test -s ".static-export/out/$f" || { echo "::error::missing static artifact: $f"; exit 1; }
+          done
+          grep -q 'Content-Security-Policy' .static-export/out/_headers
+
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: .static-export/out
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

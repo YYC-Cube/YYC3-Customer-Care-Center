@@ -199,7 +199,7 @@ export function KPITracking() {
     case 'critical':
       return <AlertTriangle className="w-4 h-4 text-danger-600" />;
     default:
-      return <Clock className="w-4 h-4 text-neutral-600" />;
+      return <Clock className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -210,7 +210,7 @@ export function KPITracking() {
     case 'down':
       return <TrendingDown className="w-4 h-4 text-danger-600" />;
     default:
-      return <Target className="w-4 h-4 text-neutral-600" />;
+      return <Target className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -224,14 +224,14 @@ export function KPITracking() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-warning-50 via-warning-50 to-warning-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <Target className="w-8 h-8 mr-3 text-warning-600" />
             KPI绩效跟踪
           </h1>
-          <p className="text-neutral-600 mt-2">关键绩效指标监控与分析</p>
+          <p className="text-muted-foreground mt-2">关键绩效指标监控与分析</p>
         </div>
         <div className="flex space-x-2">
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
@@ -267,7 +267,7 @@ export function KPITracking() {
 
       {/* KPI概览统计 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总KPI数量</CardTitle>
             <Target className="h-4 w-4 text-warning-600" />
@@ -278,7 +278,7 @@ export function KPITracking() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">达标率</CardTitle>
             <CheckCircle className="h-4 w-4 text-warning-600" />
@@ -296,7 +296,7 @@ export function KPITracking() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">预警指标</CardTitle>
             <AlertTriangle className="h-4 w-4 text-warning-600" />
@@ -309,7 +309,7 @@ export function KPITracking() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">上升趋势</CardTitle>
             <TrendingUp className="h-4 w-4 text-warning-600" />
@@ -325,7 +325,7 @@ export function KPITracking() {
 
       {/* 数据可视化 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-warning-700">
               <TrendingUp className="w-5 h-5 mr-2" />
@@ -347,7 +347,7 @@ export function KPITracking() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-warning-700">
               <Target className="w-5 h-5 mr-2" />
@@ -379,7 +379,7 @@ export function KPITracking() {
       </div>
 
       {/* KPI详细列表 */}
-      <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-warning-700">
             <Target className="w-5 h-5 mr-2" />
@@ -392,7 +392,7 @@ export function KPITracking() {
             {filteredKPIs.map((kpi) => (
               <div
                 key={kpi.id}
-                className="border-l-4 border-l-warning-500 rounded-xl p-4 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                className="border-l-4 border-l-warning-500 rounded-xl p-4 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
               >
                 <div className="flex justify-between items-start mb-3">
                   <div className="flex-1">
@@ -439,7 +439,7 @@ export function KPITracking() {
                     </div>
                     <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-warning-400 to-warning-500 rounded-full transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-warning-400 to-warning-500 rounded-full transition-all duration-300"
                         style={{ width: `${calculateProgress(kpi.currentValue, kpi.targetValue)}%` }}
                       ></div>
                     </div>

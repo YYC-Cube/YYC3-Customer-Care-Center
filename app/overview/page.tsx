@@ -130,7 +130,7 @@ export default function OverviewPage() {
     {
       title: '移动端应用',
       description: '移动端管理和NFC功能',
-      href: '/mobile/dashboard',
+      href: '/overview',
       icon: Smartphone,
       color: 'rose',
       features: ['移动仪表板', 'NFC签到', '离线支持'],
@@ -150,7 +150,7 @@ export default function OverviewPage() {
     {
       title: '安全中心',
       description: '系统安全和数据保护',
-      href: '/test',
+      href: '/security/mfa',
       icon: Shield,
       color: 'orange',
       features: ['安全监控', '数据保护', '访问控制'],
@@ -192,7 +192,7 @@ export default function OverviewPage() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-success-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -200,7 +200,7 @@ export default function OverviewPage() {
             <Home className="w-8 h-8 mr-3 text-success-600" />
             应用总览
           </h1>
-          <p className="text-neutral-600 mt-2">企业管理系统功能模块总览</p>
+          <p className="text-muted-foreground mt-2">企业管理系统功能模块总览</p>
         </div>
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-2">
@@ -216,18 +216,18 @@ export default function OverviewPage() {
 
       {/* 系统统计 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总模块数</CardTitle>
             <Home className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-700">{applicationModules.length}</div>
-            <p className="text-xs text-neutral-600">功能模块总数</p>
+            <p className="text-xs text-muted-foreground">功能模块总数</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">运行中</CardTitle>
             <Activity className="h-4 w-4 text-success-600" />
@@ -236,11 +236,11 @@ export default function OverviewPage() {
             <div className="text-2xl font-bold text-success-700">
               {applicationModules.filter((m) => m.status === 'active').length}
             </div>
-            <p className="text-xs text-neutral-600">正常运行模块</p>
+            <p className="text-xs text-muted-foreground">正常运行模块</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-accent-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-accent-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">新功能</CardTitle>
             <Star className="h-4 w-4 text-accent-600" />
@@ -249,11 +249,11 @@ export default function OverviewPage() {
             <div className="text-2xl font-bold text-accent-700">
               {applicationModules.filter((m) => m.status === 'new').length}
             </div>
-            <p className="text-xs text-neutral-600">新增功能模块</p>
+            <p className="text-xs text-muted-foreground">新增功能模块</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">平均使用率</CardTitle>
             <TrendingUp className="h-4 w-4 text-primary-600" />
@@ -262,13 +262,13 @@ export default function OverviewPage() {
             <div className="text-2xl font-bold text-primary-700">
               {Math.round(applicationModules.reduce((acc, m) => acc + m.usage, 0) / applicationModules.length)}%
             </div>
-            <p className="text-xs text-neutral-600">系统整体使用率</p>
+            <p className="text-xs text-muted-foreground">系统整体使用率</p>
           </CardContent>
         </Card>
       </div>
 
       {/* 应用模块网格 */}
-      <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-success-700">
             <Zap className="w-5 h-5 mr-2" />
@@ -290,7 +290,7 @@ export default function OverviewPage() {
                       </div>
                       <div>
                         <h3 className="font-bold text-neutral-900">{module.title}</h3>
-                        <p className="text-sm text-neutral-600 mt-1">{module.description}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{module.description}</p>
                       </div>
                     </div>
                     {getStatusBadge(module.status)}
@@ -309,12 +309,12 @@ export default function OverviewPage() {
 
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
-                      <span className="text-neutral-600">使用率</span>
+                      <span className="text-muted-foreground">使用率</span>
                       <span className="font-medium">{module.usage}%</span>
                     </div>
                     <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                       <div
-                        className={`h-full bg-gradient-to-r ${getUsageColor(module.usage)} rounded-full transition-all duration-500`}
+                        className={`h-full bg-gradient-to-r ${getUsageColor(module.usage)} rounded-full transition-all duration-300`}
                         style={{ width: `${module.usage}%` }}
                       ></div>
                     </div>
@@ -324,7 +324,7 @@ export default function OverviewPage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-neutral-600 hover:text-neutral-900 transition-all duration-300 hover:scale-105"
+                      className="text-muted-foreground hover:text-neutral-900 transition-all duration-300 hover:scale-105"
                     >
                       进入模块 →
                     </Button>
@@ -337,7 +337,7 @@ export default function OverviewPage() {
       </Card>
 
       {/* 快速操作 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-primary-700">
             <Zap className="w-5 h-5 mr-2" />

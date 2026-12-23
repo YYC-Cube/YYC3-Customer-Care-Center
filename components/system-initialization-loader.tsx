@@ -247,7 +247,7 @@ export function SystemInitializationLoader({ isVisible, onComplete, onError }: S
               </div>
             </div>
             <h2 className="text-2xl font-bold text-neutral-900 mb-2">系统初始化中</h2>
-            <p className="text-neutral-600">正在为您准备企业管理系统，请稍候...</p>
+            <p className="text-muted-foreground">正在为您准备企业管理系统，请稍候...</p>
           </div>
 
           {/* 总体进度 */}

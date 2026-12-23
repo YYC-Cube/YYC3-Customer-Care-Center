@@ -107,7 +107,7 @@ export function EnhancedLoadingAnimation({
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className={`w-3 h-3 bg-gradient-to-r ${colorClasses[color]} rounded-full transition-opacity duration-500`}
+              className={`w-3 h-3 bg-gradient-to-r ${colorClasses[color]} rounded-full transition-opacity duration-300`}
               style={{
                 opacity: animationPhase === i ? 1 : 0.3,
               }}
@@ -138,7 +138,7 @@ export function EnhancedLoadingAnimation({
   return (
     <div className="flex flex-col items-center space-y-3">
       {renderAnimation()}
-      {text && <p className="text-sm text-neutral-600 animate-pulse">{text}</p>}
+      {text && <p className="text-sm text-muted-foreground animate-pulse">{text}</p>}
       {showProgress && <div className="text-xs text-neutral-500">{progress.toFixed(0)}%</div>}
     </div>
   );
@@ -175,7 +175,7 @@ export function SmartLoadingTips({ currentStep, totalSteps }: { currentStep: num
             <div className="mt-2 flex items-center space-x-2">
               <div className="flex-1 h-1 bg-primary-200 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary-500 transition-all duration-500 ease-out"
+                  className="h-full bg-primary-500 transition-all duration-300 ease-out"
                   style={{ width: `${((currentStep + 1) / totalSteps) * 100}%` }}
                 ></div>
               </div>

@@ -214,7 +214,7 @@ export function SecurityAuditDashboard() {
     case 'critical':
       return 'text-danger-600 bg-danger-100';
     default:
-      return 'text-neutral-600 bg-neutral-100';
+      return 'text-muted-foreground bg-neutral-100';
     }
   };
 
@@ -258,7 +258,7 @@ export function SecurityAuditDashboard() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900">安全审计中心</h1>
-          <p className="text-neutral-600">实时监控系统安全状态和访问行为</p>
+          <p className="text-muted-foreground">实时监控系统安全状态和访问行为</p>
         </div>
         <div className="flex space-x-2">
           <Button
@@ -303,7 +303,7 @@ export function SecurityAuditDashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-600">安全评分</p>
+                  <p className="text-sm font-medium text-muted-foreground">安全评分</p>
                   <p className="text-3xl font-bold text-neutral-900">{metrics.securityScore.toFixed(0)}</p>
                 </div>
                 <div className="flex flex-col items-end">
@@ -321,7 +321,7 @@ export function SecurityAuditDashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-600">总事件数</p>
+                  <p className="text-sm font-medium text-muted-foreground">总事件数</p>
                   <p className="text-3xl font-bold text-neutral-900">{metrics.totalEvents}</p>
                 </div>
                 <Activity className="h-8 w-8 text-success-500" />
@@ -337,7 +337,7 @@ export function SecurityAuditDashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-600">访问成功率</p>
+                  <p className="text-sm font-medium text-muted-foreground">访问成功率</p>
                   <p className="text-3xl font-bold text-neutral-900">
                     {metrics.totalEvents > 0 ? ((metrics.successfulAccess / metrics.totalEvents) * 100).toFixed(1) : 0}%
                   </p>
@@ -345,7 +345,7 @@ export function SecurityAuditDashboard() {
                 <CheckCircle className="h-8 w-8 text-success-500" />
               </div>
               <div className="flex items-center mt-4 text-sm">
-                <span className="text-neutral-600">
+                <span className="text-muted-foreground">
                   成功: {metrics.successfulAccess} | 失败: {metrics.deniedAccess}
                 </span>
               </div>
@@ -356,13 +356,13 @@ export function SecurityAuditDashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-600">活跃用户</p>
+                  <p className="text-sm font-medium text-muted-foreground">活跃用户</p>
                   <p className="text-3xl font-bold text-neutral-900">{metrics.activeUsers}</p>
                 </div>
                 <Users className="h-8 w-8 text-accent-500" />
               </div>
               <div className="flex items-center mt-4 text-sm">
-                <span className="text-neutral-600">可疑活动: {metrics.suspiciousActivity}</span>
+                <span className="text-muted-foreground">可疑活动: {metrics.suspiciousActivity}</span>
               </div>
             </CardContent>
           </Card>
@@ -400,7 +400,7 @@ export function SecurityAuditDashboard() {
                       {getSeverityIcon(alert.severity)}
                       <div>
                         <h4 className="font-medium">{alert.title}</h4>
-                        <p className="text-sm text-neutral-600 mt-1">{alert.description}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{alert.description}</p>
                         <div className="flex items-center space-x-4 mt-2 text-xs text-neutral-500">
                           <span className="flex items-center">
                             <Clock className="h-3 w-3 mr-1" />

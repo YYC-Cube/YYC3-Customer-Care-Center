@@ -114,7 +114,7 @@ export function QuickActionHandler({ onActionComplete }: QuickActionHandlerProps
               body: '通知功能测试成功！',
               icon: '/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png',
             });
-            actionManager.trigger('notifications', { message: '通知功能测试成功！' });
+            // 避免触发 'notifications' 导致递归请求权限
           } else {
             alert('通知权限被拒绝，请在浏览器设置中允许通知');
           }

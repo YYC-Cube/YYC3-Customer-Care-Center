@@ -12,13 +12,8 @@
 
 'use client';
 
-import { ResponsiveLayout } from '@/components/layout/responsive-layout';
 import { OKRManagement } from '@/components/okr-management';
 
 export default function OKRPage() {
-  return (
-    <ResponsiveLayout showSidebar={true} showHeader={true}>
-      <OKRManagement />
-    </ResponsiveLayout>
-  );
+  return <OKRManagement />;
 }

@@ -12,9 +12,12 @@
 
 import type React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { ResponsiveLayoutProvider } from '@/components/layout/responsive-layout';
+import { ResponsiveLayoutProvider, ResponsiveLayout } from '@/components/layout/responsive-layout';
+import { ThemeProvider } from '@/components/theme-provider';
 import { SystemBootstrap } from '@/components/system-bootstrap';
 import './globals.css';
+
+const themeInitScript = `(function(){try{var t=localStorage.getItem('yyc3-theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL('http://localhost:3201'),
@@ -48,10 +51,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="antialiased" suppressHydrationWarning>
-        <SystemBootstrap />
-        <ResponsiveLayoutProvider>{children}</ResponsiveLayoutProvider>
+        <ThemeProvider defaultTheme="system" enableSystem>
+          <SystemBootstrap />
+          <ResponsiveLayoutProvider>
+            <ResponsiveLayout>{children}</ResponsiveLayout>
+          </ResponsiveLayoutProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

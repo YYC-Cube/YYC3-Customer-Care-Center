@@ -254,7 +254,7 @@ export function OfflineInitializationSupport() {
                   )}
                   <div>
                     <p className="text-sm font-medium text-neutral-900">{capability.name}</p>
-                    <p className="text-xs text-neutral-600">{capability.description}</p>
+                    <p className="text-xs text-muted-foreground">{capability.description}</p>
                   </div>
                 </div>
                 <Badge variant={capability.isAvailable ? 'default' : 'secondary'}>
@@ -291,7 +291,7 @@ export function OfflineInitializationSupport() {
                 在线
               </Badge>
             </div>
-            <p className="text-sm text-neutral-600 mt-1">{getStatusMessage(initializationStatus)}</p>
+            <p className="text-sm text-muted-foreground mt-1">{getStatusMessage(initializationStatus)}</p>
           </div>
         </div>
 

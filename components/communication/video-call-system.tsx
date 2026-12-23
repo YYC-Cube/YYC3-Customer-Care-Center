@@ -268,7 +268,7 @@ export function VideoCallSystem() {
 
       {/* 会议状态概览 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">进行中会议</CardTitle>
             <Video className="h-4 w-4 text-success-600" />
@@ -281,7 +281,7 @@ export function VideoCallSystem() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">今日会议</CardTitle>
             <Calendar className="h-4 w-4 text-muted-foreground" />
@@ -292,7 +292,7 @@ export function VideoCallSystem() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">参与人数</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
@@ -303,7 +303,7 @@ export function VideoCallSystem() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">会议时长</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
@@ -453,7 +453,7 @@ export function VideoCallSystem() {
               {meetings.map((meeting) => (
                 <Card
                   key={meeting.id}
-                  className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                  className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                 >
                   <CardHeader>
                     <div className="flex items-center justify-between">
@@ -504,7 +504,7 @@ export function VideoCallSystem() {
                             ))}
                             {meeting.participants.length > 4 && (
                               <div className="w-6 h-6 bg-neutral-200 rounded-full border-2 border-white flex items-center justify-center">
-                                <span className="text-xs text-neutral-600">+{meeting.participants.length - 4}</span>
+                                <span className="text-xs text-muted-foreground">+{meeting.participants.length - 4}</span>
                               </div>
                             )}
                           </div>
@@ -546,7 +546,7 @@ export function VideoCallSystem() {
           </TabsContent>
 
           <TabsContent value="schedule" className="space-y-6">
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader>
                 <CardTitle>会议日程</CardTitle>
                 <CardDescription>查看和管理即将到来的会议</CardDescription>
@@ -567,7 +567,7 @@ export function VideoCallSystem() {
           </TabsContent>
 
           <TabsContent value="history" className="space-y-6">
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader>
                 <CardTitle>会议历史</CardTitle>
                 <CardDescription>查看过往会议记录和录像</CardDescription>

@@ -292,7 +292,7 @@ export function DatabaseManagement() {
     case 'running':
       return <RefreshCw className="w-4 h-4 text-primary-600 animate-spin" />;
     default:
-      return <Clock className="w-4 h-4 text-neutral-600" />;
+      return <Clock className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -307,9 +307,9 @@ export function DatabaseManagement() {
     case 'redis':
       return <Server className="w-5 h-5 text-danger-600" />;
     case 'sqlite':
-      return <HardDrive className="w-5 h-5 text-neutral-600" />;
+      return <HardDrive className="w-5 h-5 text-muted-foreground" />;
     default:
-      return <Database className="w-5 h-5 text-neutral-600" />;
+      return <Database className="w-5 h-5 text-muted-foreground" />;
     }
   };
 

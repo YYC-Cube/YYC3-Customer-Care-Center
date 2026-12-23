@@ -284,7 +284,7 @@ export function MultiFactorAuth() {
 
       {/* 安全状态概览 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">MFA状态</CardTitle>
             <Shield className="h-4 w-4 text-success-600" />
@@ -295,7 +295,7 @@ export function MultiFactorAuth() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">受信任设备</CardTitle>
             <Lock className="h-4 w-4 text-muted-foreground" />
@@ -306,7 +306,7 @@ export function MultiFactorAuth() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">安全事件</CardTitle>
             <AlertTriangle className="h-4 w-4 text-warning-600" />
@@ -319,7 +319,7 @@ export function MultiFactorAuth() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">最后验证</CardTitle>
             <CheckCircle className="h-4 w-4 text-success-600" />
@@ -342,7 +342,7 @@ export function MultiFactorAuth() {
         <TabsContent value="methods" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {mfaMethods.map((method) => (
-              <Card key={method.id} className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+              <Card key={method.id} className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
@@ -397,7 +397,7 @@ export function MultiFactorAuth() {
         </TabsContent>
 
         <TabsContent value="devices" className="space-y-6">
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardHeader>
               <CardTitle>受信任设备管理</CardTitle>
               <CardDescription>管理已授权访问的设备</CardDescription>
@@ -440,7 +440,7 @@ export function MultiFactorAuth() {
         </TabsContent>
 
         <TabsContent value="events" className="space-y-6">
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardHeader>
               <CardTitle>安全事件日志</CardTitle>
               <CardDescription>查看最近的安全相关活动</CardDescription>
@@ -480,7 +480,7 @@ export function MultiFactorAuth() {
 
         <TabsContent value="settings" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader>
                 <CardTitle>安全策略</CardTitle>
                 <CardDescription>配置安全相关设置</CardDescription>
@@ -520,7 +520,7 @@ export function MultiFactorAuth() {
               </CardContent>
             </Card>
 
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader>
                 <CardTitle>会话管理</CardTitle>
                 <CardDescription>管理活动会话和超时设置</CardDescription>

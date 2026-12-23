@@ -281,7 +281,7 @@ export function AutoOptimizationEngine() {
     case 'down':
       return <TrendingDown className="w-4 h-4 text-success-600" />;
     default:
-      return <Activity className="w-4 h-4 text-neutral-600" />;
+      return <Activity className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -301,7 +301,7 @@ export function AutoOptimizationEngine() {
     case 'api':
       return <Zap className="w-5 h-5 text-warning-600" />;
     default:
-      return <Activity className="w-5 h-5 text-neutral-600" />;
+      return <Activity className="w-5 h-5 text-muted-foreground" />;
     }
   };
 
@@ -319,7 +319,7 @@ export function AutoOptimizationEngine() {
     case 'storage':
       return <HardDrive className="w-4 h-4 text-danger-600" />;
     default:
-      return <Settings className="w-4 h-4 text-neutral-600" />;
+      return <Settings className="w-4 h-4 text-muted-foreground" />;
     }
   };
 

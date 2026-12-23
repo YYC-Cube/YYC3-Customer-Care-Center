@@ -12,9 +12,9 @@
 
 export default function DocumentsLoading() {
   return (
-    <div className="flex h-screen bg-gradient-to-br from-neutral-50 via-primary-50 to-primary-50">
+    <div className="p-6 flex gap-6 bg-background">
       {/* 左侧文件夹树骨架 */}
-      <div className="w-64 border-r bg-white/80 backdrop-blur-sm">
+      <div className="w-64 border-r bg-card/80 backdrop-blur-sm">
         <div className="p-4 border-b">
           <div className="h-6 w-20 bg-neutral-200 rounded animate-pulse"></div>
         </div>
@@ -31,7 +31,7 @@ export default function DocumentsLoading() {
       {/* 右侧文档列表骨架 */}
       <div className="flex-1 flex flex-col">
         {/* 工具栏骨架 */}
-        <div className="p-4 border-b bg-white/80 backdrop-blur-sm">
+        <div className="p-4 border-b bg-card/80 backdrop-blur-sm">
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-3">
               <div className="h-9 w-32 bg-neutral-200 rounded animate-pulse"></div>
@@ -49,7 +49,7 @@ export default function DocumentsLoading() {
         <div className="flex-1 p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((i) => (
-              <div key={i} className="bg-white/80 backdrop-blur-sm border-0 shadow-lg rounded-lg p-4">
+              <div key={i} className="bg-card/80 backdrop-blur-sm border-0 shadow-lg rounded-lg p-4">
                 <div className="space-y-3">
                   <div className="flex items-center space-x-2">
                     <div className="w-8 h-8 bg-neutral-200 rounded animate-pulse"></div>

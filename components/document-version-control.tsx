@@ -327,7 +327,7 @@ export function DocumentVersionControl({ documentId, currentUserId }: DocumentVe
   return (
     <div className="space-y-6">
       {/* 版本控制头部 */}
-      <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+      <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
@@ -378,7 +378,7 @@ export function DocumentVersionControl({ documentId, currentUserId }: DocumentVe
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 版本列表 */}
-        <Card className="lg:col-span-1 bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="lg:col-span-1 bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader>
             <CardTitle className="text-base flex items-center">
               <History className="w-4 h-4 mr-2" />
@@ -414,7 +414,7 @@ export function DocumentVersionControl({ documentId, currentUserId }: DocumentVe
                     </div>
 
                     <h4 className="font-medium text-sm mb-1 line-clamp-1">{version.title}</h4>
-                    <p className="text-xs text-neutral-600 mb-2 line-clamp-2">{version.description}</p>
+                    <p className="text-xs text-muted-foreground mb-2 line-clamp-2">{version.description}</p>
 
                     <div className="flex items-center justify-between text-xs text-neutral-500">
                       <div className="flex items-center space-x-1">
@@ -458,7 +458,7 @@ export function DocumentVersionControl({ documentId, currentUserId }: DocumentVe
         </Card>
 
         {/* 版本详情 */}
-        <Card className="lg:col-span-2 bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="lg:col-span-2 bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
@@ -503,19 +503,19 @@ export function DocumentVersionControl({ documentId, currentUserId }: DocumentVe
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 <div className="text-center p-3 bg-neutral-50 rounded-lg">
                   <div className="text-lg font-semibold text-primary-600">{selectedVersion.version}</div>
-                  <div className="text-sm text-neutral-600">版本号</div>
+                  <div className="text-sm text-muted-foreground">版本号</div>
                 </div>
                 <div className="text-center p-3 bg-neutral-50 rounded-lg">
                   <div className="text-lg font-semibold text-success-600">{selectedVersion.size}</div>
-                  <div className="text-sm text-neutral-600">文件大小</div>
+                  <div className="text-sm text-muted-foreground">文件大小</div>
                 </div>
                 <div className="text-center p-3 bg-neutral-50 rounded-lg">
                   <div className="text-lg font-semibold text-accent-600">{selectedVersion.changes}</div>
-                  <div className="text-sm text-neutral-600">变更数量</div>
+                  <div className="text-sm text-muted-foreground">变更数量</div>
                 </div>
                 <div className="text-center p-3 bg-neutral-50 rounded-lg">
                   <div className="text-lg font-semibold text-warning-600">{selectedVersion.comments.length}</div>
-                  <div className="text-sm text-neutral-600">评论数量</div>
+                  <div className="text-sm text-muted-foreground">评论数量</div>
                 </div>
               </div>
 
@@ -537,7 +537,7 @@ export function DocumentVersionControl({ documentId, currentUserId }: DocumentVe
                       {getStatusText(selectedVersion.status)}
                     </Badge>
                   </div>
-                  <div className="text-sm text-neutral-600 flex items-center space-x-4">
+                  <div className="text-sm text-muted-foreground flex items-center space-x-4">
                     <span className="flex items-center">
                       <Clock className="w-4 h-4 mr-1" />
                       {selectedVersion.timestamp.toLocaleString('zh-CN')}
@@ -641,7 +641,7 @@ export function DocumentVersionControl({ documentId, currentUserId }: DocumentVe
                 </h4>
                 <div className="flex items-center space-x-4">
                   <div className="flex-1">
-                    <label className="text-sm text-neutral-600">比较版本</label>
+                    <label className="text-sm text-muted-foreground">比较版本</label>
                     <select
                       className="w-full mt-1 p-2 border rounded-md"
                       value={compareVersion?.id || ''}
@@ -684,7 +684,7 @@ export function DocumentVersionControl({ documentId, currentUserId }: DocumentVe
             <CardContent className="flex items-center justify-center h-96">
               <div className="text-center">
                 <FileText className="w-16 h-16 text-neutral-300 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-neutral-600 mb-2">选择版本查看详情</h3>
+                <h3 className="text-lg font-medium text-muted-foreground mb-2">选择版本查看详情</h3>
                 <p className="text-neutral-500">从左侧版本列表中选择一个版本</p>
               </div>
             </CardContent>

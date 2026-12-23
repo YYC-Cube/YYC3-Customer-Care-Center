@@ -198,7 +198,7 @@ export function CustomerManagement() {
     : 0;
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-warning-50 via-warning-50 to-warning-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -206,7 +206,7 @@ export function CustomerManagement() {
             <Users className="w-8 h-8 mr-3 text-warning-600" />
             客户管理
           </h1>
-          <p className="text-neutral-600 mt-2">全生命周期客户关系管理系统</p>
+          <p className="text-muted-foreground mt-2">全生命周期客户关系管理系统</p>
         </div>
         <div className="flex space-x-3">
           <Button
@@ -272,53 +272,53 @@ export function CustomerManagement() {
 
       {/* 统计概览 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总客户数</CardTitle>
             <Users className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">{customers.length}</div>
-            <p className="text-xs text-neutral-600">本月新增 +12</p>
+            <p className="text-xs text-muted-foreground">本月新增 +12</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">活跃客户</CardTitle>
             <TrendingUp className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">{activeCustomers}</div>
-            <p className="text-xs text-neutral-600">活跃率 {Math.round((activeCustomers / customers.length) * 100)}%</p>
+            <p className="text-xs text-muted-foreground">活跃率 {Math.round((activeCustomers / customers.length) * 100)}%</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">客户价值</CardTitle>
             <Star className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">¥{(totalValue / 10000).toFixed(0)}万</div>
-            <p className="text-xs text-neutral-600">总客户价值</p>
+            <p className="text-xs text-muted-foreground">总客户价值</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">满意度</CardTitle>
             <Star className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">{avgSatisfaction}%</div>
-            <p className="text-xs text-neutral-600">平均客户满意度</p>
+            <p className="text-xs text-muted-foreground">平均客户满意度</p>
           </CardContent>
         </Card>
       </div>
 
       {/* 搜索和筛选 */}
-      <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
@@ -349,7 +349,7 @@ export function CustomerManagement() {
       </Card>
 
       {/* 客户列表 */}
-      <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-warning-700">
             <Users className="w-5 h-5 mr-2" />
@@ -374,7 +374,7 @@ export function CustomerManagement() {
                     </Avatar>
                     <div>
                       <h3 className="font-bold text-neutral-900 text-lg">{customer.name}</h3>
-                      <p className="text-neutral-600">{customer.company}</p>
+                      <p className="text-muted-foreground">{customer.company}</p>
                       <div className="flex items-center space-x-4 mt-2 text-sm text-neutral-500">
                         <div className="flex items-center">
                           <Mail className="w-4 h-4 mr-1" />
@@ -399,21 +399,21 @@ export function CustomerManagement() {
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                   <div className="text-center">
                     <div className="text-lg font-bold text-neutral-900">¥{(customer.value / 10000).toFixed(0)}万</div>
-                    <div className="text-xs text-neutral-600">客户价值</div>
+                    <div className="text-xs text-muted-foreground">客户价值</div>
                   </div>
                   <div className="text-center">
                     <div className="text-lg font-bold text-neutral-900">{customer.satisfaction}%</div>
-                    <div className="text-xs text-neutral-600">满意度</div>
+                    <div className="text-xs text-muted-foreground">满意度</div>
                     <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden mt-1">
                       <div
-                        className={`h-full bg-gradient-to-r ${getSatisfactionColor(customer.satisfaction)} rounded-full transition-all duration-500`}
+                        className={`h-full bg-gradient-to-r ${getSatisfactionColor(customer.satisfaction)} rounded-full transition-all duration-300`}
                         style={{ width: `${customer.satisfaction}%` }}
                       ></div>
                     </div>
                   </div>
                   <div className="text-center">
                     <div className="text-lg font-bold text-neutral-900">{customer.lastContact}</div>
-                    <div className="text-xs text-neutral-600">最后联系</div>
+                    <div className="text-xs text-muted-foreground">最后联系</div>
                   </div>
                   <div className="text-center">
                     <div className="flex flex-wrap gap-1 justify-center">

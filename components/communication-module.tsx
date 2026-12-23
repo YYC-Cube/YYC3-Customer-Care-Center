@@ -221,7 +221,7 @@ export function CommunicationModule() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-primary-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -229,7 +229,7 @@ export function CommunicationModule() {
             <MessageSquare className="w-8 h-8 mr-3 text-primary-600" />
             沟通协作
           </h1>
-          <p className="text-neutral-600 mt-2">统一的团队沟通和协作平台</p>
+          <p className="text-muted-foreground mt-2">统一的团队沟通和协作平台</p>
         </div>
         <div className="flex space-x-3">
           <Button
@@ -258,7 +258,7 @@ export function CommunicationModule() {
         {communicationStats.map((stat, index) => (
           <Card
             key={index}
-            className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+            className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
           >
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
@@ -275,7 +275,7 @@ export function CommunicationModule() {
       {/* 主要内容区域 */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 最近对话 */}
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 lg:col-span-2">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center text-primary-700">
               <MessageSquare className="w-5 h-5 mr-2" />
@@ -315,7 +315,7 @@ export function CommunicationModule() {
                             </Badge>
                           )}
                         </div>
-                        <p className="text-sm text-neutral-600 truncate">{chat.lastMessage}</p>
+                        <p className="text-sm text-muted-foreground truncate">{chat.lastMessage}</p>
                       </div>
                     </div>
                     <div className="text-right">
@@ -338,7 +338,7 @@ export function CommunicationModule() {
         {/* 侧边栏 - 会议和通知 */}
         <div className="space-y-6">
           {/* 即将到来的会议 */}
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="flex items-center text-primary-700">
                 <Video className="w-5 h-5 mr-2" />
@@ -356,7 +356,7 @@ export function CommunicationModule() {
                       <h4 className="font-medium text-neutral-900 text-sm">{meeting.title}</h4>
                       <Video className="w-4 h-4 text-primary-600" />
                     </div>
-                    <p className="text-xs text-neutral-600 mb-2">{meeting.time}</p>
+                    <p className="text-xs text-muted-foreground mb-2">{meeting.time}</p>
                     <div className="flex items-center justify-between">
                       <div className="flex -space-x-2">
                         {meeting.participants.slice(0, 3).map((participant, index) => (
@@ -368,7 +368,7 @@ export function CommunicationModule() {
                         ))}
                         {meeting.participants.length > 3 && (
                           <div className="w-6 h-6 bg-neutral-200 border-2 border-white rounded-full flex items-center justify-center">
-                            <span className="text-xs text-neutral-600">+{meeting.participants.length - 3}</span>
+                            <span className="text-xs text-muted-foreground">+{meeting.participants.length - 3}</span>
                           </div>
                         )}
                       </div>
@@ -387,7 +387,7 @@ export function CommunicationModule() {
           </Card>
 
           {/* 最新通知 */}
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="flex items-center text-primary-700">
                 <Bell className="w-5 h-5 mr-2" />
@@ -410,7 +410,7 @@ export function CommunicationModule() {
                         {notification.priority === 'high' ? '高' : notification.priority === 'medium' ? '中' : '低'}
                       </Badge>
                     </div>
-                    <p className="text-xs text-neutral-600 mb-2">{notification.content}</p>
+                    <p className="text-xs text-muted-foreground mb-2">{notification.content}</p>
                     <p className="text-xs text-neutral-500">{notification.time}</p>
                   </div>
                 ))}
@@ -431,7 +431,7 @@ export function CommunicationModule() {
       </div>
 
       {/* 快速操作面板 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-primary-700">
             <Zap className="w-5 h-5 mr-2" />
@@ -471,7 +471,7 @@ export function CommunicationModule() {
       </Card>
 
       {/* 团队状态 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-primary-700">
             <Users className="w-5 h-5 mr-2" />
@@ -504,7 +504,7 @@ export function CommunicationModule() {
                   </div>
                   <div>
                     <h4 className="font-medium text-neutral-900 text-sm">{member.name}</h4>
-                    <p className="text-xs text-neutral-600">{member.activity}</p>
+                    <p className="text-xs text-muted-foreground">{member.activity}</p>
                   </div>
                 </div>
               </div>

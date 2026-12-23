@@ -187,12 +187,12 @@ export function PerformanceChart() {
               {employeePerformanceData.map((employee, index) => (
                 <div key={index} className="flex items-center justify-between p-3 bg-neutral-50 rounded-lg">
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-gradient-to-br from-primary-400 to-accent-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+    <div className="w-8 h-8 bg-background rounded-full flex items-center justify-center text-white font-semibold text-sm">
                       {index + 1}
                     </div>
                     <div>
                       <p className="font-medium text-neutral-800">{employee.name}</p>
-                      <p className="text-sm text-neutral-600">{employee.department}</p>
+                      <p className="text-sm text-muted-foreground">{employee.department}</p>
                     </div>
                   </div>
                   <div className="text-right">

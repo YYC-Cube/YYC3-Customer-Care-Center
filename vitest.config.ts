@@ -45,6 +45,8 @@ export default defineConfig({
       'node_modules',
       'dist',
       '.next',
+      '.static-export',
+      'out',
       'coverage',
     ],
   },

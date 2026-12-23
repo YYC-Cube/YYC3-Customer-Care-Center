@@ -25,7 +25,7 @@ const HEX_COLOR_RE = /^[0-9a-fA-F]{3,8}$/;
  */
 function parseSize(raw: string | null, fallback: number): number {
   const n = parseInt(raw ?? '', 10);
-  if (!Number.isFinite(n) || n < 1) return fallback;
+  if (!Number.isFinite(n) || n < 3) return fallback;
   return Math.min(n, 4096);
 }
 
@@ -57,6 +57,8 @@ export async function GET(request: NextRequest) {
     status: 200,
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+      'X-Content-Type-Options': 'nosniff',
       'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
     },
   });

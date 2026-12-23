@@ -283,7 +283,7 @@ export function RealTimeChat({ currentUserId, selectedRoomId, onRoomChange }: Re
                       )}
                     </div>
                     <div className="flex items-center justify-between">
-                      <p className="text-xs text-neutral-600 truncate">{room.lastMessage?.content || '暂无消息'}</p>
+                      <p className="text-xs text-muted-foreground truncate">{room.lastMessage?.content || '暂无消息'}</p>
                       {room.unreadCount > 0 && (
                         <Badge variant="destructive" className="text-xs h-5 min-w-5 px-1">
                           {room.unreadCount}
@@ -312,7 +312,7 @@ export function RealTimeChat({ currentUserId, selectedRoomId, onRoomChange }: Re
             ))}
             {onlineUsers.length > 5 && (
               <div className="w-8 h-8 bg-neutral-200 rounded-full flex items-center justify-center">
-                <span className="text-xs text-neutral-600">+{onlineUsers.length - 5}</span>
+                <span className="text-xs text-muted-foreground">+{onlineUsers.length - 5}</span>
               </div>
             )}
           </div>
@@ -517,7 +517,7 @@ export function RealTimeChat({ currentUserId, selectedRoomId, onRoomChange }: Re
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <MessageSquare className="w-16 h-16 text-neutral-300 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-neutral-600 mb-2">选择一个聊天室</h3>
+              <h3 className="text-lg font-medium text-muted-foreground mb-2">选择一个聊天室</h3>
               <p className="text-neutral-500">开始与团队成员交流</p>
             </div>
           </div>

@@ -44,7 +44,7 @@ export function TaskModule() {
 
       {/* 任务概览卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总任务数</CardTitle>
             <CheckSquare className="h-4 w-4 text-muted-foreground" />
@@ -58,7 +58,7 @@ export function TaskModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">已完成</CardTitle>
             <CheckSquare className="h-4 w-4 text-muted-foreground" />
@@ -72,7 +72,7 @@ export function TaskModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">进行中</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
@@ -86,7 +86,7 @@ export function TaskModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">逾期任务</CardTitle>
             <Flag className="h-4 w-4 text-muted-foreground" />
@@ -102,7 +102,7 @@ export function TaskModule() {
       </div>
 
       {/* 任务管理详情 */}
-      <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+      <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
         <CardHeader>
           <CardTitle>任务管理详情</CardTitle>
           <CardDescription>全面的任务跟踪和项目协作</CardDescription>
@@ -166,7 +166,7 @@ export function TaskModule() {
                 ].map((task, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-start mb-3">
@@ -242,7 +242,7 @@ export function TaskModule() {
                 ].map((task, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-center">
@@ -298,7 +298,7 @@ export function TaskModule() {
                 ].map((task, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-danger-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-danger-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-center">
@@ -341,7 +341,7 @@ export function TaskModule() {
                 ].map((member, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex items-center space-x-3 mb-3">

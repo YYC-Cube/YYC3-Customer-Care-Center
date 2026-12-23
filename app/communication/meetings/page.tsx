@@ -12,8 +12,9 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { PageSkeleton } from '@/components/layout/page-skeleton';
 import { MeetingRoomManager } from '@/components/meeting-room-manager';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,7 @@ interface ScheduledMeeting {
   roomUrl: string
 }
 
-export default function MeetingsPage() {
+function MeetingsPageContent() {
   const searchParams = useSearchParams();
   const [selectedMeetingId, setSelectedMeetingId] = useState<string | undefined>(searchParams.get('id') || undefined);
   const [currentUserId] = useState('current-user');
@@ -142,15 +143,15 @@ export default function MeetingsPage() {
   }
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-primary-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面标题 */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-800 flex items-center">
+          <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <Video className="w-8 h-8 mr-3 text-primary-600" />
             视频会议
           </h1>
-          <p className="text-neutral-600 mt-1">高效的远程会议和协作</p>
+          <p className="text-muted-foreground mt-1">高效的远程会议和协作</p>
         </div>
         <div className="flex items-center space-x-3">
           <Button
@@ -178,7 +179,7 @@ export default function MeetingsPage() {
 
       {/* 统计卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Calendar className="w-5 h-5 mr-2 text-primary-600" />
@@ -191,7 +192,7 @@ export default function MeetingsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Video className="w-5 h-5 mr-2 text-primary-600" />
@@ -204,7 +205,7 @@ export default function MeetingsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Users className="w-5 h-5 mr-2 text-primary-600" />
@@ -217,7 +218,7 @@ export default function MeetingsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Clock className="w-5 h-5 mr-2 text-primary-600" />
@@ -232,7 +233,7 @@ export default function MeetingsPage() {
       </div>
 
       {/* 会议列表 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="text-lg text-primary-700">会议安排</CardTitle>
           <CardDescription>查看和管理您的会议安排</CardDescription>
@@ -256,7 +257,7 @@ export default function MeetingsPage() {
                         </Badge>
                       )}
                     </div>
-                    <p className="text-neutral-600 mb-3">{meeting.description}</p>
+                    <p className="text-muted-foreground mb-3">{meeting.description}</p>
 
                     <div className="flex items-center space-x-6 text-sm text-neutral-500">
                       <div className="flex items-center space-x-1">
@@ -299,7 +300,7 @@ export default function MeetingsPage() {
                         ))}
                         {meeting.participants.length > 4 && (
                           <div className="w-6 h-6 bg-neutral-200 border-2 border-white rounded-full flex items-center justify-center">
-                            <span className="text-xs text-neutral-600">+{meeting.participants.length - 4}</span>
+                            <span className="text-xs text-muted-foreground">+{meeting.participants.length - 4}</span>
                           </div>
                         )}
                       </div>
@@ -348,7 +349,7 @@ export default function MeetingsPage() {
       </Card>
 
       {/* 快捷操作 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="text-base text-primary-700">快捷操作</CardTitle>
           <CardDescription>常用会议功能</CardDescription>
@@ -384,5 +385,13 @@ export default function MeetingsPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function MeetingsPage() {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <MeetingsPageContent />
+    </Suspense>
   );
 }

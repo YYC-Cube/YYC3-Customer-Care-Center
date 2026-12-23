@@ -52,7 +52,7 @@ export default function AnalysisLoading() {
 
       {/* 图表区域加载状态 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
           <CardHeader>
             <div className="flex items-center space-x-2">
               <Activity className="w-5 h-5 text-neutral-400" />
@@ -63,7 +63,7 @@ export default function AnalysisLoading() {
           <CardContent>
             <div className="space-y-4">
               {/* 模拟图表加载 */}
-              <div className="h-64 bg-gradient-to-br from-neutral-50 to-neutral-100 rounded-lg flex items-center justify-center">
+    <div className="p-6 space-y-6 bg-background">
                 <div className="text-center space-y-2">
                   <BarChart3 className="w-12 h-12 text-neutral-300 mx-auto animate-pulse" />
                   <Skeleton className="h-4 w-24 mx-auto" />
@@ -83,7 +83,7 @@ export default function AnalysisLoading() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
           <CardHeader>
             <div className="flex items-center space-x-2">
               <Target className="w-5 h-5 text-neutral-400" />
@@ -116,7 +116,7 @@ export default function AnalysisLoading() {
       </div>
 
       {/* 数据表格加载状态 */}
-      <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+      <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="space-y-2">

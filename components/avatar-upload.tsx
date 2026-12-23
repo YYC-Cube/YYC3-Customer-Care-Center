@@ -51,8 +51,8 @@ export function AvatarUpload({ currentAvatar, userName, onAvatarChange, size = '
     const file = event.target.files?.[0];
     if (file) {
       // 验证文件类型
-      if (!file.type.startsWith('image/')) {
-        alert('请选择图片文件');
+      if (!['image/png', 'image/jpeg', 'image/gif', 'image/webp'].includes(file.type)) {
+        alert('请选择 JPG、PNG、GIF 或 WebP 图片');
         return;
       }
 
@@ -178,7 +178,7 @@ export function AvatarUpload({ currentAvatar, userName, onAvatarChange, size = '
                     className="w-24 h-24 rounded-full object-cover border-4 border-neutral-200"
                   />
                 ) : (
-                  <div className="w-24 h-24 bg-gradient-to-br from-accent-400 to-accent-500 rounded-full flex items-center justify-center border-4 border-neutral-200">
+    <div className="w-24 h-24 bg-background rounded-full flex items-center justify-center border-4 border-neutral-200">
                     <span className="text-white font-semibold text-xl">{userName.charAt(0).toUpperCase()}</span>
                   </div>
                 )}

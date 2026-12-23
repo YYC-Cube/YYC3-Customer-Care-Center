@@ -163,9 +163,9 @@ export function GlobalShortcuts({ onNavigate, onAction }: GlobalShortcutsProps) 
     },
     {
       id: 'settings',
-      key: 'Ctrl+, ',
+      key: 'Ctrl+,',
       description: '打开设置',
-      action: () => onNavigate?.('/settings'),
+      action: () => onNavigate?.('/settings/layout'),
       category: '导航',
       icon: <Settings className="w-4 h-4" />,
     },

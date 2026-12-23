@@ -13,6 +13,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -103,6 +104,7 @@ const customerStats = [
 ];
 
 export function CustomerManagementEnhanced() {
+  const router = useRouter();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState('list');
@@ -125,7 +127,7 @@ export function CustomerManagementEnhanced() {
             <EnhancedCard key={index} variant="glass">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-600 mb-1">{stat.label}</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-1">{stat.label}</p>
                   <p className="text-2xl font-bold text-neutral-800">{stat.value}</p>
                   <div className="flex items-center mt-2">
                     <TrendingUp className="w-3 h-3 text-success-500 mr-1" />
@@ -260,7 +262,7 @@ export function CustomerManagementEnhanced() {
                           }}
                           onClick={(e) => e.stopPropagation()}
                         />
-                        <div className="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-500 rounded-2xl flex items-center justify-center text-white font-bold shadow-lg">
+    <div className="w-12 h-12 bg-background rounded-2xl flex items-center justify-center text-white font-bold shadow-lg">
                           {customer.name.charAt(0)}
                         </div>
                         <div>
@@ -280,7 +282,7 @@ export function CustomerManagementEnhanced() {
                               {customer.status}
                             </Badge>
                           </div>
-                          <div className="flex items-center space-x-4 text-sm text-neutral-600">
+                          <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                             <div className="flex items-center">
                               <Users className="w-4 h-4 mr-1 text-primary-500" />
                               {customer.contact}
@@ -299,15 +301,15 @@ export function CustomerManagementEnhanced() {
 
                       <div className="flex items-center space-x-6">
                         <div className="text-right">
-                          <p className="text-sm text-neutral-600">客户价值</p>
+                          <p className="text-sm text-muted-foreground">客户价值</p>
                           <p className="font-bold text-lg text-neutral-800">{customer.value}</p>
                         </div>
                         <div className="text-right">
-                          <p className="text-sm text-neutral-600">满意度</p>
+                          <p className="text-sm text-muted-foreground">满意度</p>
                           <div className="flex items-center">
                             <div className="w-16 bg-primary-100 rounded-full h-2 mr-2">
                               <div
-                                className="bg-gradient-to-r from-success-400 to-success-500 h-2 rounded-full transition-all duration-500"
+                                className="bg-gradient-to-r from-success-400 to-success-500 h-2 rounded-full transition-all duration-300"
                                 style={{ width: `${customer.satisfaction}%` }}
                               />
                             </div>
@@ -345,15 +347,15 @@ export function CustomerManagementEnhanced() {
 
                     <div className="mt-4 pt-4 border-t border-primary-100 flex items-center justify-between text-sm">
                       <div className="flex items-center space-x-4">
-                        <div className="flex items-center text-neutral-600">
+                        <div className="flex items-center text-muted-foreground">
                           <Clock className="w-4 h-4 mr-1 text-primary-500" />
                           最后联系: {customer.lastContact}
                         </div>
-                        <div className="flex items-center text-neutral-600">
+                        <div className="flex items-center text-muted-foreground">
                           <Calendar className="w-4 h-4 mr-1 text-primary-500" />
                           下次跟进: {customer.nextFollow}
                         </div>
-                        <div className="flex items-center text-neutral-600">
+                        <div className="flex items-center text-muted-foreground">
                           <Target className="w-4 h-4 mr-1 text-primary-500" />
                           订单数: {customer.orders}
                         </div>
@@ -388,7 +390,7 @@ export function CustomerManagementEnhanced() {
                     <div className="w-2 h-2 bg-danger-500 rounded-full"></div>
                     <div>
                       <p className="font-medium text-neutral-800">深圳华润集团 - 合同续签</p>
-                      <p className="text-sm text-neutral-600">联系人: 李总监 | 截止: 明天</p>
+                      <p className="text-sm text-muted-foreground">联系人: 李总监 | 截止: 明天</p>
                     </div>
                   </div>
                   <Badge variant="destructive">紧急</Badge>
@@ -399,7 +401,7 @@ export function CustomerManagementEnhanced() {
                     <div className="w-2 h-2 bg-warning-500 rounded-full"></div>
                     <div>
                       <p className="font-medium text-neutral-800">广州万科地产 - 需求调研</p>
-                      <p className="text-sm text-neutral-600">联系人: 张经理 | 截止: 本周</p>
+                      <p className="text-sm text-muted-foreground">联系人: 张经理 | 截止: 本周</p>
                     </div>
                   </div>
                   <Badge variant="outline">普通</Badge>
@@ -411,8 +413,7 @@ export function CustomerManagementEnhanced() {
       </EnhancedCard>
       <GlobalShortcuts
         onNavigate={(path) => {
-          console.log('导航到:', path);
-          // 处理导航逻辑
+          router.push(path);
         }}
         onAction={(actionId) => {
           console.log('执行操作:', actionId);

@@ -43,7 +43,7 @@ export function AnalyticsModule() {
 
       {/* 数据分析概览卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">数据源</CardTitle>
             <Database className="h-4 w-4 text-muted-foreground" />
@@ -57,7 +57,7 @@ export function AnalyticsModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">活跃报表</CardTitle>
             <BarChart3 className="h-4 w-4 text-muted-foreground" />
@@ -71,7 +71,7 @@ export function AnalyticsModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">数据量</CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
@@ -85,7 +85,7 @@ export function AnalyticsModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">查询性能</CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
@@ -101,7 +101,7 @@ export function AnalyticsModule() {
       </div>
 
       {/* 数据分析详情 */}
-      <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+      <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
         <CardHeader>
           <CardTitle>数据分析详情</CardTitle>
           <CardDescription>全面的商业智能分析和数据洞察</CardDescription>
@@ -117,7 +117,7 @@ export function AnalyticsModule() {
 
             <TabsContent value="dashboard" className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="text-base">销售趋势分析</CardTitle>
                   </CardHeader>
@@ -161,7 +161,7 @@ export function AnalyticsModule() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="text-base">客户分布分析</CardTitle>
                   </CardHeader>
@@ -194,7 +194,7 @@ export function AnalyticsModule() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="text-base">产品性能分析</CardTitle>
                   </CardHeader>
@@ -223,7 +223,7 @@ export function AnalyticsModule() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="text-base">地区业绩分析</CardTitle>
                   </CardHeader>
@@ -289,7 +289,7 @@ export function AnalyticsModule() {
                     type: '运营分析',
                   },
                 ].map((report, index) => (
-                  <Card key={index} className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                  <Card key={index} className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                     <CardContent className="p-4">
                       <div className="flex justify-between items-start">
                         <div className="flex-1">
@@ -315,7 +315,7 @@ export function AnalyticsModule() {
 
             <TabsContent value="insights" className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle>业务洞察</CardTitle>
                     <CardDescription>基于数据分析的业务建议</CardDescription>
@@ -337,7 +337,7 @@ export function AnalyticsModule() {
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle>竞争分析</CardTitle>
                     <CardDescription>市场竞争格局和策略建议</CardDescription>
@@ -372,7 +372,7 @@ export function AnalyticsModule() {
             </TabsContent>
 
             <TabsContent value="predictions" className="space-y-4">
-              <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+              <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                 <CardHeader>
                   <CardTitle>预测分析</CardTitle>
                   <CardDescription>基于历史数据的智能预测</CardDescription>
@@ -380,17 +380,17 @@ export function AnalyticsModule() {
                 <CardContent>
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      <div className="p-4 bg-gradient-to-br from-primary-50 to-primary-50 rounded-xl border border-primary-100">
+    <div className="p-4 bg-background rounded-xl border border-primary-100">
                         <h3 className="font-medium text-primary-800 mb-2">销售预测</h3>
                         <div className="text-2xl font-bold text-primary-600">¥2.8M</div>
                         <p className="text-sm text-primary-600">下月预计销售额</p>
                       </div>
-                      <div className="p-4 bg-gradient-to-br from-success-50 to-success-50 rounded-xl border border-success-100">
+    <div className="p-4 bg-background rounded-xl border border-success-100">
                         <h3 className="font-medium text-success-800 mb-2">客户增长</h3>
                         <div className="text-2xl font-bold text-success-600">+12.5%</div>
                         <p className="text-sm text-success-600">下月预计增长率</p>
                       </div>
-                      <div className="p-4 bg-gradient-to-br from-accent-50 to-accent-50 rounded-xl border border-accent-100">
+    <div className="p-4 bg-background rounded-xl border border-accent-100">
                         <h3 className="font-medium text-accent-800 mb-2">收入预测</h3>
                         <div className="text-2xl font-bold text-accent-600">¥1.2M</div>
                         <p className="text-sm text-accent-600">下月预计净利润</p>

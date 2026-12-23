@@ -158,7 +158,7 @@ export function MobileDashboard() {
     case 'message':
       return 'text-accent-600 bg-accent-100';
     default:
-      return 'text-neutral-600 bg-neutral-100';
+      return 'text-muted-foreground bg-neutral-100';
     }
   };
 

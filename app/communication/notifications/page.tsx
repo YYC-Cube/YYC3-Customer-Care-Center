@@ -258,15 +258,15 @@ export default function NotificationsPage() {
   const actionRequiredCount = notifications.filter((notif) => notif.actionRequired).length;
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-primary-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面标题 */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-800 flex items-center">
+          <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <Bell className="w-8 h-8 mr-3 text-primary-600" />
             通知中心
           </h1>
-          <p className="text-neutral-600 mt-1">管理您的所有通知和提醒</p>
+          <p className="text-muted-foreground mt-1">管理您的所有通知和提醒</p>
         </div>
         <div className="flex items-center space-x-3">
           <Button
@@ -291,7 +291,7 @@ export default function NotificationsPage() {
 
       {/* 统计卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Bell className="w-5 h-5 mr-2 text-primary-600" />
@@ -304,7 +304,7 @@ export default function NotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <AlertTriangle className="w-5 h-5 mr-2 text-primary-600" />
@@ -317,7 +317,7 @@ export default function NotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Star className="w-5 h-5 mr-2 text-primary-600" />
@@ -330,7 +330,7 @@ export default function NotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <CheckCircle className="w-5 h-5 mr-2 text-primary-600" />
@@ -347,7 +347,7 @@ export default function NotificationsPage() {
       {/* 主要内容区域 */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* 侧边栏 */}
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader className="pb-3">
             <CardTitle className="text-base text-primary-700">通知分类</CardTitle>
           </CardHeader>
@@ -436,7 +436,7 @@ export default function NotificationsPage() {
         {/* 通知列表 */}
         <div className="lg:col-span-3 space-y-6">
           {/* 搜索和操作 */}
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardContent className="p-4">
               <div className="flex items-center space-x-4">
                 <div className="relative flex-1">
@@ -461,7 +461,7 @@ export default function NotificationsPage() {
           </Card>
 
           {/* 通知列表 */}
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="text-base text-primary-700">通知列表</CardTitle>
               <CardDescription>
@@ -511,7 +511,7 @@ export default function NotificationsPage() {
                               </Button>
                             </div>
                           </div>
-                          <p className="text-sm text-neutral-600 mb-3 leading-relaxed">{notification.content}</p>
+                          <p className="text-sm text-muted-foreground mb-3 leading-relaxed">{notification.content}</p>
                           <div className="flex items-center justify-between">
                             <div className="flex items-center space-x-3 text-xs text-neutral-500">
                               <div className="flex items-center space-x-1">
@@ -569,10 +569,10 @@ export default function NotificationsPage() {
 
           {/* 空状态 */}
           {filteredNotifications.length === 0 && (
-            <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+            <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
               <CardContent className="flex flex-col items-center justify-center py-12">
                 <Bell className="w-16 h-16 text-neutral-300 mb-4" />
-                <h3 className="text-lg font-medium text-neutral-600 mb-2">没有找到通知</h3>
+                <h3 className="text-lg font-medium text-muted-foreground mb-2">没有找到通知</h3>
                 <p className="text-neutral-500 text-center">{searchQuery ? '尝试调整搜索条件' : '您已查看了所有通知'}</p>
               </CardContent>
             </Card>
@@ -581,7 +581,7 @@ export default function NotificationsPage() {
       </div>
 
       {/* 通知设置 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="text-base flex items-center text-primary-700">
             <Settings className="w-5 h-5 mr-2 text-primary-600" />

@@ -12,13 +12,8 @@
 
 'use client';
 
-import { ResponsiveLayout } from '@/components/layout/responsive-layout';
 import { TaskManagement } from '@/components/task-management';
 
 export default function TasksPage() {
-  return (
-    <ResponsiveLayout showSidebar={true} showHeader={true}>
-      <TaskManagement />
-    </ResponsiveLayout>
-  );
+  return <TaskManagement />;
 }

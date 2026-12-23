@@ -181,7 +181,7 @@ const QuickStatCard = React.memo(({ stat }: { stat: any }) => {
       <CardContent className="p-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-neutral-600 mb-1">{stat.title}</p>
+            <p className="text-sm text-muted-foreground mb-1">{stat.title}</p>
             <p className="text-2xl font-bold text-neutral-800">{stat.value}</p>
             <div className="flex items-center mt-1">
               {stat.trend === 'up' && <ArrowUpRight className="w-4 h-4 text-success-500 mr-1" />}
@@ -231,17 +231,17 @@ const ModuleCard = React.memo(({ module }: { module: any }) => {
         <CardTitle className="text-lg text-neutral-800 group-hover:text-primary-700 transition-colors">
           {module.title}
         </CardTitle>
-        <CardDescription className="text-neutral-600">{module.description}</CardDescription>
+        <CardDescription className="text-muted-foreground">{module.description}</CardDescription>
       </CardHeader>
       <CardContent className="pt-0">
         <div className="space-y-3">
           <div className="flex justify-between text-sm">
-            <span className="text-neutral-600">完成度</span>
+            <span className="text-muted-foreground">完成度</span>
             <span className="font-medium text-neutral-800">{module.progress}%</span>
           </div>
           <Progress value={module.progress} className="h-2" />
           <div className="flex justify-between items-center text-sm">
-            <span className="text-neutral-600">
+            <span className="text-muted-foreground">
               {typeof module.stats.total === 'string' ? module.stats.total : `${module.stats.total} 项`}
             </span>
             <span
@@ -250,7 +250,7 @@ const ModuleCard = React.memo(({ module }: { module: any }) => {
                   ? 'text-success-600'
                   : module.stats.growth.startsWith('-')
                     ? 'text-danger-600'
-                    : 'text-neutral-600'
+                    : 'text-muted-foreground'
               }`}
             >
               {module.stats.growth}
@@ -309,12 +309,12 @@ const DashboardModuleComponent = () => {
     <div className="space-y-6">
       {/* 页面标题 */}
       <div className="flex items-center space-x-3">
-        <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-600 rounded-lg flex items-center justify-center">
+    <div className="w-10 h-10 bg-background rounded-lg flex items-center justify-center">
           <LayoutDashboard className="w-5 h-5 text-white" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-neutral-800">企业管理仪表盘</h1>
-          <p className="text-neutral-600">全面掌控企业运营状况</p>
+          <h1 className="text-2xl font-bold text-neutral-900">企业管理仪表盘</h1>
+          <p className="text-muted-foreground">全面掌控企业运营状况</p>
         </div>
       </div>
 
