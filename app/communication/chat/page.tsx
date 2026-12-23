@@ -12,15 +12,16 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { PageSkeleton } from '@/components/layout/page-skeleton';
 import { RealTimeChat } from '@/components/real-time-chat';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { MessageSquare, Users, Plus, Settings, Search, Filter, Zap, TrendingUp } from 'lucide-react';
 
-export default function ChatPage() {
+function ChatPageContent() {
   const searchParams = useSearchParams();
   const [selectedRoomId, setSelectedRoomId] = useState<string | undefined>(searchParams.get('id') || undefined);
   const [currentUserId] = useState('current-user'); // 实际应用中从认证系统获取
@@ -34,15 +35,15 @@ export default function ChatPage() {
   });
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-primary-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面标题 */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-800 flex items-center">
+          <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <MessageSquare className="w-8 h-8 mr-3 text-primary-600" />
             团队聊天
           </h1>
-          <p className="text-neutral-600 mt-1">实时沟通与协作交流</p>
+          <p className="text-muted-foreground mt-1">实时沟通与协作交流</p>
         </div>
         <div className="flex items-center space-x-3">
           <Button
@@ -70,7 +71,7 @@ export default function ChatPage() {
 
       {/* 统计卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <MessageSquare className="w-5 h-5 mr-2 text-primary-600" />
@@ -83,7 +84,7 @@ export default function ChatPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Users className="w-5 h-5 mr-2 text-primary-600" />
@@ -96,7 +97,7 @@ export default function ChatPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Zap className="w-5 h-5 mr-2 text-primary-600" />
@@ -109,7 +110,7 @@ export default function ChatPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <TrendingUp className="w-5 h-5 mr-2 text-primary-600" />
@@ -124,7 +125,7 @@ export default function ChatPage() {
       </div>
 
       {/* 主聊天界面 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader className="pb-4">
           <div className="flex items-center justify-between">
             <div>
@@ -152,7 +153,7 @@ export default function ChatPage() {
       </Card>
 
       {/* 快捷操作 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="text-base text-primary-700">快捷操作</CardTitle>
           <CardDescription>常用聊天功能</CardDescription>
@@ -188,5 +189,13 @@ export default function ChatPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function ChatPage() {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ChatPageContent />
+    </Suspense>
   );
 }

@@ -425,7 +425,7 @@ export function EnhancedDataVisualization() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="text-center p-4 bg-primary-50 rounded-lg">
                   <p className="text-2xl font-bold text-primary-600">2,847,392</p>
-                  <p className="text-sm text-neutral-600">总销售额</p>
+                  <p className="text-sm text-muted-foreground">总销售额</p>
                   <p className="text-xs text-success-600 flex items-center justify-center mt-1">
                     <TrendingUp className="w-3 h-3 mr-1" />
                     +12.5%
@@ -433,7 +433,7 @@ export function EnhancedDataVisualization() {
                 </div>
                 <div className="text-center p-4 bg-success-50 rounded-lg">
                   <p className="text-2xl font-bold text-success-600">1,234</p>
-                  <p className="text-sm text-neutral-600">活跃用户</p>
+                  <p className="text-sm text-muted-foreground">活跃用户</p>
                   <p className="text-xs text-success-600 flex items-center justify-center mt-1">
                     <TrendingUp className="w-3 h-3 mr-1" />
                     +8.3%
@@ -441,7 +441,7 @@ export function EnhancedDataVisualization() {
                 </div>
                 <div className="text-center p-4 bg-accent-50 rounded-lg">
                   <p className="text-2xl font-bold text-accent-600">567</p>
-                  <p className="text-sm text-neutral-600">新订单</p>
+                  <p className="text-sm text-muted-foreground">新订单</p>
                   <p className="text-xs text-success-600 flex items-center justify-center mt-1">
                     <TrendingUp className="w-3 h-3 mr-1" />
                     +15.7%
@@ -449,7 +449,7 @@ export function EnhancedDataVisualization() {
                 </div>
                 <div className="text-center p-4 bg-warning-50 rounded-lg">
                   <p className="text-2xl font-bold text-warning-600">89.2%</p>
-                  <p className="text-sm text-neutral-600">系统性能</p>
+                  <p className="text-sm text-muted-foreground">系统性能</p>
                   <p className="text-xs text-success-600 flex items-center justify-center mt-1">
                     <TrendingUp className="w-3 h-3 mr-1" />
                     +2.1%
@@ -556,11 +556,11 @@ export function EnhancedDataVisualization() {
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="text-sm font-medium">X轴字段</label>
-                      <p className="text-sm text-neutral-600">{chart.xAxis}</p>
+                      <p className="text-sm text-muted-foreground">{chart.xAxis}</p>
                     </div>
                     <div>
                       <label className="text-sm font-medium">Y轴字段</label>
-                      <p className="text-sm text-neutral-600">{chart.yAxis.join(', ')}</p>
+                      <p className="text-sm text-muted-foreground">{chart.yAxis.join(', ')}</p>
                     </div>
                   </div>
                   <div className="flex justify-end space-x-2">
@@ -591,15 +591,15 @@ export function EnhancedDataVisualization() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="text-center p-4 bg-success-50 rounded-lg">
                   <p className="text-2xl font-bold text-success-600">45ms</p>
-                  <p className="text-sm text-neutral-600">平均渲染时间</p>
+                  <p className="text-sm text-muted-foreground">平均渲染时间</p>
                 </div>
                 <div className="text-center p-4 bg-primary-50 rounded-lg">
                   <p className="text-2xl font-bold text-primary-600">98.5%</p>
-                  <p className="text-sm text-neutral-600">缓存命中率</p>
+                  <p className="text-sm text-muted-foreground">缓存命中率</p>
                 </div>
                 <div className="text-center p-4 bg-accent-50 rounded-lg">
                   <p className="text-2xl font-bold text-accent-600">2.3MB</p>
-                  <p className="text-sm text-neutral-600">内存使用</p>
+                  <p className="text-sm text-muted-foreground">内存使用</p>
                 </div>
               </div>
             </CardContent>

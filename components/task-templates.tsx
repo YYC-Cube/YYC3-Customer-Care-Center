@@ -300,7 +300,7 @@ export function TaskTemplates({ onUseTemplate }: TaskTemplatesProps) {
                       {template.category}
                     </Badge>
                   </div>
-                  <p className="text-sm text-neutral-600 mb-3">{template.description}</p>
+                  <p className="text-sm text-muted-foreground mb-3">{template.description}</p>
                 </div>
 
                 <Button
@@ -315,15 +315,15 @@ export function TaskTemplates({ onUseTemplate }: TaskTemplatesProps) {
 
               {/* 模板信息 */}
               <div className="grid grid-cols-3 gap-4 text-sm">
-                <div className="flex items-center space-x-2 text-neutral-600">
+                <div className="flex items-center space-x-2 text-muted-foreground">
                   <Clock className="w-4 h-4 text-primary-500" />
                   <span>{template.estimatedHours}小时</span>
                 </div>
-                <div className="flex items-center space-x-2 text-neutral-600">
+                <div className="flex items-center space-x-2 text-muted-foreground">
                   <CheckSquare className="w-4 h-4 text-primary-500" />
                   <span>{template.subtasks.length}个子任务</span>
                 </div>
-                <div className="flex items-center space-x-2 text-neutral-600">
+                <div className="flex items-center space-x-2 text-muted-foreground">
                   <Copy className="w-4 h-4 text-primary-500" />
                   <span>使用{template.usageCount}次</span>
                 </div>
@@ -332,7 +332,7 @@ export function TaskTemplates({ onUseTemplate }: TaskTemplatesProps) {
               {/* 标签 */}
               <div className="flex flex-wrap gap-2">
                 {template.tags.map((tag) => (
-                  <Badge key={tag} variant="outline" className="text-xs bg-neutral-50 text-neutral-600 border-neutral-200">
+                  <Badge key={tag} variant="outline" className="text-xs bg-neutral-50 text-muted-foreground border-neutral-200">
                     <Tag className="w-3 h-3 mr-1" />
                     {tag}
                   </Badge>
@@ -344,7 +344,7 @@ export function TaskTemplates({ onUseTemplate }: TaskTemplatesProps) {
                 <h4 className="text-sm font-medium text-neutral-700">子任务预览</h4>
                 <div className="space-y-1 max-h-24 overflow-y-auto">
                   {template.subtasks.slice(0, 3).map((subtask, index) => (
-                    <div key={index} className="flex items-center space-x-2 text-sm text-neutral-600">
+                    <div key={index} className="flex items-center space-x-2 text-sm text-muted-foreground">
                       <div className="w-1.5 h-1.5 bg-primary-400 rounded-full"></div>
                       <span>{subtask}</span>
                     </div>
@@ -383,7 +383,7 @@ export function TaskTemplates({ onUseTemplate }: TaskTemplatesProps) {
       {filteredTemplates.length === 0 && (
         <div className="text-center py-12">
           <FileTemplate className="w-16 h-16 text-neutral-300 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-neutral-600 mb-2">暂无匹配的模板</h3>
+          <h3 className="text-lg font-medium text-muted-foreground mb-2">暂无匹配的模板</h3>
           <p className="text-neutral-500 mb-4">尝试调整搜索条件或创建新的任务模板</p>
           <EnhancedButton icon={Plus} onClick={() => setShowCreateDialog(true)}>
             创建第一个模板

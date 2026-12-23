@@ -142,7 +142,7 @@ export function TestCoverageMonitor() {
             <span className="text-2xl font-bold text-primary-600">{overallCoverage.toFixed(1)}%</span>
           </div>
           <Progress value={overallCoverage} className="h-3" />
-          <p className="text-sm text-neutral-600 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             {overallCoverage >= 90
               ? '覆盖率优秀，测试质量很高'
               : overallCoverage >= 80
@@ -174,7 +174,7 @@ export function TestCoverageMonitor() {
                 <span className="text-sm">
                   {item.covered}/{item.total} 项已测试
                 </span>
-                <span className="text-xs text-neutral-600">还需 {item.total - item.covered} 项</span>
+                <span className="text-xs text-muted-foreground">还需 {item.total - item.covered} 项</span>
               </div>
               <Progress value={item.percentage} className="h-2" />
             </div>

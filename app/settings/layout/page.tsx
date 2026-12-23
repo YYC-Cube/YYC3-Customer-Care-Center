@@ -13,14 +13,12 @@
 'use client';
 
 import { useState } from 'react';
-import { ResponsiveLayout } from '@/components/layout/responsive-layout';
-import { ResponsiveContainer } from '@/components/layout/responsive-container';
 import { ResponsiveGrid, ResponsiveGridItem } from '@/components/layout/responsive-grid';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
-import { useResponsiveLayout, type LayoutConfig } from '@/lib/responsive-layout';
+import { useResponsiveLayout, defaultLayoutConfig, type LayoutConfig } from '@/lib/responsive-layout';
 import { useLayoutContext } from '@/components/layout/responsive-layout';
 import { Monitor, Smartphone, Tablet, Layout, Grid, Maximize, Save, RotateCcw } from 'lucide-react';
 
@@ -41,30 +39,8 @@ export default function LayoutSettingsPage() {
   };
 
   const resetConfig = () => {
-    const defaultConfig: LayoutConfig = {
-      sidebar: {
-        width: { expanded: 256, collapsed: 64 },
-        autoCollapse: true,
-        collapseDelay: 5000,
-        hoverExpand: true,
-        mobileBreakpoint: 1024,
-      },
-      header: {
-        height: 64,
-        sticky: true,
-        showOnMobile: true,
-      },
-      content: {
-        padding: { mobile: 16, tablet: 24, desktop: 32 },
-        maxWidth: 1920,
-        centered: true,
-      },
-      grid: {
-        columns: { mobile: 1, tablet: 2, desktop: 3 },
-        gap: { mobile: 16, tablet: 20, desktop: 24 },
-      },
-    };
-    setTempConfig(defaultConfig);
+    setTempConfig(defaultLayoutConfig);
+    updateLayoutConfig(defaultLayoutConfig);
   };
 
   const getDeviceIcon = () => {
@@ -74,13 +50,11 @@ export default function LayoutSettingsPage() {
   };
 
   return (
-    <ResponsiveLayout>
-      <ResponsiveContainer variant="contained">
-        <div className="space-y-8">
+    <div className="p-6 space-y-8 bg-background">
           {/* 页面标题 */}
           <div>
             <h1 className="text-3xl font-bold text-neutral-900 mb-2">布局设置</h1>
-            <p className="text-lg text-neutral-600">自定义系统的响应式布局和显示效果</p>
+            <p className="text-lg text-muted-foreground">自定义系统的响应式布局和显示效果</p>
           </div>
 
           {/* 当前设备信息 */}
@@ -483,8 +457,6 @@ export default function LayoutSettingsPage() {
               保存设置
             </Button>
           </div>
-        </div>
-      </ResponsiveContainer>
-    </ResponsiveLayout>
+    </div>
   );
 }

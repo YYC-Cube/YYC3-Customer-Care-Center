@@ -21,14 +21,14 @@ import { FileText, Clock, CheckCircle, XCircle, User, Calendar } from 'lucide-re
 
 export function ApprovalModule() {
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-primary-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <FileText className="w-8 h-8 mr-3 text-primary-600" />
             审批流程管理
           </h1>
-          <p className="text-neutral-600 mt-2">高效的审批流程和工作流管理</p>
+          <p className="text-muted-foreground mt-2">高效的审批流程和工作流管理</p>
         </div>
         <div className="flex space-x-2">
           <Button
@@ -47,7 +47,7 @@ export function ApprovalModule() {
 
       {/* 审批概览卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">待审批</CardTitle>
             <Clock className="h-4 w-4 text-primary-600" />
@@ -61,7 +61,7 @@ export function ApprovalModule() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">已通过</CardTitle>
             <CheckCircle className="h-4 w-4 text-primary-600" />
@@ -75,7 +75,7 @@ export function ApprovalModule() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">已拒绝</CardTitle>
             <XCircle className="h-4 w-4 text-primary-600" />
@@ -89,7 +89,7 @@ export function ApprovalModule() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">平均时长</CardTitle>
             <Calendar className="h-4 w-4 text-primary-600" />
@@ -105,7 +105,7 @@ export function ApprovalModule() {
       </div>
 
       {/* 审批管理详情 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-primary-700">
             <FileText className="w-5 h-5 mr-2" />
@@ -172,7 +172,7 @@ export function ApprovalModule() {
                 ].map((item, index) => (
                   <Card
                     key={index}
-                    className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                    className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-start">
@@ -259,7 +259,7 @@ export function ApprovalModule() {
                 ].map((item, index) => (
                   <Card
                     key={index}
-                    className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                    className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-center">
@@ -315,7 +315,7 @@ export function ApprovalModule() {
                 ].map((item, index) => (
                   <Card
                     key={index}
-                    className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                    className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-start">
@@ -388,7 +388,7 @@ export function ApprovalModule() {
                 ].map((workflow, index) => (
                   <Card
                     key={index}
-                    className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                    className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardHeader>
                       <CardTitle className="text-base text-primary-700">{workflow.name}</CardTitle>

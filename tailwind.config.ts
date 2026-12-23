@@ -1,5 +1,5 @@
 import type { Config } from "tailwindcss"
-import { colorRamp } from "./lib/design-tokens"
+import { colorRamp, motion } from "./lib/design-tokens"
 
 /** 旧调色板族 → 语义色阶别名（保证存量类名解析到令牌值，禁止再新增直接色值） */
 const paletteAliases = {
@@ -137,6 +137,17 @@ const config: Config = {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      transitionDuration: {
+        0: motion.duration.instant,
+        150: motion.duration.fast,
+        200: motion.duration.normal,
+        300: motion.duration.slow,
+      },
+      transitionTimingFunction: {
+        standard: motion.easing.standard,
+        enter: motion.easing.enter,
+        exit: motion.easing.exit,
       },
       borderRadius: {
         sm: "6px",

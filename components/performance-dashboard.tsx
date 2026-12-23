@@ -148,7 +148,7 @@ export function PerformanceDashboard() {
                     <Clock className="w-5 h-5 text-primary-500" />
                     <div>
                       <p className="text-2xl font-bold">{stats.averageDuration.toFixed(0)}ms</p>
-                      <p className="text-sm text-neutral-600">平均响应时间</p>
+                      <p className="text-sm text-muted-foreground">平均响应时间</p>
                     </div>
                   </div>
                 </CardContent>
@@ -160,7 +160,7 @@ export function PerformanceDashboard() {
                     <CheckCircle className="w-5 h-5 text-success-500" />
                     <div>
                       <p className="text-2xl font-bold">{(stats.successRate * 100).toFixed(1)}%</p>
-                      <p className="text-sm text-neutral-600">成功率</p>
+                      <p className="text-sm text-muted-foreground">成功率</p>
                     </div>
                   </div>
                 </CardContent>
@@ -172,7 +172,7 @@ export function PerformanceDashboard() {
                     <TrendingUp className="w-5 h-5 text-accent-500" />
                     <div>
                       <p className="text-2xl font-bold">{stats.p95Duration.toFixed(0)}ms</p>
-                      <p className="text-sm text-neutral-600">P95响应时间</p>
+                      <p className="text-sm text-muted-foreground">P95响应时间</p>
                     </div>
                   </div>
                 </CardContent>
@@ -184,7 +184,7 @@ export function PerformanceDashboard() {
                     <AlertTriangle className="w-5 h-5 text-danger-500" />
                     <div>
                       <p className="text-2xl font-bold">{stats.errorCount}</p>
-                      <p className="text-sm text-neutral-600">错误次数</p>
+                      <p className="text-sm text-muted-foreground">错误次数</p>
                     </div>
                   </div>
                 </CardContent>
@@ -203,10 +203,10 @@ export function PerformanceDashboard() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h3 className={`text-2xl font-bold ${performanceGrade.color}`}>{performanceGrade.grade}</h3>
-                    <p className="text-sm text-neutral-600">基于平均响应时间 {stats.averageDuration.toFixed(0)}ms</p>
+                    <p className="text-sm text-muted-foreground">基于平均响应时间 {stats.averageDuration.toFixed(0)}ms</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm text-neutral-600">总请求数</p>
+                    <p className="text-sm text-muted-foreground">总请求数</p>
                     <p className="text-xl font-semibold">{stats.totalCount}</p>
                   </div>
                 </div>
@@ -281,19 +281,19 @@ export function PerformanceDashboard() {
                   <CardContent>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="text-sm text-neutral-600">DOM内容加载</p>
+                        <p className="text-sm text-muted-foreground">DOM内容加载</p>
                         <p className="text-lg font-semibold">{systemPerf.pageLoad.domContentLoaded.toFixed(0)}ms</p>
                       </div>
                       <div>
-                        <p className="text-sm text-neutral-600">页面完全加载</p>
+                        <p className="text-sm text-muted-foreground">页面完全加载</p>
                         <p className="text-lg font-semibold">{systemPerf.pageLoad.loadComplete.toFixed(0)}ms</p>
                       </div>
                       <div>
-                        <p className="text-sm text-neutral-600">首次绘制</p>
+                        <p className="text-sm text-muted-foreground">首次绘制</p>
                         <p className="text-lg font-semibold">{systemPerf.pageLoad.firstPaint.toFixed(0)}ms</p>
                       </div>
                       <div>
-                        <p className="text-sm text-neutral-600">首次内容绘制</p>
+                        <p className="text-sm text-muted-foreground">首次内容绘制</p>
                         <p className="text-lg font-semibold">{systemPerf.pageLoad.firstContentfulPaint.toFixed(0)}ms</p>
                       </div>
                     </div>
@@ -316,7 +316,7 @@ export function PerformanceDashboard() {
                           <span className="font-semibold">{formatMemory(systemPerf.memory.used)}</span>
                         </div>
                         <Progress value={(systemPerf.memory.used / systemPerf.memory.total) * 100} className="h-3" />
-                        <div className="flex justify-between text-sm text-neutral-600">
+                        <div className="flex justify-between text-sm text-muted-foreground">
                           <span>总内存: {formatMemory(systemPerf.memory.total)}</span>
                           <span>限制: {formatMemory(systemPerf.memory.limit)}</span>
                         </div>
@@ -336,19 +336,19 @@ export function PerformanceDashboard() {
                   <CardContent>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="text-sm text-neutral-600">网络类型</p>
+                        <p className="text-sm text-muted-foreground">网络类型</p>
                         <p className="text-lg font-semibold">{getNetworkDisplay(systemPerf.network.effectiveType)}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-neutral-600">下行速度</p>
+                        <p className="text-sm text-muted-foreground">下行速度</p>
                         <p className="text-lg font-semibold">{systemPerf.network.downlink} Mbps</p>
                       </div>
                       <div>
-                        <p className="text-sm text-neutral-600">往返时间</p>
+                        <p className="text-sm text-muted-foreground">往返时间</p>
                         <p className="text-lg font-semibold">{systemPerf.network.rtt}ms</p>
                       </div>
                       <div>
-                        <p className="text-sm text-neutral-600">省流模式</p>
+                        <p className="text-sm text-muted-foreground">省流模式</p>
                         <p className="text-lg font-semibold">{systemPerf.network.saveData ? '开启' : '关闭'}</p>
                       </div>
                     </div>

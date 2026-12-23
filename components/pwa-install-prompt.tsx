@@ -123,7 +123,7 @@ export function PWAInstallPrompt() {
               </div>
               <div>
                 <CardTitle className="text-sm font-semibold text-neutral-800">安装应用</CardTitle>
-                <CardDescription className="text-xs text-neutral-600">获得更好的使用体验</CardDescription>
+                <CardDescription className="text-xs text-muted-foreground">获得更好的使用体验</CardDescription>
               </div>
             </div>
             <Button variant="ghost" size="sm" onClick={handleDismiss} className="h-6 w-6 p-0">
@@ -133,7 +133,7 @@ export function PWAInstallPrompt() {
         </CardHeader>
         <CardContent className="pt-0">
           <div className="space-y-3">
-            <div className="flex items-center space-x-4 text-xs text-neutral-600">
+            <div className="flex items-center space-x-4 text-xs text-muted-foreground">
               <div className="flex items-center space-x-1">
                 <Smartphone className="w-3 h-3" />
                 <span>离线访问</span>

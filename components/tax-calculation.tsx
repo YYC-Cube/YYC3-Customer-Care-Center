@@ -163,7 +163,7 @@ export function TaxCalculation() {
         <TabsContent value="calculator" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* 计算器输入 */}
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Calculator className="w-5 h-5" />
@@ -286,7 +286,7 @@ export function TaxCalculation() {
             </Card>
 
             {/* 计算结果 */}
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <BarChart3 className="w-5 h-5" />
@@ -345,7 +345,7 @@ export function TaxCalculation() {
           </div>
 
           {/* 税负分析图表 */}
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <PieChart className="w-5 h-5" />
@@ -435,7 +435,7 @@ export function TaxCalculation() {
         </TabsContent>
 
         <TabsContent value="rates" className="space-y-6">
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardHeader>
               <CardTitle>税率查询表</CardTitle>
               <CardDescription>查看各类税种的最新税率信息</CardDescription>
@@ -469,7 +469,7 @@ export function TaxCalculation() {
 
         <TabsContent value="analysis" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">月度税负</CardTitle>
                 <TrendingUp className="h-4 w-4 text-muted-foreground" />
@@ -480,7 +480,7 @@ export function TaxCalculation() {
               </CardContent>
             </Card>
 
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">年度税费</CardTitle>
                 <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -491,7 +491,7 @@ export function TaxCalculation() {
               </CardContent>
             </Card>
 
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">优化潜力</CardTitle>
                 <Percent className="h-4 w-4 text-muted-foreground" />
@@ -503,7 +503,7 @@ export function TaxCalculation() {
             </Card>
           </div>
 
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardHeader>
               <CardTitle>月度税务分析</CardTitle>
               <CardDescription>查看各月份的税务数据趋势</CardDescription>
@@ -543,7 +543,7 @@ export function TaxCalculation() {
 
         <TabsContent value="planning" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <AlertTriangle className="w-5 h-5 text-warning-600" />
@@ -566,7 +566,7 @@ export function TaxCalculation() {
               </CardContent>
             </Card>
 
-            <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+            <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
               <CardHeader>
                 <CardTitle>税务筹划建议</CardTitle>
               </CardHeader>
@@ -596,7 +596,7 @@ export function TaxCalculation() {
             </Card>
           </div>
 
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardHeader>
               <CardTitle>税务日历</CardTitle>
               <CardDescription>重要税务申报和缴纳时间提醒</CardDescription>

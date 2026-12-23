@@ -44,7 +44,7 @@ export function CustomerModule() {
 
       {/* 客户概览卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总客户数</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
@@ -58,7 +58,7 @@ export function CustomerModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">活跃客户</CardTitle>
             <Star className="h-4 w-4 text-muted-foreground" />
@@ -72,7 +72,7 @@ export function CustomerModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">新增客户</CardTitle>
             <UserPlus className="h-4 w-4 text-muted-foreground" />
@@ -86,7 +86,7 @@ export function CustomerModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">客户满意度</CardTitle>
             <Star className="h-4 w-4 text-muted-foreground" />
@@ -102,7 +102,7 @@ export function CustomerModule() {
       </div>
 
       {/* 客户管理详情 */}
-      <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+      <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
         <CardHeader>
           <CardTitle>客户管理详情</CardTitle>
           <CardDescription>全面的客户信息管理和分析</CardDescription>
@@ -166,7 +166,7 @@ export function CustomerModule() {
                 ].map((customer, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-center">
@@ -217,7 +217,7 @@ export function CustomerModule() {
 
             <TabsContent value="analysis" className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="text-base">客户分布</CardTitle>
                   </CardHeader>
@@ -245,7 +245,7 @@ export function CustomerModule() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="text-base">地区分布</CardTitle>
                   </CardHeader>
@@ -283,7 +283,7 @@ export function CustomerModule() {
                 ].map((record, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-start">
@@ -347,7 +347,7 @@ export function CustomerModule() {
                 ].map((opportunity, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardHeader className="pb-3">
                       <CardTitle className="text-base">{opportunity.title}</CardTitle>

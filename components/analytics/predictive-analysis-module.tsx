@@ -289,7 +289,7 @@ export function PredictiveAnalysisModule() {
     case 'anomaly':
       return <Activity className="w-4 h-4 text-accent-600" />;
     default:
-      return <Brain className="w-4 h-4 text-neutral-600" />;
+      return <Brain className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -539,11 +539,11 @@ export function PredictiveAnalysisModule() {
                 <div className="flex items-center">
                   <div className="flex items-center mr-4">
                     <Star className="w-3 h-3 text-warning-500 mr-1" />
-                    <span className="text-sm text-neutral-600">{prediction.confidence}% 置信度</span>
+                    <span className="text-sm text-muted-foreground">{prediction.confidence}% 置信度</span>
                   </div>
                   <div className="flex items-center">
                     {getTrendIcon(prediction.trend)}
-                    <span className="text-sm text-neutral-600 ml-1">
+                    <span className="text-sm text-muted-foreground ml-1">
                       {prediction.trend === 'up' ? '上升' : prediction.trend === 'down' ? '下降' : '稳定'}
                     </span>
                   </div>
@@ -598,7 +598,7 @@ export function PredictiveAnalysisModule() {
               <div className="mt-3 flex items-center justify-between">
                 <div className="flex items-center">
                   <Star className="w-3 h-3 text-warning-500 mr-1" />
-                  <span className="text-sm text-neutral-600">{insight.confidence}% 置信度</span>
+                  <span className="text-sm text-muted-foreground">{insight.confidence}% 置信度</span>
                 </div>
                 {insight.actionable && (
                   <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-success-100 text-success-800">
@@ -609,7 +609,7 @@ export function PredictiveAnalysisModule() {
               
               <div className="mt-3 flex flex-wrap gap-1">
                 {insight.relatedData.map((data, index) => (
-                  <span key={index} className="px-2 py-0.5 text-xs bg-neutral-100 text-neutral-600 rounded-full">
+                  <span key={index} className="px-2 py-0.5 text-xs bg-neutral-100 text-muted-foreground rounded-full">
                     {data}
                   </span>
                 ))}

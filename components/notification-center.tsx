@@ -130,7 +130,7 @@ export function NotificationCenter() {
     case 'alert':
       return <AlertTriangle className="w-4 h-4 text-danger-600" />;
     default:
-      return <Bell className="w-4 h-4 text-neutral-600" />;
+      return <Bell className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -187,14 +187,14 @@ export function NotificationCenter() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-primary-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <Bell className="w-8 h-8 mr-3 text-primary-600" />
             通知中心
           </h1>
-          <p className="text-neutral-600 mt-2">消息通知与提醒管理</p>
+          <p className="text-muted-foreground mt-2">消息通知与提醒管理</p>
         </div>
         <div className="flex space-x-2">
           <Button
@@ -214,7 +214,7 @@ export function NotificationCenter() {
 
       {/* 通知统计 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">未读通知</CardTitle>
             <Bell className="h-4 w-4 text-primary-600" />
@@ -225,7 +225,7 @@ export function NotificationCenter() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">紧急通知</CardTitle>
             <AlertTriangle className="h-4 w-4 text-primary-600" />
@@ -236,7 +236,7 @@ export function NotificationCenter() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">今日通知</CardTitle>
             <Clock className="h-4 w-4 text-primary-600" />
@@ -249,7 +249,7 @@ export function NotificationCenter() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">待处理</CardTitle>
             <CheckCircle className="h-4 w-4 text-primary-600" />
@@ -273,7 +273,7 @@ export function NotificationCenter() {
         </TabsList>
 
         <TabsContent value="all" className="space-y-4">
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="flex items-center text-primary-700">
                 <Bell className="w-5 h-5 mr-2" />
@@ -286,7 +286,7 @@ export function NotificationCenter() {
                 {notifications.map((notification) => (
                   <div
                     key={notification.id}
-                    className={`border-l-4 border-l-primary-500 rounded-xl p-4 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200 ${
+                    className={`border-l-4 border-l-primary-500 rounded-xl p-4 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200 ${
                       !notification.isRead ? 'bg-primary-50/80 border-primary-300' : ''
                     }`}
                   >
@@ -333,7 +333,7 @@ export function NotificationCenter() {
         </TabsContent>
 
         <TabsContent value="unread" className="space-y-4">
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="flex items-center text-primary-700">
                 <Bell className="w-5 h-5 mr-2" />
@@ -384,7 +384,7 @@ export function NotificationCenter() {
         </TabsContent>
 
         <TabsContent value="urgent" className="space-y-4">
-          <Card className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="flex items-center text-danger-700">
                 <AlertTriangle className="w-5 h-5 mr-2" />
@@ -433,7 +433,7 @@ export function NotificationCenter() {
         </TabsContent>
 
         <TabsContent value="settings" className="space-y-4">
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="flex items-center text-primary-700">
                 <Settings className="w-5 h-5 mr-2" />

@@ -150,7 +150,8 @@ class ActionManager {
     if (data) {
       // 应用设置
       if (data.interface?.darkMode !== undefined) {
-        document.documentElement.setAttribute('data-theme', data.interface.darkMode ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', Boolean(data.interface.darkMode));
+        window.localStorage.setItem('yyc3-theme', data.interface.darkMode ? 'dark' : 'light');
       }
 
       if (data.interface?.compactLayout !== undefined) {
@@ -201,7 +202,11 @@ class ActionManager {
 export const actionManager = new ActionManager();
 
 // 设置默认操作
+let defaultActionsInitialized = false;
+
 export const setupDefaultActions = () => {
+  if (defaultActionsInitialized) return;
+  defaultActionsInitialized = true;
   console.log('设置默认操作...');
 
   // 导航操作
@@ -232,8 +237,10 @@ export const setupDefaultActions = () => {
 
   // 系统操作
   actionManager.on('systemReset', () => {
-    if (confirm('确定要重置系统吗？这将清除所有本地数据。')) {
-      localStorage.clear();
+    if (confirm('确定要重置系统吗？这将清除业务本地数据并保留布局与主题设置。')) {
+      for (const key of Object.keys(localStorage)) {
+        if (!['layout-config', 'yyc3-theme'].includes(key)) localStorage.removeItem(key);
+      }
       window.location.reload();
     }
   });

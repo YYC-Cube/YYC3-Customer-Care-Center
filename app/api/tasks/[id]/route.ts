@@ -1,8 +1,14 @@
 import type { NextRequest } from 'next/server';
-import { store } from '@/lib/api/store';
+import { store, type Task } from '@/lib/api/store';
 import { ok, fail } from '@/lib/api/response';
+import {
+  parseJsonObject, readString, readEnum, readDate,
+  checkRateLimit, requestClientKey, validationErrorResponse,
+} from '@/lib/api/validation';
 
 interface Context { params: Promise<{ id: string }> }
+const TASK_STATUS = ['pending', 'in_progress', 'completed', 'cancelled'] as const;
+const TASK_PRIORITY = ['low', 'medium', 'high', 'urgent'] as const;
 
 export async function GET(_request: NextRequest, { params }: Context) {
   const { id } = await params;
@@ -14,19 +20,26 @@ export async function PUT(request: NextRequest, { params }: Context) {
   const { id } = await params;
   const index = store.tasks.findIndex((t) => t.id === id);
   if (index < 0) return fail('任务不存在', 404);
+  if (!checkRateLimit('PUT:' + requestClientKey(request))) return fail('请求过于频繁，请稍后重试', 429);
 
-  let patch: Record<string, unknown>;
   try {
-    patch = await request.json();
-  } catch {
-    return fail('请求体不是合法 JSON');
+    const patch = await parseJsonObject(request);
+    const current: Task = store.tasks[index];
+    const allowed: Partial<Task> = {};
+    if ('title' in patch) allowed.title = readString(patch, 'title', { required: true, max: 200 });
+    if ('status' in patch) allowed.status = readEnum(patch, 'status', TASK_STATUS, current.status);
+    if ('priority' in patch) allowed.priority = readEnum(patch, 'priority', TASK_PRIORITY, current.priority);
+    if ('assignee' in patch) allowed.assignee = readString(patch, 'assignee', { max: 80 });
+    if ('dueDate' in patch) allowed.dueDate = readDate(patch, 'dueDate');
+    store.tasks[index] = { ...current, ...allowed, id };
+    return ok(store.tasks[index]);
+  } catch (error) {
+    return validationErrorResponse(error, fail);
   }
-
-  store.tasks[index] = { ...store.tasks[index], ...patch, id };
-  return ok(store.tasks[index]);
 }
 
-export async function DELETE(_request: NextRequest, { params }: Context) {
+export async function DELETE(request: NextRequest, { params }: Context) {
+  if (!checkRateLimit('DELETE:' + requestClientKey(request))) return fail('请求过于频繁，请稍后重试', 429);
   const { id } = await params;
   const index = store.tasks.findIndex((t) => t.id === id);
   if (index < 0) return fail('任务不存在', 404);

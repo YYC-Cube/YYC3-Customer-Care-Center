@@ -43,7 +43,7 @@ export function OKRModule() {
 
       {/* OKR概览卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
+        <Card className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总目标数</CardTitle>
             <Target className="h-4 w-4 text-muted-foreground" />
@@ -57,7 +57,7 @@ export function OKRModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
+        <Card className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">已完成</CardTitle>
             <CheckCircle className="h-4 w-4 text-muted-foreground" />
@@ -71,7 +71,7 @@ export function OKRModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
+        <Card className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">团队参与</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
@@ -85,7 +85,7 @@ export function OKRModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
+        <Card className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">平均得分</CardTitle>
             <Award className="h-4 w-4 text-muted-foreground" />
@@ -101,7 +101,7 @@ export function OKRModule() {
       </div>
 
       {/* OKR详细管理 */}
-      <Card className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300">
+      <Card className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle>OKR管理详情</CardTitle>
           <CardDescription>目标设定、跟踪和评估</CardDescription>
@@ -141,7 +141,7 @@ export function OKRModule() {
                 ].map((okr, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-md transition-all duration-300"
+                    className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-md transition-all duration-300"
                   >
                     <CardHeader>
                       <div className="flex justify-between items-start">
@@ -168,7 +168,7 @@ export function OKRModule() {
                             </div>
                             <div className="w-full h-3 bg-primary-100 rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-500"
+                                className="h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-300"
                                 style={{ width: `${(kr.progress / kr.target) * 100}%` }}
                               ></div>
                             </div>
@@ -194,7 +194,7 @@ export function OKRModule() {
                 ].map((team, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300"
+                    className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300"
                   >
                     <CardHeader>
                       <CardTitle className="text-base">{team.team}</CardTitle>
@@ -214,7 +214,7 @@ export function OKRModule() {
                         </div>
                         <div className="w-full h-3 bg-primary-100 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-500"
+                            className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-300"
                             style={{ width: `${team.avgScore * 10}%` }}
                           ></div>
                         </div>
@@ -227,7 +227,7 @@ export function OKRModule() {
 
             <TabsContent value="progress" className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Card className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
+                <Card className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-base">整体进度</CardTitle>
                   </CardHeader>
@@ -235,14 +235,14 @@ export function OKRModule() {
                     <div className="text-center">
                       <div className="text-3xl font-bold text-primary-600 mb-2">75%</div>
                       <div className="w-full h-4 bg-primary-100 rounded-full overflow-hidden">
-                        <div className="w-3/4 h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-500"></div>
+                        <div className="w-3/4 h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-300"></div>
                       </div>
                       <p className="text-sm text-muted-foreground mt-2">季度目标完成度</p>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
+                <Card className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-base">风险目标</CardTitle>
                   </CardHeader>
@@ -264,7 +264,7 @@ export function OKRModule() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
+                <Card className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-base">关键里程碑</CardTitle>
                   </CardHeader>
@@ -297,7 +297,7 @@ export function OKRModule() {
                 ].map((review, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300"
+                    className="bg-card/80 backdrop-blur-sm border-l-4 border-l-primary-500 rounded-xl shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-start">

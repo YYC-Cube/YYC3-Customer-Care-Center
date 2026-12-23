@@ -19,7 +19,7 @@ import { BarChart3, TrendingUp, Users, DollarSign, Target, Activity, ArrowUpRigh
 
 export function DashboardContent() {
   return (
-    <div className="px-6 pb-6 space-y-6 bg-gradient-to-br from-success-50 via-success-50 to-success-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 欢迎区域 */}
       <div className="flex justify-between items-center pt-6">
         <div>
@@ -27,7 +27,7 @@ export function DashboardContent() {
             <BarChart3 className="w-8 h-8 mr-3 text-success-600" />
             欢迎回来！
           </h1>
-          <p className="text-neutral-600 mt-2">
+          <p className="text-muted-foreground mt-2">
             今天是{' '}
             {new Date().toLocaleDateString('zh-CN', {
               year: 'numeric',
@@ -55,9 +55,9 @@ export function DashboardContent() {
 
       {/* 核心KPI卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-neutral-600">总销售额</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">总销售额</CardTitle>
             <DollarSign className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
@@ -69,9 +69,9 @@ export function DashboardContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-neutral-600">活跃客户</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">活跃客户</CardTitle>
             <Users className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
@@ -83,9 +83,9 @@ export function DashboardContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-neutral-600">待办任务</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">待办任务</CardTitle>
             <CheckCircle className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
@@ -97,9 +97,9 @@ export function DashboardContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-neutral-600">转化率</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">转化率</CardTitle>
             <Target className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
@@ -115,7 +115,7 @@ export function DashboardContent() {
       {/* 主要内容区域 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 销售趋势 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2 text-success-700">
               <TrendingUp className="w-5 h-5 text-success-600" />
@@ -127,12 +127,12 @@ export function DashboardContent() {
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-sm font-medium">本月销售目标</span>
-                <span className="text-sm text-neutral-600">¥3,000,000</span>
+                <span className="text-sm text-muted-foreground">¥3,000,000</span>
               </div>
               <div className="w-full h-4 bg-success-100 rounded-full overflow-hidden">
-                <div className="w-4/5 h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-500"></div>
+                <div className="w-4/5 h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-300"></div>
               </div>
-              <div className="text-xs text-neutral-600">完成度: 94.9% (¥2,847,392)</div>
+              <div className="text-xs text-muted-foreground">完成度: 94.9% (¥2,847,392)</div>
 
               <div className="h-32 bg-success-50 rounded-lg flex items-center justify-center mt-4">
                 <p className="text-success-600 font-medium">销售趋势图表区域</p>
@@ -142,7 +142,7 @@ export function DashboardContent() {
         </Card>
 
         {/* 客户活动 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2 text-success-700">
               <Users className="w-5 h-5 text-success-600" />
@@ -155,15 +155,15 @@ export function DashboardContent() {
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
                   <div className="text-2xl font-bold text-success-600">247</div>
-                  <div className="text-xs text-neutral-600">新增客户</div>
+                  <div className="text-xs text-muted-foreground">新增客户</div>
                 </div>
                 <div>
                   <div className="text-2xl font-bold text-success-600">85%</div>
-                  <div className="text-xs text-neutral-600">活跃度</div>
+                  <div className="text-xs text-muted-foreground">活跃度</div>
                 </div>
                 <div>
                   <div className="text-2xl font-bold text-success-600">4.2</div>
-                  <div className="text-xs text-neutral-600">满意度</div>
+                  <div className="text-xs text-muted-foreground">满意度</div>
                 </div>
               </div>
 
@@ -175,7 +175,7 @@ export function DashboardContent() {
                   </div>
                   <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-300"
                       style={{ width: '73%' }}
                     ></div>
                   </div>
@@ -187,7 +187,7 @@ export function DashboardContent() {
                   </div>
                   <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-300"
                       style={{ width: '68%' }}
                     ></div>
                   </div>
@@ -199,7 +199,7 @@ export function DashboardContent() {
                   </div>
                   <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-300"
                       style={{ width: '82%' }}
                     ></div>
                   </div>
@@ -213,7 +213,7 @@ export function DashboardContent() {
       {/* 快速操作和最近活动 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 快速操作 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader>
             <CardTitle className="text-success-700">快速操作</CardTitle>
             <CardDescription>常用功能快速入口</CardDescription>
@@ -261,7 +261,7 @@ export function DashboardContent() {
         </Card>
 
         {/* 最近活动 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader>
             <CardTitle className="text-success-700">最近活动</CardTitle>
             <CardDescription>系统最新动态和更新</CardDescription>
@@ -321,13 +321,13 @@ export function DashboardContent() {
                             ? 'text-primary-600'
                             : activity.type === 'warning'
                               ? 'text-warning-600'
-                              : 'text-neutral-600'
+                              : 'text-muted-foreground'
                       }`}
                     />
                   </div>
                   <div className="flex-1">
                     <h4 className="font-medium text-neutral-900">{activity.title}</h4>
-                    <p className="text-sm text-neutral-600">{activity.description}</p>
+                    <p className="text-sm text-muted-foreground">{activity.description}</p>
                     <p className="text-xs text-neutral-500 mt-1">{activity.time}</p>
                   </div>
                 </div>

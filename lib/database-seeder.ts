@@ -114,7 +114,7 @@ export class DatabaseSeeder {
       {
         username: 'admin',
         email: 'admin@company.com',
-        password: 'admin123', // 实际应用中应该加密
+        password: '__DEMO_HASH_REDACTED__', // 实际应用中应该加密
         role: 'admin',
         department: '管理部',
         permissions: ['*'],
@@ -125,7 +125,7 @@ export class DatabaseSeeder {
       {
         username: 'manager1',
         email: 'manager1@company.com',
-        password: 'manager123',
+        password: '__DEMO_HASH_REDACTED__',
         role: 'manager',
         department: '销售部',
         permissions: ['customers.read', 'customers.write', 'orders.read', 'orders.write'],
@@ -136,7 +136,7 @@ export class DatabaseSeeder {
       {
         username: 'employee1',
         email: 'employee1@company.com',
-        password: 'employee123',
+        password: '__DEMO_HASH_REDACTED__',
         role: 'employee',
         department: '技术部',
         permissions: ['tasks.read', 'tasks.write'],
@@ -147,7 +147,7 @@ export class DatabaseSeeder {
       {
         username: 'viewer1',
         email: 'viewer1@company.com',
-        password: 'viewer123',
+        password: '__DEMO_HASH_REDACTED__',
         role: 'viewer',
         department: '财务部',
         permissions: ['orders.read', 'customers.read'],

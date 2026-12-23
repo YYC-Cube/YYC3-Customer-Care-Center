@@ -20,7 +20,7 @@ import {
  */
 
 const ipAccessConfig = createIPAccessControl('deny', [
-  { cidr: '0.0.0.0/8', action: 'allow', description: 'Development network' },
+  { cidr: '0.0.0.0/8', action: 'allow', description: 'Direct local / unspecified (no proxy headers)' },
   { cidr: '10.0.0.0/8', action: 'allow', description: 'Private network' },
   { cidr: '172.16.0.0/12', action: 'allow', description: 'Private network' },
   { cidr: '192.168.0.0/16', action: 'allow', description: 'Private network' },
@@ -84,9 +84,13 @@ export function proxy(request: NextRequest) {
     return passthrough;
   }
 
+  // 仅当部署在可信反向代理之后（设置 TRUST_PROXY=true，且边缘覆盖客户端 XFF）才解析代理头。
+  // Next.js 会自动用 socket.remoteAddress 填充 x-forwarded-for，因此默认模式仅忽略代理头而非拒绝请求，
+  // 客户端伪造的 XFF 不会进入 ACL 判定，避免绕过 CIDR 白名单。
+  const trustProxy = process.env.TRUST_PROXY === 'true';
   const headers: Record<string, string | string[] | undefined> = {};
   request.headers.forEach((value, key) => { headers[key] = value; });
-  const clientIP = normalizeClientIP(getClientIP(headers));
+  const clientIP = normalizeClientIP(getClientIP(headers, { trustProxy }));
 
   if (!isValidIPv4(clientIP)) {
     return NextResponse.json({ error: 'Invalid IP address', ip: clientIP }, { status: 400 });

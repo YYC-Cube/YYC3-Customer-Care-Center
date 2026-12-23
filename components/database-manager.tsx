@@ -156,7 +156,7 @@ export function DatabaseManager() {
     case 'config':
       return <Settings className="w-4 h-4 text-accent-600" />;
     default:
-      return <Table className="w-4 h-4 text-neutral-600" />;
+      return <Table className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -169,7 +169,7 @@ export function DatabaseManager() {
     case 'error':
       return <AlertTriangle className="w-4 h-4 text-danger-600" />;
     default:
-      return <Clock className="w-4 h-4 text-neutral-600" />;
+      return <Clock className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -271,10 +271,10 @@ export function DatabaseManager() {
   }, []);
 
   return (
-    <div className="space-y-6">
+    <div className="p-6 space-y-6 bg-background">
       {/* 数据库概览 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Database className="w-5 h-5 mr-2 text-primary-600" />
@@ -287,7 +287,7 @@ export function DatabaseManager() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Table className="w-5 h-5 mr-2 text-success-600" />
@@ -300,7 +300,7 @@ export function DatabaseManager() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <BarChart3 className="w-5 h-5 mr-2 text-accent-600" />
@@ -313,7 +313,7 @@ export function DatabaseManager() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Users className="w-5 h-5 mr-2 text-warning-600" />
@@ -340,7 +340,7 @@ export function DatabaseManager() {
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* 系统状态 */}
-            <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+            <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Activity className="w-5 h-5 mr-2 text-success-600" />
@@ -373,7 +373,7 @@ export function DatabaseManager() {
             </Card>
 
             {/* 最近活动 */}
-            <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+            <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Clock className="w-5 h-5 mr-2 text-primary-600" />
@@ -404,7 +404,7 @@ export function DatabaseManager() {
         </TabsContent>
 
         <TabsContent value="tables" className="space-y-6">
-          <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+          <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
@@ -468,7 +468,7 @@ export function DatabaseManager() {
         </TabsContent>
 
         <TabsContent value="query" className="space-y-6">
-          <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+          <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center">
                 <Play className="w-5 h-5 mr-2 text-success-600" />
@@ -503,7 +503,7 @@ export function DatabaseManager() {
           </Card>
 
           {/* 查询结果 */}
-          <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+          <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center">
                 <BarChart3 className="w-5 h-5 mr-2 text-accent-600" />
@@ -535,7 +535,7 @@ export function DatabaseManager() {
                     </div>
                     <div className="bg-neutral-900 text-neutral-100 p-3 rounded font-mono text-sm mb-2">{result.query}</div>
                     {result.status === 'success' ? (
-                      <div className="text-sm text-neutral-600">
+                      <div className="text-sm text-muted-foreground">
                         返回 {result.rows} 行，耗时 {result.duration}ms
                       </div>
                     ) : (
@@ -551,7 +551,7 @@ export function DatabaseManager() {
 
         <TabsContent value="performance" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+            <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Activity className="w-5 h-5 mr-2 text-primary-600" />
@@ -599,7 +599,7 @@ export function DatabaseManager() {
               </CardContent>
             </Card>
 
-            <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+            <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <BarChart3 className="w-5 h-5 mr-2 text-success-600" />
@@ -611,21 +611,21 @@ export function DatabaseManager() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="text-center p-3 bg-primary-50 rounded-lg">
                     <div className="text-2xl font-bold text-primary-600">{dbStats.performance.queries}</div>
-                    <div className="text-sm text-neutral-600">总查询数</div>
+                    <div className="text-sm text-muted-foreground">总查询数</div>
                   </div>
                   <div className="text-center p-3 bg-success-50 rounded-lg">
                     <div className="text-2xl font-bold text-success-600">
                       {Math.round(dbStats.performance.queries / 24)}
                     </div>
-                    <div className="text-sm text-neutral-600">每小时查询</div>
+                    <div className="text-sm text-muted-foreground">每小时查询</div>
                   </div>
                   <div className="text-center p-3 bg-accent-50 rounded-lg">
                     <div className="text-2xl font-bold text-accent-600">156ms</div>
-                    <div className="text-sm text-neutral-600">平均响应时间</div>
+                    <div className="text-sm text-muted-foreground">平均响应时间</div>
                   </div>
                   <div className="text-center p-3 bg-warning-50 rounded-lg">
                     <div className="text-2xl font-bold text-warning-600">99.2%</div>
-                    <div className="text-sm text-neutral-600">成功率</div>
+                    <div className="text-sm text-muted-foreground">成功率</div>
                   </div>
                 </div>
               </CardContent>
@@ -634,7 +634,7 @@ export function DatabaseManager() {
         </TabsContent>
 
         <TabsContent value="maintenance" className="space-y-6">
-          <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+          <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center">
                 <Settings className="w-5 h-5 mr-2 text-accent-600" />
@@ -680,7 +680,7 @@ export function DatabaseManager() {
                   variant="outline"
                   className="h-auto p-4 flex flex-col items-center space-y-2 hover:bg-neutral-50 bg-transparent"
                 >
-                  <HardDrive className="w-6 h-6 text-neutral-600" />
+                  <HardDrive className="w-6 h-6 text-muted-foreground" />
                   <span className="text-sm">磁盘清理</span>
                 </Button>
               </div>
@@ -688,7 +688,7 @@ export function DatabaseManager() {
           </Card>
 
           {/* 备份历史 */}
-          <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+          <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center">
                 <Clock className="w-5 h-5 mr-2 text-primary-600" />

@@ -284,7 +284,7 @@ function SignaturePad({
       </div>
 
       <div className="flex justify-between items-center">
-        <p className="text-sm text-neutral-600">请在上方区域签名</p>
+        <p className="text-sm text-muted-foreground">请在上方区域签名</p>
         <Button variant="outline" size="sm" onClick={clearSignature} disabled={disabled}>
           <RotateCcw className="w-4 h-4 mr-2" />
           清除
@@ -425,7 +425,7 @@ function MobileSignaturePad({
       </div>
 
       <div className="flex justify-between items-center">
-        <p className="text-sm text-neutral-600">请用手指在上方区域签名</p>
+        <p className="text-sm text-muted-foreground">请用手指在上方区域签名</p>
         <Button variant="outline" size="sm" onClick={clearSignature} disabled={disabled}>
           <RotateCcw className="w-4 h-4 mr-2" />
           清除
@@ -653,7 +653,7 @@ export function ElectronicSignature({
 
                 {typedSignature && (
                   <div className="border rounded-lg p-4 bg-neutral-50">
-                    <p className="text-sm text-neutral-600 mb-2">签名预览：</p>
+                    <p className="text-sm text-muted-foreground mb-2">签名预览：</p>
                     <div
                       className="text-4xl text-center py-4 bg-white border rounded"
                       style={{ fontFamily: selectedFont }}
@@ -683,12 +683,12 @@ export function ElectronicSignature({
                         onChange={handleFileUpload}
                         disabled={isProcessing}
                       />
-                      <p className="text-sm text-neutral-600 mt-1">支持 JPG、PNG 格式，建议尺寸 400x200 像素</p>
+                      <p className="text-sm text-muted-foreground mt-1">支持 JPG、PNG 格式，建议尺寸 400x200 像素</p>
                     </div>
 
                     {uploadedFile && (
                       <div className="border rounded-lg p-4 bg-neutral-50">
-                        <p className="text-sm text-neutral-600 mb-2">上传的签名：</p>
+                        <p className="text-sm text-muted-foreground mb-2">上传的签名：</p>
                         <div className="bg-white border rounded p-4 text-center">
                           <img
                             src={signatureData || '/placeholder.svg'}
@@ -717,7 +717,7 @@ export function ElectronicSignature({
 
                     <div className="text-center py-8">
                       <Fingerprint className="w-16 h-16 text-neutral-400 mx-auto mb-4" />
-                      <p className="text-neutral-600">生物识别功能开发中...</p>
+                      <p className="text-muted-foreground">生物识别功能开发中...</p>
                       <Button variant="outline" className="mt-4" disabled>
                         启用生物识别
                       </Button>
@@ -745,7 +745,7 @@ export function ElectronicSignature({
 
               <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-neutral-600">签名类型：</span>
+                  <span className="text-muted-foreground">签名类型：</span>
                   <span className="font-medium">
                     {activeTab === 'handwritten'
                       ? '手写签名'
@@ -757,7 +757,7 @@ export function ElectronicSignature({
                   </span>
                 </div>
                 <div>
-                  <span className="text-neutral-600">设备类型：</span>
+                  <span className="text-muted-foreground">设备类型：</span>
                   <span className="font-medium">
                     {deviceInfo.type === 'desktop' ? '桌面端' : deviceInfo.type === 'mobile' ? '移动端' : '平板端'}
                   </span>
@@ -863,7 +863,7 @@ export function SignatureRecordViewer({
                         </Badge>
                       </div>
 
-                      <div className="text-sm text-neutral-600 space-y-1">
+                      <div className="text-sm text-muted-foreground space-y-1">
                         <div className="flex items-center space-x-2">
                           <User className="w-3 h-3" />
                           <span>签名人：{signature.userId}</span>

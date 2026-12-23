@@ -89,7 +89,7 @@ export default function SidebarSettingsPage() {
                   <span className="font-medium">桌面端</span>
                   <Badge variant="outline">≥1024px</Badge>
                 </div>
-                <ul className="text-sm text-neutral-600 space-y-1 ml-6">
+                <ul className="text-sm text-muted-foreground space-y-1 ml-6">
                   <li>• 支持悬停展开</li>
                   <li>• 智能自动收缩</li>
                   <li>• 手动切换控制</li>
@@ -102,7 +102,7 @@ export default function SidebarSettingsPage() {
                   <span className="font-medium">平板端</span>
                   <Badge variant="outline">768-1024px</Badge>
                 </div>
-                <ul className="text-sm text-neutral-600 space-y-1 ml-6">
+                <ul className="text-sm text-muted-foreground space-y-1 ml-6">
                   <li>• 默认收缩状态</li>
                   <li>• 点击展开/收缩</li>
                   <li>• 优化触摸体验</li>
@@ -115,7 +115,7 @@ export default function SidebarSettingsPage() {
                   <span className="font-medium">移动端</span>
                   <Badge variant="outline">＜768px</Badge>
                 </div>
-                <ul className="text-sm text-neutral-600 space-y-1 ml-6">
+                <ul className="text-sm text-muted-foreground space-y-1 ml-6">
                   <li>• 抽屉式导航</li>
                   <li>• 全屏遮罩</li>
                   <li>• 手势友好</li>

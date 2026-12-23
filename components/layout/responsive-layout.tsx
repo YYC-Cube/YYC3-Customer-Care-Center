@@ -3,9 +3,9 @@
  * @description 全局响应式布局：Provider + 主壳体（导航 / 头部 / 内容区）
  * @module components.layout.responsive-layout
  * @author YYC³ Team
- * @version 2.0.0
+ * @version 3.0.0
  * @created 2026-01-23
- * @updated 2026-11-18
+ * @updated 2026-12-24
  * @copyright Copyright (c) 2026 YYC³
  * @license MIT
  */
@@ -13,7 +13,8 @@
 'use client';
 
 import type React from 'react';
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   useResponsiveLayout,
   normalizeLayoutConfig,
@@ -21,6 +22,7 @@ import {
   getSidebarOffset,
   type LayoutConfig,
 } from '@/lib/responsive-layout';
+import { getActiveModule } from '@/lib/navigation-config';
 import { Sidebar } from '@/components/sidebar';
 import { Header } from '@/components/header';
 import { cn } from '@/lib/utils';
@@ -28,8 +30,15 @@ import { cn } from '@/lib/utils';
 type ContentStyles = ReturnType<typeof useResponsiveLayout>['getContentStyles'] extends () => infer T ? T : never;
 
 interface LayoutContextType {
+  activeModule: string
   sidebarCollapsed: boolean
   setSidebarCollapsed: (collapsed: boolean) => void
+  isVisuallyCollapsed: boolean
+  effectiveSidebarWidth: number
+  isHovered: boolean
+  setIsHovered: (hovered: boolean) => void
+  isPinned: boolean
+  setIsPinned: (pinned: boolean) => void
   sidebarOpen: boolean
   setSidebarOpen: (open: boolean) => void
   isMobile: boolean
@@ -81,9 +90,12 @@ interface ResponsiveLayoutProviderProps {
 }
 
 export function ResponsiveLayoutProvider({ children, initialConfig }: ResponsiveLayoutProviderProps) {
+  const pathname = usePathname() || '/';
   const [layoutConfig, setLayoutConfig] = useState<LayoutConfig>(() => normalizeLayoutConfig(initialConfig));
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isPinned, setIsPinned] = useState(false);
 
   // 客户端挂载后恢复用户配置（localStorage 在设置页写入）
   useEffect(() => {
@@ -95,9 +107,12 @@ export function ResponsiveLayoutProvider({ children, initialConfig }: Responsive
   // 所有响应式判定只调用一次 Hook，配置来源唯一
   const { isMobile, isTablet, isDesktop, getContentStyles } = useResponsiveLayout(layoutConfig);
 
-  // 移动端进入抽屉模式时关闭侧栏
+  // 移动端进入抽屉模式时关闭侧栏并清除桌面悬停态
   useEffect(() => {
-    if (isMobile) setSidebarOpen(false);
+    if (isMobile) {
+      setSidebarOpen(false);
+      setIsHovered(false);
+    }
   }, [isMobile]);
 
   const updateLayoutConfig = useCallback((config: Partial<LayoutConfig>) => {
@@ -110,8 +125,38 @@ export function ResponsiveLayoutProvider({ children, initialConfig }: Responsive
     });
   }, []);
 
+  // 活跃模块由当前 URL 唯一推导，支持直接访问、前进/后退与刷新
+  const activeModule = useMemo(() => getActiveModule(pathname), [pathname]);
+
+  // 空闲自动收缩（受 layout-config 的 autoCollapse / collapseDelay 控制）
+  useEffect(() => {
+    const { autoCollapse, collapseDelay } = layoutConfig.sidebar;
+    if (!autoCollapse || sidebarCollapsed || isPinned || isHovered) return;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const schedule = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => setSidebarCollapsed(true), Math.max(1000, collapseDelay));
+    };
+    schedule();
+    window.addEventListener('mousemove', schedule, { passive: true });
+    window.addEventListener('keydown', schedule);
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('mousemove', schedule);
+      window.removeEventListener('keydown', schedule);
+    };
+  }, [layoutConfig.sidebar.autoCollapse, layoutConfig.sidebar.collapseDelay, sidebarCollapsed, isPinned, isHovered]);
+
+  // 侧栏视觉宽度与内容区偏移共用同一计算，消除悬停展开时的遮挡
+  const isVisuallyCollapsed = !isMobile && sidebarCollapsed && !isHovered;
+  const effectiveSidebarWidth = getSidebarOffset(isMobile, isVisuallyCollapsed, layoutConfig);
+
   const value: LayoutContextType = {
+    activeModule,
     sidebarCollapsed, setSidebarCollapsed,
+    isVisuallyCollapsed, effectiveSidebarWidth,
+    isHovered, setIsHovered,
+    isPinned, setIsPinned,
     sidebarOpen, setSidebarOpen,
     isMobile, isTablet, isDesktop,
     layoutConfig, updateLayoutConfig,
@@ -135,12 +180,10 @@ export function ResponsiveLayout({
   className,
 }: ResponsiveLayoutProps) {
   const {
-    sidebarCollapsed, sidebarOpen, setSidebarOpen,
-    isMobile, layoutConfig, getContentStyles,
+    sidebarOpen, setSidebarOpen,
+    isMobile, layoutConfig, effectiveSidebarWidth,
   } = useLayoutContext();
 
-  // 侧栏宽度与视觉宽度共用同一配置，消除 w-56/w-14 与 256/64 的双源偏差
-  const sidebarWidth = getSidebarOffset(isMobile, sidebarCollapsed, layoutConfig);
   const showHeaderThisViewport = showHeader && (layoutConfig.header.showOnMobile || !isMobile);
 
   return (
@@ -148,10 +191,10 @@ export function ResponsiveLayout({
       {showSidebar && (
         <>
           <Sidebar />
-          {/* 移动端遮罩：抽屉打开时可点击关闭 */}
+          {/* 移动端遮罩：层级高于 sticky Header（z-30），低于抽屉（z-50） */}
           {isMobile && sidebarOpen && (
             <div
-              className="fixed inset-0 z-30 bg-black/50"
+              className="fixed inset-0 z-40 bg-black/50"
               aria-hidden="true"
               onClick={() => setSidebarOpen(false)}
             />
@@ -159,23 +202,32 @@ export function ResponsiveLayout({
         </>
       )}
 
-      {/* 主区域：宽度 = 100% - 侧栏宽度，避免 100% + marginLeft 造成横向溢出 */}
+      {/* 主区域：宽度 = 100% - 侧栏视觉宽度，避免悬停展开或抽屉态遮挡 */}
       <div
         className="min-h-screen transition-[margin,width] duration-300 ease-in-out"
         style={{
-          marginLeft: showSidebar ? `${sidebarWidth}px` : 0,
-          width: showSidebar ? `calc(100% - ${sidebarWidth}px)` : '100%',
+          marginLeft: showSidebar ? `${effectiveSidebarWidth}px` : 0,
+          width: showSidebar ? `calc(100% - ${effectiveSidebarWidth}px)` : '100%',
         }}
       >
         {showHeaderThisViewport && (
           <Header
             height={layoutConfig.header.height}
             sticky={layoutConfig.header.sticky}
+            showOnMobile={layoutConfig.header.showOnMobile}
             onMenuClick={showSidebar && isMobile ? () => setSidebarOpen(true) : undefined}
           />
         )}
 
-        <main className="min-h-screen w-full" style={getContentStyles()}>
+        {/* 页面内边距由各页面根节点统一提供，避免双层 padding；背景铺满首屏 */}
+        <main
+          className="w-full"
+          style={{
+            maxWidth: layoutConfig.content.centered ? `${layoutConfig.content.maxWidth}px` : '100%',
+            margin: layoutConfig.content.centered ? '0 auto' : '0',
+            minHeight: `calc(100vh - ${layoutConfig.header.height}px)`,
+          }}
+        >
           {children}
         </main>
       </div>

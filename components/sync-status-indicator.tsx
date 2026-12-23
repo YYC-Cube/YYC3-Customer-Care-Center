@@ -333,7 +333,7 @@ export function SyncStatusIndicator() {
                     <Badge className={statusInfo.color}>{statusInfo.text}</Badge>
                   </div>
 
-                  <p className="text-sm text-neutral-600">{statusInfo.description}</p>
+                  <p className="text-sm text-muted-foreground">{statusInfo.description}</p>
 
                   {syncStatus.isSyncing && syncProgress > 0 && (
                     <div className="space-y-2">
@@ -378,7 +378,7 @@ export function SyncStatusIndicator() {
                     <CheckCircle className="w-5 h-5 text-success-500" />
                     <div>
                       <p className="text-2xl font-bold text-success-600">{syncStats.completedToday}</p>
-                      <p className="text-sm text-neutral-600">今日完成</p>
+                      <p className="text-sm text-muted-foreground">今日完成</p>
                     </div>
                   </div>
                 </CardContent>
@@ -390,7 +390,7 @@ export function SyncStatusIndicator() {
                     <AlertCircle className="w-5 h-5 text-danger-500" />
                     <div>
                       <p className="text-2xl font-bold text-danger-600">{syncStats.failedToday}</p>
-                      <p className="text-sm text-neutral-600">今日失败</p>
+                      <p className="text-sm text-muted-foreground">今日失败</p>
                     </div>
                   </div>
                 </CardContent>
@@ -403,12 +403,12 @@ export function SyncStatusIndicator() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium">平均同步时间</span>
-                    <span className="text-sm text-neutral-600">{syncStats.averageSyncTime}ms</span>
+                    <span className="text-sm text-muted-foreground">{syncStats.averageSyncTime}ms</span>
                   </div>
 
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium">冲突率</span>
-                    <span className="text-sm text-neutral-600">{(syncStats.conflictRate * 100).toFixed(1)}%</span>
+                    <span className="text-sm text-muted-foreground">{(syncStats.conflictRate * 100).toFixed(1)}%</span>
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -455,7 +455,7 @@ export function SyncStatusIndicator() {
 
                   <div className="flex items-center justify-between">
                     <span className="text-sm">冲突解决策略</span>
-                    <span className="text-sm text-neutral-600">智能合并</span>
+                    <span className="text-sm text-muted-foreground">智能合并</span>
                   </div>
                 </div>
               </CardContent>
@@ -492,15 +492,15 @@ export function SyncStatusIndicator() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span>客户数据</span>
-                    <span className="text-neutral-600">智能合并</span>
+                    <span className="text-muted-foreground">智能合并</span>
                   </div>
                   <div className="flex justify-between">
                     <span>任务状态</span>
-                    <span className="text-neutral-600">客户端优先</span>
+                    <span className="text-muted-foreground">客户端优先</span>
                   </div>
                   <div className="flex justify-between">
                     <span>审批流程</span>
-                    <span className="text-neutral-600">服务器优先</span>
+                    <span className="text-muted-foreground">服务器优先</span>
                   </div>
                 </div>
               </CardContent>

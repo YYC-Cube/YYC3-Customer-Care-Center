@@ -153,7 +153,7 @@ export function TaskManagementEnhanced() {
             <EnhancedCard key={index} variant="glass">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-600 mb-1">{stat.label}</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-1">{stat.label}</p>
                   <p className="text-2xl font-bold text-neutral-800">{stat.value}</p>
                   <div className="flex items-center mt-2">
                     <TrendingUp className="w-3 h-3 text-success-500 mr-1" />
@@ -249,7 +249,7 @@ export function TaskManagementEnhanced() {
                             </Badge>
                           </div>
 
-                          <p className="text-xs text-neutral-600 line-clamp-2">{task.description}</p>
+                          <p className="text-xs text-muted-foreground line-clamp-2">{task.description}</p>
 
                           <div className="flex items-center justify-between text-xs">
                             <div className="flex items-center space-x-2">
@@ -320,16 +320,16 @@ export function TaskManagementEnhanced() {
                             </Badge>
                           </div>
 
-                          <p className="text-xs text-neutral-600 line-clamp-2">{task.description}</p>
+                          <p className="text-xs text-muted-foreground line-clamp-2">{task.description}</p>
 
                           <div className="space-y-2">
                             <div className="flex items-center justify-between text-xs">
-                              <span className="text-neutral-600">进度</span>
+                              <span className="text-muted-foreground">进度</span>
                               <span className="font-medium text-primary-600">{task.progress}%</span>
                             </div>
                             <div className="w-full bg-primary-100 rounded-full h-2">
                               <div
-                                className="bg-gradient-to-r from-primary-400 to-primary-500 h-2 rounded-full transition-all duration-500"
+                                className="bg-gradient-to-r from-primary-400 to-primary-500 h-2 rounded-full transition-all duration-300"
                                 style={{ width: `${task.progress}%` }}
                               />
                             </div>
@@ -408,7 +408,7 @@ export function TaskManagementEnhanced() {
                             <CheckCircle className="w-5 h-5 text-success-500 flex-shrink-0" />
                           </div>
 
-                          <p className="text-xs text-neutral-600 line-clamp-2">{task.description}</p>
+                          <p className="text-xs text-muted-foreground line-clamp-2">{task.description}</p>
 
                           <div className="flex items-center justify-between text-xs">
                             <div className="flex items-center space-x-2">
@@ -487,7 +487,7 @@ export function TaskManagementEnhanced() {
                           <Badge className={getStatusColor(task.status)}>{task.status}</Badge>
                         </div>
 
-                        <p className="text-sm text-neutral-600 mb-3">{task.description}</p>
+                        <p className="text-sm text-muted-foreground mb-3">{task.description}</p>
 
                         <div className="flex items-center space-x-6 text-sm text-neutral-500">
                           <div className="flex items-center">
@@ -517,11 +517,11 @@ export function TaskManagementEnhanced() {
                     <div className="flex items-center space-x-4">
                       {task.status === '进行中' && (
                         <div className="text-right">
-                          <p className="text-sm text-neutral-600 mb-1">完成进度</p>
+                          <p className="text-sm text-muted-foreground mb-1">完成进度</p>
                           <div className="flex items-center">
                             <div className="w-20 bg-primary-100 rounded-full h-2 mr-2">
                               <div
-                                className="bg-gradient-to-r from-primary-400 to-primary-500 h-2 rounded-full transition-all duration-500"
+                                className="bg-gradient-to-r from-primary-400 to-primary-500 h-2 rounded-full transition-all duration-300"
                                 style={{ width: `${task.progress}%` }}
                               />
                             </div>
@@ -607,63 +607,63 @@ export function TaskManagementEnhanced() {
             <EnhancedCard title="任务分布统计" description="按状态、优先级、负责人统计任务分布">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="text-center p-6 bg-primary-50/50 rounded-xl border border-primary-100">
-                  <div className="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+    <div className="w-16 h-16 bg-background rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Target className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="font-semibold text-neutral-800 mb-2">按状态分布</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">待开始</span>
+                      <span className="text-muted-foreground">待开始</span>
                       <span className="font-medium text-warning-600">16</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">进行中</span>
+                      <span className="text-muted-foreground">进行中</span>
                       <span className="font-medium text-primary-600">42</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">已完成</span>
+                      <span className="text-muted-foreground">已完成</span>
                       <span className="font-medium text-success-600">98</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="text-center p-6 bg-primary-50/50 rounded-xl border border-primary-100">
-                  <div className="w-16 h-16 bg-gradient-to-br from-accent-400 to-primary-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+    <div className="w-16 h-16 bg-background rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Flag className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="font-semibold text-neutral-800 mb-2">按优先级分布</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">高优先级</span>
+                      <span className="text-muted-foreground">高优先级</span>
                       <span className="font-medium text-danger-600">28</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">中优先级</span>
+                      <span className="text-muted-foreground">中优先级</span>
                       <span className="font-medium text-warning-600">89</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">低优先级</span>
+                      <span className="text-muted-foreground">低优先级</span>
                       <span className="font-medium text-success-600">39</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="text-center p-6 bg-primary-50/50 rounded-xl border border-primary-100">
-                  <div className="w-16 h-16 bg-gradient-to-br from-success-400 to-success-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+    <div className="w-16 h-16 bg-background rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Users className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="font-semibold text-neutral-800 mb-2">团队负载</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">张经理</span>
+                      <span className="text-muted-foreground">张经理</span>
                       <span className="font-medium text-primary-600">12</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">李专员</span>
+                      <span className="text-muted-foreground">李专员</span>
                       <span className="font-medium text-primary-600">8</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">王主管</span>
+                      <span className="text-muted-foreground">王主管</span>
                       <span className="font-medium text-primary-600">15</span>
                     </div>
                   </div>

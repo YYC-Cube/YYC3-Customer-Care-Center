@@ -274,7 +274,7 @@ export function PermissionDetails() {
       <div className="space-y-4">
         <div>
           <h4 className="font-medium text-neutral-700">用户信息</h4>
-          <div className="mt-2 text-sm text-neutral-600">
+          <div className="mt-2 text-sm text-muted-foreground">
             <p>姓名: {user.name}</p>
             <p>邮箱: {user.email}</p>
             <p>部门: {user.department}</p>

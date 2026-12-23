@@ -115,7 +115,7 @@ export default function APIDocumentationPage() {
       {/* 页面标题 */}
       <div className="text-center mb-8">
         <h1 className="text-3xl font-bold text-neutral-900 mb-2">API 文档</h1>
-        <p className="text-xl text-neutral-600 mb-4">言语云企业管理系统 API 接口文档</p>
+        <p className="text-xl text-muted-foreground mb-4">言语云企业管理系统 API 接口文档</p>
         <div className="flex items-center justify-center space-x-4">
           <Badge className="bg-green-100 text-green-800">REST API</Badge>
           <Badge className="bg-blue-100 text-blue-800">JSON</Badge>
@@ -166,7 +166,7 @@ export default function APIDocumentationPage() {
                         <Copy className="w-4 h-4" />
                       </Button>
                     </div>
-                    <p className="text-sm text-neutral-600 mb-2">{endpoint.description}</p>
+                    <p className="text-sm text-muted-foreground mb-2">{endpoint.description}</p>
                     <div className="flex items-center space-x-4 text-xs">
                       {endpoint.params && (
                         <div>

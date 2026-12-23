@@ -157,13 +157,13 @@ export function IntegrationModule() {
     case 'connected':
       return <CheckCircle className="w-4 h-4 text-success-600" />;
     case 'disconnected':
-      return <Clock className="w-4 h-4 text-neutral-600" />;
+      return <Clock className="w-4 h-4 text-muted-foreground" />;
     case 'error':
       return <AlertTriangle className="w-4 h-4 text-danger-600" />;
     case 'pending':
       return <Clock className="w-4 h-4 text-warning-600" />;
     default:
-      return <Clock className="w-4 h-4 text-neutral-600" />;
+      return <Clock className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -180,14 +180,14 @@ export function IntegrationModule() {
   const totalDataPoints = integrations.reduce((sum, i) => sum + i.dataPoints, 0);
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-danger-50 via-accent-50 to-accent-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <Zap className="w-8 h-8 mr-3 text-danger-600" />
             集成管理中心
           </h1>
-          <p className="text-neutral-600 mt-2">第三方服务集成和API管理</p>
+          <p className="text-muted-foreground mt-2">第三方服务集成和API管理</p>
         </div>
         <div className="flex space-x-2">
           <Button
@@ -206,7 +206,7 @@ export function IntegrationModule() {
 
       {/* 集成概览统计 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总集成数</CardTitle>
             <Zap className="h-4 w-4 text-danger-600" />
@@ -217,7 +217,7 @@ export function IntegrationModule() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">已连接</CardTitle>
             <CheckCircle className="h-4 w-4 text-danger-600" />
@@ -228,7 +228,7 @@ export function IntegrationModule() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">异常服务</CardTitle>
             <AlertTriangle className="h-4 w-4 text-danger-600" />
@@ -239,7 +239,7 @@ export function IntegrationModule() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">数据同步</CardTitle>
             <Database className="h-4 w-4 text-danger-600" />
@@ -252,7 +252,7 @@ export function IntegrationModule() {
       </div>
 
       {/* 集成管理详情 */}
-      <Card className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-danger-700">
             <Settings className="w-5 h-5 mr-2" />
@@ -294,7 +294,7 @@ export function IntegrationModule() {
                 {filteredIntegrations.map((integration) => (
                   <Card
                     key={integration.id}
-                    className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                    className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardHeader>
                       <div className="flex items-center justify-between">
@@ -361,7 +361,7 @@ export function IntegrationModule() {
                   .map((integration) => (
                     <Card
                       key={integration.id}
-                      className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                      className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
                     >
                       <CardHeader>
                         <div className="flex items-center justify-between">
@@ -405,7 +405,7 @@ export function IntegrationModule() {
                   .map((integration) => (
                     <Card
                       key={integration.id}
-                      className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                      className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
                     >
                       <CardContent className="p-4">
                         <div className="flex justify-between items-start">
@@ -440,7 +440,7 @@ export function IntegrationModule() {
             </TabsContent>
 
             <TabsContent value="settings" className="space-y-4">
-              <Card className="border-l-4 border-l-danger-500 bg-white/80 backdrop-blur-sm shadow-sm">
+              <Card className="border-l-4 border-l-danger-500 bg-card/80 backdrop-blur-sm shadow-sm">
                 <CardHeader>
                   <CardTitle className="text-danger-700">全局集成设置</CardTitle>
                   <CardDescription>配置集成服务的全局参数和安全设置</CardDescription>

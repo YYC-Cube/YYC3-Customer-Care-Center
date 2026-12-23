@@ -156,7 +156,7 @@ export function TimeTracker({ taskId, taskName, onTimeUpdate }: TimeTrackerProps
           {/* 时间显示 */}
           <div className="space-y-2">
             <div className="text-6xl font-mono font-bold text-neutral-800 tracking-wider">{formatTime(currentTime)}</div>
-            <div className="flex items-center justify-center space-x-2 text-sm text-neutral-600">
+            <div className="flex items-center justify-center space-x-2 text-sm text-muted-foreground">
               <Clock className="w-4 h-4" />
               <span>当前计时</span>
             </div>
@@ -196,17 +196,17 @@ export function TimeTracker({ taskId, taskName, onTimeUpdate }: TimeTrackerProps
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-primary-100">
             <div className="text-center">
               <div className="text-2xl font-bold text-neutral-800">{formatTime(totalTime)}</div>
-              <div className="text-sm text-neutral-600">总计时间</div>
+              <div className="text-sm text-muted-foreground">总计时间</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold text-neutral-800">{timeEntries.length}</div>
-              <div className="text-sm text-neutral-600">时间记录</div>
+              <div className="text-sm text-muted-foreground">时间记录</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold text-neutral-800">
                 {timeEntries.length > 0 ? formatTime(Math.floor(totalTime / timeEntries.length)) : '00:00:00'}
               </div>
-              <div className="text-sm text-neutral-600">平均时长</div>
+              <div className="text-sm text-muted-foreground">平均时长</div>
             </div>
           </div>
         </div>
@@ -312,7 +312,7 @@ export function TimeTracker({ taskId, taskName, onTimeUpdate }: TimeTrackerProps
                           {entry.category}
                         </Badge>
                       </div>
-                      <div className="text-sm text-neutral-600">
+                      <div className="text-sm text-muted-foreground">
                         {entry.startTime.toLocaleString()} - {entry.endTime?.toLocaleString()}
                       </div>
                       {entry.description && <div className="text-sm text-neutral-500 mt-1">{entry.description}</div>}

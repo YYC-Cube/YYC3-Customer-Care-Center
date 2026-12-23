@@ -187,18 +187,18 @@ export function BudgetManagement() {
   const getVarianceColor = (variance: number) => {
     if (variance > 0) return 'text-danger-600';
     if (variance < 0) return 'text-success-600';
-    return 'text-neutral-600';
+    return 'text-muted-foreground';
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-success-50 via-success-50 to-success-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <Target className="w-8 h-8 mr-3 text-success-600" />
             预算管理
           </h1>
-          <p className="text-neutral-600 mt-2">企业预算规划、执行监控与分析</p>
+          <p className="text-muted-foreground mt-2">企业预算规划、执行监控与分析</p>
         </div>
         <div className="flex space-x-2">
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
@@ -239,29 +239,29 @@ export function BudgetManagement() {
 
       {/* 预算概览卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总预算</CardTitle>
             <Target className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-700">¥{budgetStats.totalBudget.toLocaleString()}</div>
-            <p className="text-xs text-neutral-600">本季度预算总额</p>
+            <p className="text-xs text-muted-foreground">本季度预算总额</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">实际支出</CardTitle>
             <DollarSign className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-700">¥{budgetStats.totalActual.toLocaleString()}</div>
-            <p className="text-xs text-neutral-600">使用率 {(budgetStats.utilizationRate * 100).toFixed(1)}%</p>
+            <p className="text-xs text-muted-foreground">使用率 {(budgetStats.utilizationRate * 100).toFixed(1)}%</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">预算差异</CardTitle>
             {budgetStats.totalVariance >= 0 ? (
@@ -274,31 +274,31 @@ export function BudgetManagement() {
             <div className={`text-2xl font-bold ${getVarianceColor(budgetStats.totalVariance)}`}>
               {budgetStats.totalVariance >= 0 ? '+' : ''}¥{budgetStats.totalVariance.toLocaleString()}
             </div>
-            <p className="text-xs text-neutral-600">
+            <p className="text-xs text-muted-foreground">
               {((budgetStats.totalVariance / budgetStats.totalBudget) * 100).toFixed(1)}% 差异
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">超预算项目</CardTitle>
             <AlertTriangle className="h-4 w-4 text-danger-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-danger-600">{budgetStats.overBudgetCount}</div>
-            <p className="text-xs text-neutral-600">需要关注的项目</p>
+            <p className="text-xs text-muted-foreground">需要关注的项目</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">正常项目</CardTitle>
             <CheckCircle className="h-4 w-4 text-success-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success-600">{budgetStats.onTrackCount}</div>
-            <p className="text-xs text-neutral-600">执行良好的项目</p>
+            <p className="text-xs text-muted-foreground">执行良好的项目</p>
           </CardContent>
         </Card>
       </div>
@@ -314,7 +314,7 @@ export function BudgetManagement() {
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* 预算执行进度 */}
-            <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+            <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
               <CardHeader>
                 <CardTitle className="text-success-700">预算执行进度</CardTitle>
                 <CardDescription>各类别预算使用情况</CardDescription>
@@ -330,7 +330,7 @@ export function BudgetManagement() {
                     </div>
                     <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-300"
                         style={{ width: `${Math.min((item.actualAmount / item.budgetAmount) * 100, 100)}%` }}
                       ></div>
                     </div>
@@ -344,7 +344,7 @@ export function BudgetManagement() {
             </Card>
 
             {/* 预算分布图 */}
-            <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+            <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
               <CardHeader>
                 <CardTitle className="text-success-700">预算分布</CardTitle>
                 <CardDescription>各类别预算占比</CardDescription>
@@ -369,7 +369,7 @@ export function BudgetManagement() {
                         </div>
                         <div className="w-full bg-neutral-200 rounded-full h-2">
                           <div
-                            className="bg-gradient-to-r from-success-400 to-success-600 h-2 rounded-full transition-all duration-500"
+                            className="bg-gradient-to-r from-success-400 to-success-600 h-2 rounded-full transition-all duration-300"
                             style={{ width: `${percentage}%` }}
                           ></div>
                         </div>
@@ -384,7 +384,7 @@ export function BudgetManagement() {
         </TabsContent>
 
         <TabsContent value="details" className="space-y-6">
-          <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="text-success-700">预算明细</CardTitle>
               <CardDescription>详细的预算执行情况</CardDescription>
@@ -445,7 +445,7 @@ export function BudgetManagement() {
         </TabsContent>
 
         <TabsContent value="alerts" className="space-y-6">
-          <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="text-success-700">预算预警</CardTitle>
               <CardDescription>实时监控预算异常情况</CardDescription>
@@ -486,7 +486,7 @@ export function BudgetManagement() {
         </TabsContent>
 
         <TabsContent value="forecast" className="space-y-6">
-          <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+          <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
             <CardHeader>
               <CardTitle className="text-success-700">预算预测</CardTitle>
               <CardDescription>基于历史数据的预算趋势分析</CardDescription>

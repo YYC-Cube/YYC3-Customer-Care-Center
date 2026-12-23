@@ -145,7 +145,7 @@ export function FinanceChart() {
               {budgetData.map((item, index) => (
                 <div key={index} className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span className="text-neutral-600">{item.name}</span>
+                    <span className="text-muted-foreground">{item.name}</span>
                     <span className="font-medium">{item.value}%</span>
                   </div>
                   <div className="w-full bg-neutral-200 rounded-full h-2">

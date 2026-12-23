@@ -96,7 +96,7 @@ export function OKRManagement() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-primary-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -104,7 +104,7 @@ export function OKRManagement() {
             <Target className="w-8 h-8 mr-3 text-primary-600" />
             OKR目标管理
           </h1>
-          <p className="text-neutral-600 mt-2">目标与关键结果管理系统</p>
+          <p className="text-muted-foreground mt-2">目标与关键结果管理系统</p>
         </div>
         <div className="flex space-x-3">
           <Button
@@ -123,18 +123,18 @@ export function OKRManagement() {
 
       {/* OKR概览卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总目标数</CardTitle>
             <Target className="h-4 w-4 text-primary-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-primary-700">{okrs.length}</div>
-            <p className="text-xs text-neutral-600">本季度目标</p>
+            <p className="text-xs text-muted-foreground">本季度目标</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">正常进行</CardTitle>
             <CheckCircle className="h-4 w-4 text-success-600" />
@@ -143,11 +143,11 @@ export function OKRManagement() {
             <div className="text-2xl font-bold text-success-700">
               {okrs.filter((okr) => okr.status === 'on-track').length}
             </div>
-            <p className="text-xs text-neutral-600">达标目标</p>
+            <p className="text-xs text-muted-foreground">达标目标</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">平均进度</CardTitle>
             <TrendingUp className="h-4 w-4 text-primary-600" />
@@ -156,24 +156,24 @@ export function OKRManagement() {
             <div className="text-2xl font-bold text-primary-700">
               {Math.round(okrs.reduce((sum, okr) => sum + okr.progress, 0) / okrs.length)}%
             </div>
-            <p className="text-xs text-neutral-600">整体完成度</p>
+            <p className="text-xs text-muted-foreground">整体完成度</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">团队参与</CardTitle>
             <Users className="h-4 w-4 text-primary-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-primary-700">12</div>
-            <p className="text-xs text-neutral-600">参与团队数</p>
+            <p className="text-xs text-muted-foreground">参与团队数</p>
           </CardContent>
         </Card>
       </div>
 
       {/* OKR详细管理 */}
-      <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-primary-700">
             <Target className="w-5 h-5 mr-2" />
@@ -222,7 +222,7 @@ export function OKRManagement() {
                   <div className="space-y-4">
                     <div className="w-full h-3 bg-neutral-200 rounded-full overflow-hidden">
                       <div
-                        className={`h-full bg-gradient-to-r ${getProgressColor(okr.progress)} rounded-full transition-all duration-500`}
+                        className={`h-full bg-gradient-to-r ${getProgressColor(okr.progress)} rounded-full transition-all duration-300`}
                         style={{ width: `${okr.progress}%` }}
                       ></div>
                     </div>
@@ -233,11 +233,11 @@ export function OKRManagement() {
                         <div key={index} className="space-y-2">
                           <div className="flex justify-between items-center">
                             <span className="text-sm font-medium">{kr.description}</span>
-                            <span className="text-sm text-neutral-600">{kr.progress}%</span>
+                            <span className="text-sm text-muted-foreground">{kr.progress}%</span>
                           </div>
                           <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-500"
+                              className="h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-300"
                               style={{ width: `${kr.progress}%` }}
                             ></div>
                           </div>
@@ -262,7 +262,7 @@ export function OKRManagement() {
                 ].map((team, index) => (
                   <Card
                     key={index}
-                    className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                    className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                   >
                     <CardHeader>
                       <CardTitle className="text-base text-primary-700">{team.team}</CardTitle>
@@ -282,7 +282,7 @@ export function OKRManagement() {
                         </div>
                         <div className="w-full h-3 bg-neutral-200 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-500"
+                            className="h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-300"
                             style={{ width: `${team.avgScore * 10}%` }}
                           ></div>
                         </div>
@@ -295,7 +295,7 @@ export function OKRManagement() {
 
             <TabsContent value="progress" className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-base text-primary-700">整体进度</CardTitle>
                   </CardHeader>
@@ -303,14 +303,14 @@ export function OKRManagement() {
                     <div className="text-center">
                       <div className="text-3xl font-bold text-primary-600 mb-2">75%</div>
                       <div className="w-full h-4 bg-neutral-200 rounded-full overflow-hidden">
-                        <div className="w-3/4 h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-500"></div>
+                        <div className="w-3/4 h-full bg-gradient-to-r from-primary-400 to-primary-500 rounded-full transition-all duration-300"></div>
                       </div>
-                      <p className="text-sm text-neutral-600 mt-2">季度目标完成度</p>
+                      <p className="text-sm text-muted-foreground mt-2">季度目标完成度</p>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-base text-primary-700">风险目标</CardTitle>
                   </CardHeader>
@@ -332,7 +332,7 @@ export function OKRManagement() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-base text-primary-700">关键里程碑</CardTitle>
                   </CardHeader>
@@ -365,7 +365,7 @@ export function OKRManagement() {
                 ].map((review, index) => (
                   <Card
                     key={index}
-                    className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                    className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-start">
@@ -377,7 +377,7 @@ export function OKRManagement() {
                             </Badge>
                             <span className="text-lg font-bold text-success-600">{review.score}/10</span>
                           </div>
-                          <p className="text-sm text-neutral-600">{review.highlights}</p>
+                          <p className="text-sm text-muted-foreground">{review.highlights}</p>
                         </div>
                         <Button
                           variant="outline"

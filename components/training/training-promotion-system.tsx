@@ -445,28 +445,28 @@ export function TrainingPromotionSystem() {
           <CardContent className="p-6 text-center">
             <Megaphone className="w-8 h-8 mx-auto mb-2 text-warning-600" />
             <p className="text-2xl font-bold">{campaigns.length}</p>
-            <p className="text-sm text-neutral-600">总活动数</p>
+            <p className="text-sm text-muted-foreground">总活动数</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Zap className="w-8 h-8 mx-auto mb-2 text-success-600" />
             <p className="text-2xl font-bold">{campaigns.filter((c) => c.status === 'active').length}</p>
-            <p className="text-sm text-neutral-600">进行中</p>
+            <p className="text-sm text-muted-foreground">进行中</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Users className="w-8 h-8 mx-auto mb-2 text-primary-600" />
             <p className="text-2xl font-bold">{participants.length}</p>
-            <p className="text-sm text-neutral-600">总参与人数</p>
+            <p className="text-sm text-muted-foreground">总参与人数</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Trophy className="w-8 h-8 mx-auto mb-2 text-accent-600" />
             <p className="text-2xl font-bold">{participants.filter((p) => p.completed).length}</p>
-            <p className="text-sm text-neutral-600">完成人数</p>
+            <p className="text-sm text-muted-foreground">完成人数</p>
           </CardContent>
         </Card>
         <Card>
@@ -477,7 +477,7 @@ export function TrainingPromotionSystem() {
                 ? (campaigns.reduce((sum, c) => sum + c.metrics.satisfaction, 0) / campaigns.length).toFixed(1)
                 : '0'}
             </p>
-            <p className="text-sm text-neutral-600">平均满意度</p>
+            <p className="text-sm text-muted-foreground">平均满意度</p>
           </CardContent>
         </Card>
       </div>
@@ -512,19 +512,19 @@ export function TrainingPromotionSystem() {
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <p className="text-neutral-600">开始时间</p>
+                      <p className="text-muted-foreground">开始时间</p>
                       <p className="font-medium">{campaign.startDate.toLocaleDateString('zh-CN')}</p>
                     </div>
                     <div>
-                      <p className="text-neutral-600">结束时间</p>
+                      <p className="text-muted-foreground">结束时间</p>
                       <p className="font-medium">{campaign.endDate.toLocaleDateString('zh-CN')}</p>
                     </div>
                     <div>
-                      <p className="text-neutral-600">参与人数</p>
+                      <p className="text-muted-foreground">参与人数</p>
                       <p className="font-medium">{campaign.metrics.participants}</p>
                     </div>
                     <div>
-                      <p className="text-neutral-600">完成率</p>
+                      <p className="text-muted-foreground">完成率</p>
                       <p className="font-medium">{campaign.metrics.completionRate.toFixed(1)}%</p>
                     </div>
                   </div>
@@ -719,7 +719,7 @@ export function TrainingPromotionSystem() {
                         </Avatar>
                         <div>
                           <h3 className="font-semibold">{participant.userName}</h3>
-                          <p className="text-sm text-neutral-600">{campaign?.title}</p>
+                          <p className="text-sm text-muted-foreground">{campaign?.title}</p>
                           <div className="flex items-center space-x-4 text-sm text-neutral-500 mt-1">
                             <span className="flex items-center">
                               <Calendar className="w-4 h-4 mr-1" />

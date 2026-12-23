@@ -198,7 +198,7 @@ export function TaskManagement() {
   const urgentTasks = tasks.filter((t) => t.priority === 'urgent').length;
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-warning-50 via-warning-50 to-warning-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -206,7 +206,7 @@ export function TaskManagement() {
             <CheckSquare className="w-8 h-8 mr-3 text-warning-600" />
             任务管理
           </h1>
-          <p className="text-neutral-600 mt-2">智能任务分配和进度跟踪系统</p>
+          <p className="text-muted-foreground mt-2">智能任务分配和进度跟踪系统</p>
         </div>
         <div className="flex space-x-3">
           <Button
@@ -293,53 +293,53 @@ export function TaskManagement() {
 
       {/* 统计概览 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总任务数</CardTitle>
             <CheckSquare className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">{totalTasks}</div>
-            <p className="text-xs text-neutral-600">本月新增 +8</p>
+            <p className="text-xs text-muted-foreground">本月新增 +8</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">已完成</CardTitle>
             <CheckCircle className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">{completedTasks}</div>
-            <p className="text-xs text-neutral-600">完成率 {Math.round((completedTasks / totalTasks) * 100)}%</p>
+            <p className="text-xs text-muted-foreground">完成率 {Math.round((completedTasks / totalTasks) * 100)}%</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">进行中</CardTitle>
             <Play className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">{inProgressTasks}</div>
-            <p className="text-xs text-neutral-600">正在执行的任务</p>
+            <p className="text-xs text-muted-foreground">正在执行的任务</p>
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">紧急任务</CardTitle>
             <AlertTriangle className="h-4 w-4 text-warning-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-warning-700">{urgentTasks}</div>
-            <p className="text-xs text-neutral-600">需要立即处理</p>
+            <p className="text-xs text-muted-foreground">需要立即处理</p>
           </CardContent>
         </Card>
       </div>
 
       {/* 搜索和筛选 */}
-      <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
@@ -382,7 +382,7 @@ export function TaskManagement() {
       </Card>
 
       {/* 任务列表 */}
-      <Card className="border-l-4 border-l-warning-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-warning-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-warning-700">
             <CheckSquare className="w-5 h-5 mr-2" />
@@ -400,7 +400,7 @@ export function TaskManagement() {
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex-1">
                     <h3 className="font-bold text-neutral-900 text-lg">{task.title}</h3>
-                    <p className="text-neutral-600 mt-1">{task.description}</p>
+                    <p className="text-muted-foreground mt-1">{task.description}</p>
                     <div className="flex items-center space-x-4 mt-3 text-sm text-neutral-500">
                       <div className="flex items-center">
                         <User className="w-4 h-4 mr-1" />
@@ -425,12 +425,12 @@ export function TaskManagement() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
-                      <span className="text-neutral-600">进度</span>
+                      <span className="text-muted-foreground">进度</span>
                       <span className="font-medium">{task.progress}%</span>
                     </div>
                     <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                       <div
-                        className={`h-full bg-gradient-to-r ${getProgressColor(task.progress)} rounded-full transition-all duration-500`}
+                        className={`h-full bg-gradient-to-r ${getProgressColor(task.progress)} rounded-full transition-all duration-300`}
                         style={{ width: `${task.progress}%` }}
                       ></div>
                     </div>

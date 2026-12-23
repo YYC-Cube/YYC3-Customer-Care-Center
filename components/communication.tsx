@@ -358,15 +358,15 @@ export function Communication() {
   }, [currentMessages]);
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-neutral-50 via-primary-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面标题 */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-800 flex items-center">
+          <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
             <MessageSquare className="w-8 h-8 mr-3 text-primary-600" />
             沟通协作
           </h1>
-          <p className="text-neutral-600 mt-1">团队协作，高效沟通</p>
+          <p className="text-muted-foreground mt-1">团队协作，高效沟通</p>
         </div>
         <div className="flex items-center space-x-3">
           <Button variant="outline" size="sm">
@@ -386,7 +386,7 @@ export function Communication() {
 
       {/* 统计概览 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <MessageSquare className="w-5 h-5 mr-2 text-primary-600" />
@@ -401,7 +401,7 @@ export function Communication() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Users className="w-5 h-5 mr-2 text-success-600" />
@@ -416,7 +416,7 @@ export function Communication() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <MessageSquare className="w-5 h-5 mr-2 text-accent-600" />
@@ -431,7 +431,7 @@ export function Communication() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Clock className="w-5 h-5 mr-2 text-warning-600" />
@@ -448,7 +448,7 @@ export function Communication() {
       {/* 主要内容区域 */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 h-[600px]">
         {/* 聊天列表 */}
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">消息列表</CardTitle>
             <div className="relative">
@@ -490,7 +490,7 @@ export function Communication() {
                           <span className="text-xs text-neutral-500">{formatTime(room.lastMessageTime)}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <p className="text-sm text-neutral-600 truncate">{room.lastMessage}</p>
+                          <p className="text-sm text-muted-foreground truncate">{room.lastMessage}</p>
                           {room.unreadCount > 0 && (
                             <Badge className="bg-danger-500 text-white text-xs min-w-[20px] h-5 flex items-center justify-center">
                               {room.unreadCount}
@@ -507,7 +507,7 @@ export function Communication() {
         </Card>
 
         {/* 聊天窗口 */}
-        <Card className="lg:col-span-2 bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="lg:col-span-2 bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           {activeChat ? (
             <>
               <CardHeader className="pb-3 border-b">
@@ -521,7 +521,7 @@ export function Communication() {
                     </Avatar>
                     <div>
                       <h3 className="font-medium text-neutral-800">{currentChat?.name}</h3>
-                      <p className="text-sm text-neutral-600">
+                      <p className="text-sm text-muted-foreground">
                         {currentChat?.type === 'group'
                           ? `${currentChat.members.length} 名成员`
                           : currentChat?.isOnline
@@ -615,7 +615,7 @@ export function Communication() {
         </Card>
 
         {/* 信息面板 */}
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <Tabs defaultValue="online" className="h-full">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="online">在线用户</TabsTrigger>
@@ -642,7 +642,7 @@ export function Communication() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-medium text-neutral-800 text-sm truncate">{user.name}</h4>
-                        <p className="text-xs text-neutral-600 truncate">{user.department}</p>
+                        <p className="text-xs text-muted-foreground truncate">{user.department}</p>
                         <p className="text-xs text-neutral-500">{getStatusText(user.status)}</p>
                       </div>
                     </div>
@@ -675,7 +675,7 @@ export function Communication() {
                               : '一般'}
                         </Badge>
                       </div>
-                      <p className="text-xs text-neutral-600 mb-2">{announcement.content}</p>
+                      <p className="text-xs text-muted-foreground mb-2">{announcement.content}</p>
                       <div className="flex items-center justify-between text-xs text-neutral-500">
                         <span>{announcement.author}</span>
                         <span>{formatTime(announcement.timestamp)}</span>
@@ -691,7 +691,7 @@ export function Communication() {
 
       {/* 快速操作区域 */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Video className="w-5 h-5 mr-2 text-primary-600" />
@@ -699,7 +699,7 @@ export function Communication() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-neutral-600 mb-4">快速发起或加入视频会议</p>
+            <p className="text-sm text-muted-foreground mb-4">快速发起或加入视频会议</p>
             <div className="space-y-2">
               <Button className="w-full bg-gradient-to-r from-primary-500 to-primary-600">
                 <Video className="w-4 h-4 mr-2" />
@@ -713,7 +713,7 @@ export function Communication() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <FileText className="w-5 h-5 mr-2 text-success-600" />
@@ -721,7 +721,7 @@ export function Communication() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-neutral-600 mb-4">创建和协作编辑文档</p>
+            <p className="text-sm text-muted-foreground mb-4">创建和协作编辑文档</p>
             <div className="space-y-2">
               <Button className="w-full bg-gradient-to-r from-success-500 to-success-600">
                 <Plus className="w-4 h-4 mr-2" />
@@ -735,7 +735,7 @@ export function Communication() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center">
               <Users className="w-5 h-5 mr-2 text-accent-600" />
@@ -743,7 +743,7 @@ export function Communication() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-neutral-600 mb-4">管理团队成员和权限</p>
+            <p className="text-sm text-muted-foreground mb-4">管理团队成员和权限</p>
             <div className="space-y-2">
               <Button className="w-full bg-gradient-to-r from-accent-500 to-accent-600">
                 <Plus className="w-4 h-4 mr-2" />

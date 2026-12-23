@@ -220,7 +220,7 @@ export function ErrorNotificationSystem({ notifications, onDismiss, onClearAll }
         {notifications.length > 3 && (
           <Card className="border-neutral-200 bg-neutral-50">
             <CardContent className="p-3 text-center">
-              <p className="text-xs text-neutral-600">还有 {notifications.length - 3} 个通知</p>
+              <p className="text-xs text-muted-foreground">还有 {notifications.length - 3} 个通知</p>
               <Button size="sm" variant="ghost" onClick={onClearAll} className="mt-1 h-6 text-xs">
                 清除所有
               </Button>

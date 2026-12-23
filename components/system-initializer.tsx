@@ -170,7 +170,7 @@ export function SystemInitializer() {
     case 'critical':
       return 'text-danger-600';
     default:
-      return 'text-neutral-600';
+      return 'text-muted-foreground';
     }
   };
 
@@ -306,7 +306,7 @@ export function SystemInitializer() {
   return (
     <div className="space-y-6">
       {/* 控制面板 */}
-      <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+      <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
@@ -337,7 +337,7 @@ export function SystemInitializer() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium">总体进度</span>
-                <span className="text-sm text-neutral-600">{Math.round(overallProgress)}%</span>
+                <span className="text-sm text-muted-foreground">{Math.round(overallProgress)}%</span>
               </div>
               <Progress value={overallProgress} className="h-2" />
             </div>
@@ -357,7 +357,7 @@ export function SystemInitializer() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 初始化步骤 */}
-        <Card className="lg:col-span-2 bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+        <Card className="lg:col-span-2 bg-card/80 backdrop-blur-sm border-0 shadow-lg">
           <CardHeader>
             <CardTitle className="flex items-center">
               <Database className="w-5 h-5 mr-2 text-success-600" />
@@ -412,7 +412,7 @@ export function SystemInitializer() {
                                     : '已跳过'}
                           </Badge>
                         </div>
-                        <p className="text-sm text-neutral-600 mb-2">{step.description}</p>
+                        <p className="text-sm text-muted-foreground mb-2">{step.description}</p>
 
                         {step.dependencies && step.dependencies.length > 0 && (
                           <div className="text-xs text-neutral-500 mb-2">依赖: {step.dependencies.join(', ')}</div>
@@ -421,8 +421,8 @@ export function SystemInitializer() {
                         {step.status === 'running' || step.progress > 0 ? (
                           <div className="space-y-1">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs text-neutral-600">进度</span>
-                              <span className="text-xs text-neutral-600">{step.progress}%</span>
+                              <span className="text-xs text-muted-foreground">进度</span>
+                              <span className="text-xs text-muted-foreground">{step.progress}%</span>
                             </div>
                             <Progress value={step.progress} className="h-1" />
                           </div>
@@ -453,7 +453,7 @@ export function SystemInitializer() {
         {/* 系统资源和日志 */}
         <div className="space-y-6">
           {/* 系统资源 */}
-          <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+          <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center">
                 <Server className="w-5 h-5 mr-2 text-accent-600" />
@@ -470,7 +470,7 @@ export function SystemInitializer() {
                         <div className={getResourceColor(resource.status)}>{getResourceIcon(resource.type)}</div>
                         <span className="text-sm font-medium">{resource.name}</span>
                       </div>
-                      <span className="text-sm text-neutral-600">
+                      <span className="text-sm text-muted-foreground">
                         {resource.type === 'memory'
                           ? `${resource.usage.toFixed(1)}GB / ${resource.total}GB`
                           : resource.type === 'disk'
@@ -493,7 +493,7 @@ export function SystemInitializer() {
           </Card>
 
           {/* 初始化日志 */}
-          <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+          <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center">
                 <Zap className="w-5 h-5 mr-2 text-warning-600" />
@@ -529,7 +529,7 @@ export function SystemInitializer() {
       </div>
 
       {/* 快捷操作 */}
-      <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg">
+      <Card className="bg-card/80 backdrop-blur-sm border-0 shadow-lg">
         <CardHeader>
           <CardTitle className="text-base">快捷操作</CardTitle>
           <CardDescription>常用系统管理操作</CardDescription>

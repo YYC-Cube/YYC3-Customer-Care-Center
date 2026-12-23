@@ -12,9 +12,9 @@
 
 export default function ChatLoading() {
   return (
-    <div className="flex h-screen bg-gradient-to-br from-neutral-50 via-primary-50 to-primary-50">
+    <div className="p-6 flex gap-6 bg-background">
       {/* 左侧聊天列表骨架 */}
-      <div className="w-80 border-r bg-white/80 backdrop-blur-sm">
+      <div className="w-80 border-r bg-card/80 backdrop-blur-sm">
         {/* 搜索框骨架 */}
         <div className="p-4 border-b">
           <div className="h-10 bg-neutral-200 rounded-lg animate-pulse"></div>
@@ -40,7 +40,7 @@ export default function ChatLoading() {
       {/* 右侧聊天区域骨架 */}
       <div className="flex-1 flex flex-col">
         {/* 聊天头部骨架 */}
-        <div className="p-4 border-b bg-white/80 backdrop-blur-sm">
+        <div className="p-4 border-b bg-card/80 backdrop-blur-sm">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-neutral-200 rounded-full animate-pulse"></div>
             <div className="space-y-2">
@@ -69,7 +69,7 @@ export default function ChatLoading() {
         </div>
 
         {/* 输入区域骨架 */}
-        <div className="p-4 border-t bg-white/80 backdrop-blur-sm">
+        <div className="p-4 border-t bg-card/80 backdrop-blur-sm">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-neutral-200 rounded animate-pulse"></div>
             <div className="flex-1 h-10 bg-neutral-200 rounded-lg animate-pulse"></div>

@@ -488,28 +488,28 @@ export function IntelligentReportGenerator() {
           <CardContent className="p-6 text-center">
             <FileText className="w-8 h-8 mx-auto mb-2 text-primary-600" />
             <p className="text-2xl font-bold">{templates.length}</p>
-            <p className="text-sm text-neutral-600">报表模板</p>
+            <p className="text-sm text-muted-foreground">报表模板</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <Zap className="w-8 h-8 mx-auto mb-2 text-success-600" />
             <p className="text-2xl font-bold">{templates.filter((t) => t.isActive).length}</p>
-            <p className="text-sm text-neutral-600">活跃模板</p>
+            <p className="text-sm text-muted-foreground">活跃模板</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <BarChart3 className="w-8 h-8 mx-auto mb-2 text-accent-600" />
             <p className="text-2xl font-bold">{generatedReports.length}</p>
-            <p className="text-sm text-neutral-600">生成报表</p>
+            <p className="text-sm text-muted-foreground">生成报表</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6 text-center">
             <TrendingUp className="w-8 h-8 mx-auto mb-2 text-warning-600" />
             <p className="text-2xl font-bold">{generatedReports.filter((r) => r.status === 'completed').length}</p>
-            <p className="text-sm text-neutral-600">已完成</p>
+            <p className="text-sm text-muted-foreground">已完成</p>
           </CardContent>
         </Card>
       </div>
@@ -588,19 +588,19 @@ export function IntelligentReportGenerator() {
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <p className="text-neutral-600">报表类型</p>
+                      <p className="text-muted-foreground">报表类型</p>
                       <p className="font-medium">{getTypeLabel(template.type)}</p>
                     </div>
                     <div>
-                      <p className="text-neutral-600">生成频率</p>
+                      <p className="text-muted-foreground">生成频率</p>
                       <p className="font-medium">{getFrequencyLabel(template.frequency)}</p>
                     </div>
                     <div>
-                      <p className="text-neutral-600">使用次数</p>
+                      <p className="text-muted-foreground">使用次数</p>
                       <p className="font-medium">{template.usage}</p>
                     </div>
                     <div>
-                      <p className="text-neutral-600">最后生成</p>
+                      <p className="text-muted-foreground">最后生成</p>
                       <p className="font-medium">{template.lastGenerated?.toLocaleDateString('zh-CN') || '未生成'}</p>
                     </div>
                   </div>
@@ -668,7 +668,7 @@ export function IntelligentReportGenerator() {
                       </div>
                       <div>
                         <h3 className="font-semibold">{report.name}</h3>
-                        <div className="flex items-center space-x-4 text-sm text-neutral-600 mt-1">
+                        <div className="flex items-center space-x-4 text-sm text-muted-foreground mt-1">
                           <span className="flex items-center">
                             <Calendar className="w-4 h-4 mr-1" />
                             {report.generatedAt.toLocaleString('zh-CN')}
@@ -702,7 +702,7 @@ export function IntelligentReportGenerator() {
                         {report.status === 'generating' && (
                           <div className="flex items-center space-x-2">
                             <div className="w-4 h-4 border-2 border-primary-600 border-t-transparent rounded-full animate-spin" />
-                            <span className="text-sm text-neutral-600">生成中...</span>
+                            <span className="text-sm text-muted-foreground">生成中...</span>
                           </div>
                         )}
                       </div>
@@ -798,14 +798,14 @@ export function IntelligentReportGenerator() {
                   <div key={source.source} className="space-y-2">
                     <div className="flex justify-between items-center">
                       <span className="font-medium">{source.source}</span>
-                      <div className="flex items-center space-x-4 text-sm text-neutral-600">
+                      <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                         <span>使用率: {source.usage}%</span>
                         <span>报表数: {source.reports}</span>
                       </div>
                     </div>
                     <div className="w-full bg-neutral-200 rounded-full h-2">
                       <div
-                        className="bg-primary-600 h-2 rounded-full transition-all duration-500"
+                        className="bg-primary-600 h-2 rounded-full transition-all duration-300"
                         style={{ width: `${source.usage}%` }}
                       />
                     </div>

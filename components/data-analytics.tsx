@@ -109,7 +109,7 @@ export function DataAnalytics() {
   ];
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-success-50 via-success-50 to-success-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面头部 */}
       <div className="flex justify-between items-center">
         <div>
@@ -117,7 +117,7 @@ export function DataAnalytics() {
             <BarChart3 className="w-8 h-8 mr-3 text-success-600" />
             数据分析中心
           </h1>
-          <p className="text-neutral-600 mt-2">全面的数据分析和商业智能洞察</p>
+          <p className="text-muted-foreground mt-2">全面的数据分析和商业智能洞察</p>
         </div>
         <div className="flex space-x-3">
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
@@ -150,7 +150,7 @@ export function DataAnalytics() {
         {kpiMetrics.map((metric, index) => (
           <Card
             key={index}
-            className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+            className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
           >
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">{metric.title}</CardTitle>
@@ -169,7 +169,7 @@ export function DataAnalytics() {
       {/* 主要图表 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 销售趋势 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <TrendingUp className="w-5 h-5 mr-2" />
@@ -213,7 +213,7 @@ export function DataAnalytics() {
         </Card>
 
         {/* 产品销售分布 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <PieChart className="w-5 h-5 mr-2" />
@@ -247,7 +247,7 @@ export function DataAnalytics() {
       {/* 客户分析和地区销售 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 客户分析 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <Users className="w-5 h-5 mr-2" />
@@ -265,18 +265,18 @@ export function DataAnalytics() {
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <span className="text-neutral-600">收入贡献: </span>
+                      <span className="text-muted-foreground">收入贡献: </span>
                       <span className="font-medium">¥{(segment.revenue / 10000).toFixed(0)}万</span>
                     </div>
                     <div>
-                      <span className="text-neutral-600">满意度: </span>
+                      <span className="text-muted-foreground">满意度: </span>
                       <span className="font-medium">{segment.satisfaction}%</span>
                     </div>
                   </div>
                   <div className="mt-2">
                     <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-success-400 to-success-500 rounded-full transition-all duration-300"
                         style={{ width: `${segment.satisfaction}%` }}
                       ></div>
                     </div>
@@ -288,7 +288,7 @@ export function DataAnalytics() {
         </Card>
 
         {/* 地区销售 */}
-        <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <CardTitle className="flex items-center text-success-700">
               <BarChart3 className="w-5 h-5 mr-2" />
@@ -311,7 +311,7 @@ export function DataAnalytics() {
       </div>
 
       {/* 详细数据表格 */}
-      <Card className="border-l-4 border-l-success-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+      <Card className="border-l-4 border-l-success-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader>
           <CardTitle className="flex items-center text-success-700">
             <Activity className="w-5 h-5 mr-2" />

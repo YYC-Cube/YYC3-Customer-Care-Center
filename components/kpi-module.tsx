@@ -43,7 +43,7 @@ export function KPIModule() {
 
       {/* KPI概览卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">总KPI数</CardTitle>
             <Target className="h-4 w-4 text-muted-foreground" />
@@ -57,7 +57,7 @@ export function KPIModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">达标率</CardTitle>
             <CheckCircle className="h-4 w-4 text-muted-foreground" />
@@ -71,7 +71,7 @@ export function KPIModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">风险指标</CardTitle>
             <AlertTriangle className="h-4 w-4 text-muted-foreground" />
@@ -85,7 +85,7 @@ export function KPIModule() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">平均得分</CardTitle>
             <Award className="h-4 w-4 text-muted-foreground" />
@@ -101,7 +101,7 @@ export function KPIModule() {
       </div>
 
       {/* KPI详细监控 */}
-      <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+      <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
         <CardHeader>
           <CardTitle>KPI监控详情</CardTitle>
           <CardDescription>关键绩效指标的详细监控和分析</CardDescription>
@@ -175,7 +175,7 @@ export function KPIModule() {
                 ].map((kpi, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex justify-between items-center">
@@ -201,7 +201,7 @@ export function KPIModule() {
                               {kpi.unit}
                             </div>
                             <div
-                              className={`flex items-center text-xs ${kpi.trend === '上升' ? 'text-success-600' : kpi.trend === '下降' ? 'text-danger-600' : 'text-neutral-600'}`}
+                              className={`flex items-center text-xs ${kpi.trend === '上升' ? 'text-success-600' : kpi.trend === '下降' ? 'text-danger-600' : 'text-muted-foreground'}`}
                             >
                               <TrendingUp className={`w-3 h-3 mr-1 ${kpi.trend === '下降' ? 'rotate-180' : ''}`} />
                               {kpi.trend}
@@ -238,7 +238,7 @@ export function KPIModule() {
                 ].map((dept, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardHeader>
                       <div className="flex items-center justify-between">
@@ -283,7 +283,7 @@ export function KPIModule() {
                 ].map((person, index) => (
                   <Card
                     key={index}
-                    className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                    className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between">
@@ -321,7 +321,7 @@ export function KPIModule() {
 
             <TabsContent value="trends" className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="text-base">月度趋势</CardTitle>
                   </CardHeader>
@@ -358,7 +358,7 @@ export function KPIModule() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="text-base">关键洞察</CardTitle>
                   </CardHeader>

@@ -12,7 +12,6 @@
 
 'use client';
 
-import { ResponsiveLayout } from '@/components/layout/responsive-layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -108,7 +107,7 @@ export default function ApprovalPage() {
     case 'rejected':
       return <XCircle className="w-4 h-4 text-danger-600" />;
     default:
-      return <AlertTriangle className="w-4 h-4 text-neutral-600" />;
+      return <AlertTriangle className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -144,207 +143,205 @@ export default function ApprovalPage() {
   const rejectedApprovals = approvals.filter((a) => a.status === 'rejected').length;
 
   return (
-    <ResponsiveLayout showSidebar={true} showHeader={true}>
-      <div className="px-6 pb-6 space-y-6 bg-gradient-to-br from-primary-50 via-primary-50 to-primary-50 min-h-screen">
-        {/* 页面头部 */}
-        <div className="flex justify-between items-center pt-6">
-          <div>
-            <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
-              <FileCheck className="w-8 h-8 mr-3 text-primary-600" />
-              审批管理
-            </h1>
-            <p className="text-neutral-600 mt-2">企业流程审批和管理系统</p>
-          </div>
-          <div className="flex space-x-3">
-            <Button
-              variant="outline"
-              className="border-l-4 border-l-primary-500 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-transparent group"
-            >
-              <Filter className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-all duration-300" />
-              筛选
-            </Button>
-            <Button className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white transition-all duration-300 hover:shadow-xl hover:scale-105 group">
-              <Plus className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-all duration-300" />
-              发起申请
-            </Button>
-          </div>
+    <div className="p-6 space-y-6 bg-background">
+      {/* 页面头部 */}
+      <div className="flex justify-between items-center pt-6">
+        <div>
+          <h1 className="text-3xl font-bold text-neutral-900 flex items-center">
+            <FileCheck className="w-8 h-8 mr-3 text-primary-600" />
+            审批管理
+          </h1>
+          <p className="text-muted-foreground mt-2">企业流程审批和管理系统</p>
         </div>
-
-        {/* 统计概览 */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">总申请数</CardTitle>
-              <FileCheck className="h-4 w-4 text-primary-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-primary-700">{totalApprovals}</div>
-              <p className="text-xs text-neutral-600">本月新增 +15</p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">待审批</CardTitle>
-              <Clock className="h-4 w-4 text-primary-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-primary-700">{pendingApprovals}</div>
-              <p className="text-xs text-neutral-600">需要处理的申请</p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">已通过</CardTitle>
-              <CheckCircle className="h-4 w-4 text-success-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-success-700">{approvedApprovals}</div>
-              <p className="text-xs text-neutral-600">通过率 {Math.round((approvedApprovals / totalApprovals) * 100)}%</p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">已拒绝</CardTitle>
-              <XCircle className="h-4 w-4 text-danger-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-danger-700">{rejectedApprovals}</div>
-              <p className="text-xs text-neutral-600">拒绝率 {Math.round((rejectedApprovals / totalApprovals) * 100)}%</p>
-            </CardContent>
-          </Card>
+        <div className="flex space-x-3">
+          <Button
+            variant="outline"
+            className="border-l-4 border-l-primary-500 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-transparent group"
+          >
+            <Filter className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-all duration-300" />
+            筛选
+          </Button>
+          <Button className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white transition-all duration-300 hover:shadow-xl hover:scale-105 group">
+            <Plus className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-all duration-300" />
+            发起申请
+          </Button>
         </div>
+      </div>
 
-        {/* 搜索和筛选 */}
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
-          <CardContent className="p-6">
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="flex-1">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400 h-4 w-4" />
-                  <Input
-                    placeholder="搜索申请标题、申请人或部门..."
-                    className="pl-10 border-l-4 border-l-primary-500"
-                  />
-                </div>
-              </div>
-              <Select>
-                <SelectTrigger className="w-48 border-l-4 border-l-primary-500">
-                  <SelectValue placeholder="全部状态" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">全部状态</SelectItem>
-                  <SelectItem value="pending">待审批</SelectItem>
-                  <SelectItem value="approved">已通过</SelectItem>
-                  <SelectItem value="rejected">已拒绝</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select>
-                <SelectTrigger className="w-48 border-l-4 border-l-primary-500">
-                  <SelectValue placeholder="全部类型" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">全部类型</SelectItem>
-                  <SelectItem value="leave">请假</SelectItem>
-                  <SelectItem value="purchase">采购</SelectItem>
-                  <SelectItem value="expense">报销</SelectItem>
-                  <SelectItem value="budget">预算</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+      {/* 统计概览 */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">总申请数</CardTitle>
+            <FileCheck className="h-4 w-4 text-primary-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-primary-700">{totalApprovals}</div>
+            <p className="text-xs text-muted-foreground">本月新增 +15</p>
           </CardContent>
         </Card>
 
-        {/* 审批列表 */}
-        <Card className="border-l-4 border-l-primary-500 bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
-          <CardHeader>
-            <CardTitle className="flex items-center text-primary-700">
-              <FileCheck className="w-5 h-5 mr-2" />
-              审批列表
-            </CardTitle>
-            <CardDescription>待处理和已处理的审批申请</CardDescription>
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">待审批</CardTitle>
+            <Clock className="h-4 w-4 text-primary-600" />
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              {approvals.map((approval) => (
-                <div
-                  key={approval.id}
-                  className="border-l-4 border-l-primary-500 bg-primary-50 rounded-xl p-6 transition-all duration-300 hover:shadow-lg hover:scale-105"
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <div className="flex items-center space-x-4">
-                      <Avatar className="h-12 w-12">
-                        <AvatarImage src="/placeholder.svg" />
-                        <AvatarFallback className="bg-primary-200 text-primary-700">
-                          {approval.applicant.slice(0, 2)}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <h3 className="font-bold text-neutral-900 text-lg">{approval.title}</h3>
-                        <p className="text-neutral-600">{approval.description}</p>
-                        <div className="flex items-center space-x-4 mt-2 text-sm text-neutral-500">
-                          <div className="flex items-center">
-                            <User className="w-4 h-4 mr-1" />
-                            {approval.applicant} - {approval.department}
-                          </div>
-                          <div className="flex items-center">
-                            <Calendar className="w-4 h-4 mr-1" />
-                            {approval.submitDate}
-                          </div>
-                          {approval.amount && (
-                            <div className="flex items-center">
-                              <span className="font-medium">¥{approval.amount.toLocaleString()}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Badge className={getPriorityColor(approval.priority)}>
-                        {getPriorityText(approval.priority)}
-                      </Badge>
-                      <Badge className={getStatusColor(approval.status)}>{getStatusText(approval.status)}</Badge>
-                    </div>
-                  </div>
+            <div className="text-2xl font-bold text-primary-700">{pendingApprovals}</div>
+            <p className="text-xs text-muted-foreground">需要处理的申请</p>
+          </CardContent>
+        </Card>
 
-                  <div className="flex justify-end space-x-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="border-l-4 border-l-primary-500 transition-all duration-300 hover:scale-105 bg-transparent group"
-                    >
-                      <Eye className="w-4 h-4 mr-1 group-hover:translate-x-1 transition-all duration-300" />
-                      查看详情
-                    </Button>
-                    {approval.status === 'pending' && (
-                      <>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="border-l-4 border-l-success-500 transition-all duration-300 hover:scale-105 bg-transparent group"
-                        >
-                          <ThumbsUp className="w-4 h-4 mr-1 group-hover:translate-x-1 transition-all duration-300" />
-                          通过
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="border-l-4 border-l-danger-500 transition-all duration-300 hover:scale-105 bg-transparent group"
-                        >
-                          <ThumbsDown className="w-4 h-4 mr-1 group-hover:translate-x-1 transition-all duration-300" />
-                          拒绝
-                        </Button>
-                      </>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">已通过</CardTitle>
+            <CheckCircle className="h-4 w-4 text-success-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-success-700">{approvedApprovals}</div>
+            <p className="text-xs text-muted-foreground">通过率 {Math.round((approvedApprovals / totalApprovals) * 100)}%</p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">已拒绝</CardTitle>
+            <XCircle className="h-4 w-4 text-danger-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-danger-700">{rejectedApprovals}</div>
+            <p className="text-xs text-muted-foreground">拒绝率 {Math.round((rejectedApprovals / totalApprovals) * 100)}%</p>
           </CardContent>
         </Card>
       </div>
-    </ResponsiveLayout>
+
+      {/* 搜索和筛选 */}
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <CardContent className="p-6">
+          <div className="flex flex-col md:flex-row gap-4">
+            <div className="flex-1">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400 h-4 w-4" />
+                <Input
+                  placeholder="搜索申请标题、申请人或部门..."
+                  className="pl-10 border-l-4 border-l-primary-500"
+                />
+              </div>
+            </div>
+            <Select>
+              <SelectTrigger className="w-48 border-l-4 border-l-primary-500">
+                <SelectValue placeholder="全部状态" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">全部状态</SelectItem>
+                <SelectItem value="pending">待审批</SelectItem>
+                <SelectItem value="approved">已通过</SelectItem>
+                <SelectItem value="rejected">已拒绝</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select>
+              <SelectTrigger className="w-48 border-l-4 border-l-primary-500">
+                <SelectValue placeholder="全部类型" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">全部类型</SelectItem>
+                <SelectItem value="leave">请假</SelectItem>
+                <SelectItem value="purchase">采购</SelectItem>
+                <SelectItem value="expense">报销</SelectItem>
+                <SelectItem value="budget">预算</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* 审批列表 */}
+      <Card className="border-l-4 border-l-primary-500 bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+        <CardHeader>
+          <CardTitle className="flex items-center text-primary-700">
+            <FileCheck className="w-5 h-5 mr-2" />
+            审批列表
+          </CardTitle>
+          <CardDescription>待处理和已处理的审批申请</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {approvals.map((approval) => (
+              <div
+                key={approval.id}
+                className="border-l-4 border-l-primary-500 bg-primary-50 rounded-xl p-6 transition-all duration-300 hover:shadow-lg hover:scale-105"
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <div className="flex items-center space-x-4">
+                    <Avatar className="h-12 w-12">
+                      <AvatarImage src="/placeholder.svg" />
+                      <AvatarFallback className="bg-primary-200 text-primary-700">
+                        {approval.applicant.slice(0, 2)}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <h3 className="font-bold text-neutral-900 text-lg">{approval.title}</h3>
+                      <p className="text-muted-foreground">{approval.description}</p>
+                      <div className="flex items-center space-x-4 mt-2 text-sm text-neutral-500">
+                        <div className="flex items-center">
+                          <User className="w-4 h-4 mr-1" />
+                          {approval.applicant} - {approval.department}
+                        </div>
+                        <div className="flex items-center">
+                          <Calendar className="w-4 h-4 mr-1" />
+                          {approval.submitDate}
+                        </div>
+                        {approval.amount && (
+                          <div className="flex items-center">
+                            <span className="font-medium">¥{approval.amount.toLocaleString()}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Badge className={getPriorityColor(approval.priority)}>
+                      {getPriorityText(approval.priority)}
+                    </Badge>
+                    <Badge className={getStatusColor(approval.status)}>{getStatusText(approval.status)}</Badge>
+                  </div>
+                </div>
+
+                <div className="flex justify-end space-x-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-l-4 border-l-primary-500 transition-all duration-300 hover:scale-105 bg-transparent group"
+                  >
+                    <Eye className="w-4 h-4 mr-1 group-hover:translate-x-1 transition-all duration-300" />
+                    查看详情
+                  </Button>
+                  {approval.status === 'pending' && (
+                    <>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="border-l-4 border-l-success-500 transition-all duration-300 hover:scale-105 bg-transparent group"
+                      >
+                        <ThumbsUp className="w-4 h-4 mr-1 group-hover:translate-x-1 transition-all duration-300" />
+                        通过
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="border-l-4 border-l-danger-500 transition-all duration-300 hover:scale-105 bg-transparent group"
+                      >
+                        <ThumbsDown className="w-4 h-4 mr-1 group-hover:translate-x-1 transition-all duration-300" />
+                        拒绝
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

@@ -227,12 +227,12 @@ export default function SystemInitializationPage() {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-neutral-50 to-primary-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-background">
       {/* 页面标题 */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900">系统初始化控制台</h1>
-          <p className="text-neutral-600 mt-1">管理和监控系统初始化过程</p>
+          <p className="text-muted-foreground mt-1">管理和监控系统初始化过程</p>
         </div>
         <div className="flex space-x-3">
           <Button onClick={simulateInitialization} disabled={isInitializing} className="bg-primary-600 hover:bg-primary-700">
@@ -252,7 +252,7 @@ export default function SystemInitializationPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-neutral-600">数据库</p>
+                <p className="text-sm font-medium text-muted-foreground">数据库</p>
                 <Badge className={getStatusColor(systemStatus.database)}>
                   {systemStatus.database === 'connected' ? '已连接' : '未连接'}
                 </Badge>
@@ -266,7 +266,7 @@ export default function SystemInitializationPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-neutral-600">缓存系统</p>
+                <p className="text-sm font-medium text-muted-foreground">缓存系统</p>
                 <Badge className={getStatusColor(systemStatus.cache)}>
                   {systemStatus.cache === 'active' ? '活跃' : '未激活'}
                 </Badge>
@@ -280,7 +280,7 @@ export default function SystemInitializationPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-neutral-600">核心服务</p>
+                <p className="text-sm font-medium text-muted-foreground">核心服务</p>
                 <Badge className={getStatusColor(systemStatus.services)}>
                   {systemStatus.services === 'running' ? '运行中' : '已停止'}
                 </Badge>
@@ -294,7 +294,7 @@ export default function SystemInitializationPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-neutral-600">权限系统</p>
+                <p className="text-sm font-medium text-muted-foreground">权限系统</p>
                 <Badge className={getStatusColor(systemStatus.permissions)}>
                   {systemStatus.permissions === 'configured' ? '已配置' : '待配置'}
                 </Badge>
@@ -321,7 +321,7 @@ export default function SystemInitializationPage() {
                 <span>{Math.round(overallProgress)}%</span>
               </div>
               <Progress value={overallProgress} className="h-3" />
-              <p className="text-sm text-neutral-600">
+              <p className="text-sm text-muted-foreground">
                 当前步骤: {initSteps[currentStep]?.name} ({currentStep + 1}/{initSteps.length})
               </p>
             </div>
@@ -369,7 +369,7 @@ export default function SystemInitializationPage() {
                     <Progress value={step.progress} className="h-2" />
                     {step.logs.length > 0 && (
                       <div className="bg-neutral-50 rounded-lg p-3 max-h-32 overflow-y-auto">
-                        <p className="text-xs font-medium text-neutral-600 mb-2">执行日志:</p>
+                        <p className="text-xs font-medium text-muted-foreground mb-2">执行日志:</p>
                         {step.logs.map((log, logIndex) => (
                           <p key={logIndex} className="text-xs text-neutral-700 font-mono">
                             {log}

@@ -36,7 +36,7 @@ export const defaultLayoutConfig: LayoutConfig = {
     width: { expanded: layoutToken.sidebar.widthExpanded, collapsed: layoutToken.sidebar.widthCollapsed },
     autoCollapse: true,
     collapseDelay: 5000,
-    hoverExpand: false,
+    hoverExpand: true,
     mobileBreakpoint: layoutToken.sidebar.mobileBreakpoint,
   },
   header: {

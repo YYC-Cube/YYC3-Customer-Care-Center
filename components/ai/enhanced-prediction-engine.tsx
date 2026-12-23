@@ -267,7 +267,7 @@ export function EnhancedPredictionEngine() {
     case 'down':
       return <TrendingUp className="w-4 h-4 text-danger-600 rotate-180" />;
     default:
-      return <BarChart3 className="w-4 h-4 text-neutral-600" />;
+      return <BarChart3 className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -283,7 +283,7 @@ export function EnhancedPredictionEngine() {
     case 'efficiency':
       return <Clock className="w-5 h-5 text-accent-600" />;
     default:
-      return <Lightbulb className="w-5 h-5 text-neutral-600" />;
+      return <Lightbulb className="w-5 h-5 text-muted-foreground" />;
     }
   };
 

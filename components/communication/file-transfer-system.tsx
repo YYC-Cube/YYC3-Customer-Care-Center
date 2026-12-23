@@ -338,7 +338,7 @@ export function FileTransferSystem() {
 
       {/* 传输统计 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">活跃传输</CardTitle>
             <Upload className="h-4 w-4 text-primary-600" />
@@ -351,7 +351,7 @@ export function FileTransferSystem() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">已完成</CardTitle>
             <CheckCircle className="h-4 w-4 text-success-600" />
@@ -364,7 +364,7 @@ export function FileTransferSystem() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">共享文件</CardTitle>
             <Share2 className="h-4 w-4 text-accent-600" />
@@ -375,7 +375,7 @@ export function FileTransferSystem() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+        <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">传输速度</CardTitle>
             <Download className="h-4 w-4 text-warning-600" />
@@ -396,7 +396,7 @@ export function FileTransferSystem() {
 
       {/* 拖拽上传区域 */}
       <Card
-        className="bg-white/80 backdrop-blur-sm border-2 border-dashed border-primary-300 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+        className="bg-card/80 backdrop-blur-sm border-2 border-dashed border-primary-300 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
         onDragOver={handleDragOver}
         onDrop={handleDrop}
       >
@@ -428,7 +428,7 @@ export function FileTransferSystem() {
 
         <TabsContent value="transfers" className="space-y-6">
           {/* 搜索和筛选 */}
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardContent className="p-4">
               <div className="flex flex-col md:flex-row gap-4">
                 <div className="flex-1">
@@ -465,7 +465,7 @@ export function FileTransferSystem() {
             {filteredTransfers.map((transfer) => (
               <Card
                 key={transfer.id}
-                className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
               >
                 <CardContent className="p-6">
                   <div className="flex items-center space-x-4">
@@ -562,7 +562,7 @@ export function FileTransferSystem() {
 
         <TabsContent value="shared" className="space-y-6">
           {/* 搜索栏 */}
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardContent className="p-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400 w-4 h-4" />
@@ -581,7 +581,7 @@ export function FileTransferSystem() {
             {filteredSharedFiles.map((file) => (
               <Card
                 key={file.id}
-                className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+                className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
               >
                 <CardHeader>
                   <div className="flex items-center justify-between">
@@ -641,7 +641,7 @@ export function FileTransferSystem() {
         </TabsContent>
 
         <TabsContent value="settings" className="space-y-6">
-          <Card className="bg-white/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
+          <Card className="bg-card/80 backdrop-blur-sm border border-primary-200 rounded-xl shadow-sm">
             <CardHeader>
               <CardTitle>传输设置</CardTitle>
               <CardDescription>配置文件传输和共享选项</CardDescription>
