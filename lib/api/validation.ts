@@ -147,7 +147,7 @@ export function requestClientKey(request: NextRequest): string {
 }
 
 /** 统一处理校验异常 */
-export function validationErrorResponse<T extends Response>(
+export function validationErrorResponse<T>(
   error: unknown,
   fail: (message: string, status?: number) => T,
 ): T {

@@ -48,6 +48,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: v${{ inputs.target_version }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Upgrade npm (avoid npm 10 exit-handler hang)
+        run: npm install -g npm@12.0.2
 
       - name: Verify tag exists and is healthy
         env:
@@ -79,7 +84,7 @@ jobs:
           docker push "ghcr.io/${GITHUB_REPOSITORY,,}:latest"
 
       - name: Redeploy GitHub Pages（站点回滚）
-        run: npm ci --legacy-peer-deps && npm run build:static
+        run: npm ci --legacy-peer-deps --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=2000 --fetch-timeout=120000 && npm run build:static
         env:
           NEXT_TELEMETRY_DISABLED: '1'
 
