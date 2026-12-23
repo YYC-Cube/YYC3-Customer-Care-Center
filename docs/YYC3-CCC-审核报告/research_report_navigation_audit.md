@@ -70,3 +70,22 @@
 12. [侧边栏配置同源测试](tests/unit/components/sidebar-config.test.tsx)
 13. [历史导航 404 与 UI 一致性修复会话日志](docs/logs/2026-12-24-导航404与UI一致性修复-会话日志.md)
 14. [全域 UI 深度一致性审核报告](docs/YYC3-CCC-审核报告/YYC3-全域UI深度一致性审核报告.md)
+
+## 协同演进记录（第二轮：全局 UI/UX 全维度一致化 + 安全/CI 闭环）
+
+在首轮导航壳体修复基础上，完成以下全维度优化并已通过 PR #38 / #39 合并至 main：
+
+| 维度 | 关键指标（修复前 → 修复后） |
+| --- | --- |
+| 主题权威 | 3 套机制（ThemeProvider 未挂载 / Header 本地 state / data-theme）→ 1 套 ThemeProvider + 首屏防闪烁脚本 + 持久化 yyc3-theme |
+| 动效 | 5 种有效时长、41 处 duration-500、0 处减少动态效果 → 动效令牌入 Tailwind（150/200/300ms + standard 缓动）、duration-500 清零、全局 prefers-reduced-motion |
+| 颜色与深色 | 361 处 bg-white/80、508 处 text-neutral-600、--accent 灰/紫冲突 → 统一 bg-card/80、text-muted-foreground、--accent #8B5CF6，暗色 --muted-foreground 对比度 >= 4.5:1 |
+| 键盘无障碍 | 页面/壳体 0 处 focus-visible、8 处无效 outline-hidden、多个无标签图标按钮 → 全局 focus-visible ring、outline-none、Header 全部图标按钮 aria-label |
+| 响应式与操作逻辑 | Header 固定 px-6、搜索/客服/个人资料/帮助/退出为 console.log 桩 → px-4 sm:px-6 + 按断点隐藏次级按钮、搜索建议来自 navigation-config、所有操作接入真实路由 |
+| 重复实现 | 9 个无引用重复布局/样式文件 → 清零，仅保留唯一壳体 ResponsiveLayout/Sidebar/Header |
+| 安全 | XFF 伪造绕过 CIDR、API 无字段校验、图表 CSS 注入、SVG 控制字符、上传 MIME 宽松、示例明文密码、通知权限递归 → 全部闭环；npm audit 0 漏洞，vitest/jsdom 升级至 4.1.12/31.3.0 |
+| CI | 无静态导出门禁/路由冒烟/完整依赖审计、Actions 浮动 tag、权限过宽、Pages 无安全头 → 13 路由 + 导航断言 + 安全头 + 静态导出门禁；全 Actions SHA 固定与最小权限；public/_headers；npm 12 与公共 registry 锁文件修复 npm 10 安装挂起 |
+
+验证终态：type-check 0 错误、eslint 0 error、vitest 21 文件 / 246 用例通过（覆盖率 85.06% / 76.01% / 84.04% / 87.63%）、standalone 与 static export 构建通过、main 分支 CI 与 Deploy Pages 全绿。
+
+遗留说明：pnpm audit 仍有 2 条 picomatch@4.0.3（开发链传递依赖）上游尚无修复版本；生产依赖与 npm 安装源均为 0 漏洞。
